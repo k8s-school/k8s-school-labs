@@ -8,6 +8,10 @@ tags: ["kubernetes", "labs", "pre-requisite", "openshift"]
 
 Three-part training on **OpenShift 4 administration**. Topics shared with vanilla Kubernetes use the Kubernetes slides, listed with each topic below.
 
+{{% notice note %}}
+Labs marked **(optional)** are done in class if time allows. Labs marked **Going further** are for self-study after the training.
+{{% /notice %}}
+
 ## Slides used throughout the training
 
 These decks are used across all parts:
@@ -30,8 +34,8 @@ Technical resources, useful in every lab:
 
 **Labs:**
 
-- [Kubernetes Controllers]({{% ref "/1_Labs/controller" %}})
-- [Multi-Container Pod Design Patterns]({{% ref "/1_Labs/multi-container-patterns" %}})
+- [Kubernetes Controllers]({{% ref "/1_Labs/controller" %}}) (optional)
+- [Multi-Container Pod Design Patterns]({{% ref "/1_Labs/multi-container-patterns" %}}) (optional)
 - [Kubelet and static pods]({{% ref "/1_Labs/openshift-staticpod" %}})
 - [etcd administration]({{% ref "/1_Labs/openshift-etcd" %}})
 
@@ -70,10 +74,9 @@ Technical resources, useful in every lab:
 
 **Labs:**
 
-- [Kubectl proxy and curl]({{% ref "/1_Labs/kubectl-proxy" %}})
+- [Service accounts, tokens and kubectl proxy]({{% ref "/1_Labs/service-account" %}})
 - [RBAC]({{% ref "/1_Labs/rbac" %}})
-- [RBAC monitoring]({{% ref "/1_Labs/rbac-secissue" %}})
-- Bonus: [Kubernetes Service Account Token Lab]({{% ref "/1_Labs/service-account" %}})
+- [RBAC monitoring]({{% ref "/1_Labs/rbac-secissue" %}}) (optional)
 
 ### Operators
 
@@ -95,7 +98,7 @@ Technical resources, useful in every lab:
 **Labs:**
 
 - [Monitoring with Prometheus]({{% ref "/1_Labs/prometheus" %}})
-- [Prometheus operator demo](https://github.com/k8s-school/demo-prometheus)
+- [Prometheus operator demo](https://github.com/k8s-school/demo-prometheus) (optional)
 
 ### Stateful applications
 
@@ -125,10 +128,10 @@ Technical resources, useful in every lab:
 
 **Labs:**
 
-- [Security context]({{% ref "/1_Labs/security-context" %}}) (on kind)
-- [Pod Security Admission]({{% ref "/1_Labs/pod-security-admission" %}}) (on kind)
+- [Security context]({{% ref "/1_Labs/security-context" %}}) (optional, on kind)
+- [Pod Security Admission]({{% ref "/1_Labs/pod-security-admission" %}}) (optional, on kind)
 - [OpenShift Security Context Constraints (SCC)]({{% ref "/1_Labs/openshift-scc" %}})
-- [Helm on OpenShift: Migrating to Security Context Constraints]({{% ref "/1_Labs/helm-openshift-migration" %}})
+- [Helm on OpenShift: Migrating to Security Context Constraints]({{% ref "/1_Labs/helm-openshift-migration" %}}) (optional)
 - [NetworkPolicy]({{% ref "/1_Labs/networkpolicy" %}}) (optional, on kind)
 
 ### Autoscaling
@@ -141,7 +144,7 @@ Technical resources, useful in every lab:
 
 - Requests, limits, quotas and LimitRanges: [scripts](https://github.com/k8s-school/openshift-advanced/tree/master/labs/4_computational_resources)
 - [Horizontal Pod Autoscaling (HPA)]({{% ref "/1_Labs/hpa" %}})
-- [Vertical Pod Autoscaling (VPA)]({{% ref "/1_Labs/vpa" %}})
+- [Vertical Pod Autoscaling (VPA)]({{% ref "/1_Labs/vpa" %}}) (optional)
 
 ## Part 3: Deployment and troubleshooting
 
@@ -156,7 +159,7 @@ Technical resources, useful in every lab:
 
 - [StatefulSet: canary with partition, rolling update and rollback of MongoDB](https://k8s-school.fr/labs/k8s/en/1_labs/mongo/index.html#rolling-update)
 - [Gateway API: canary release and A/B testing]({{% ref "/1_Labs/gateway-api-ab-testing" %}})
-- Bonus: [Deployments: rolling update, rollback and canary]({{% ref "/1_Labs/rollout" %}})
+- [Deployments: rolling update, rollback and canary]({{% ref "/1_Labs/rollout" %}}) (optional)
 
 ### Troubleshooting
 
@@ -168,4 +171,4 @@ Technical resources, useful in every lab:
 
 - [Debug running pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/): `kubectl describe`, Pending pods, logs, `kubectl exec`, up to "Debugging with an ephemeral debug container" (Kubernetes documentation)
 - [Debugging with an ephemeral container](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/#ephemeral-container) (Kubernetes documentation)
-- Bonus: [Troubleshooting an application from A to Z]({{% ref "/1_Labs/troubleshooting" %}})
+- Going further: [Troubleshooting an application from A to Z]({{% ref "/1_Labs/troubleshooting" %}})

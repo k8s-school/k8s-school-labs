@@ -32,11 +32,10 @@ Supports : [E_01_advanced-k8s-cluster-internals.pdf](https://k8s-school.fr/labs/
 
 Supports : [E_02_advanced-k8s_RBAC.pdf](https://k8s-school.fr/labs/k8s/pdf/E_02_advanced-k8s_RBAC.pdf)
 
-- [Kubectl proxy and curl](https://k8s-school.fr/labs/k8s/en/1_labs/kubectl-proxy/index.html)
+- [Service accounts, tokens and kubectl proxy](https://k8s-school.fr/labs/k8s/en/1_labs/service-account/index.html)
 - [RBAC](https://k8s-school.fr/labs/k8s/en/1_labs/rbac/index.html)
 - Exercice RBAC 2, ClusterRole sur les PersistentVolumes : [solution](https://github.com/k8s-school/k8s-advanced/blob/master/labs/2_authorization/3_RBAC_clusterrole.sh)
 - [RBAC monitoring](https://k8s-school.fr/labs/k8s/en/1_labs/rbac-secissue/index.html)
-- Bonus : [Kubernetes Service Account Token Lab](https://k8s-school.fr/labs/k8s/en/1_labs/service-account/index.html)
 
 ## 3. Sécurité des nœuds et du réseau
 

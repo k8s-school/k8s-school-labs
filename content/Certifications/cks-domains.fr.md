@@ -26,10 +26,9 @@ Network policies, benchmark CIS, Ingress avec TLS, protection des métadonnées 
 
 RBAC, service accounts, restriction de l'accès à l'API, mises à jour de Kubernetes.
 
-- [Kubectl proxy and curl](https://k8s-school.fr/labs/k8s/en/1_labs/kubectl-proxy/index.html)
+- [Service accounts, tokens and kubectl proxy](https://k8s-school.fr/labs/k8s/en/1_labs/service-account/index.html)
 - [RBAC](https://k8s-school.fr/labs/k8s/en/1_labs/rbac/index.html)
 - [RBAC monitoring](https://k8s-school.fr/labs/k8s/en/1_labs/rbac-secissue/index.html)
-- Bonus : [Kubernetes Service Account Token Lab](https://k8s-school.fr/labs/k8s/en/1_labs/service-account/index.html)
 - Exercice RBAC 2, ClusterRole sur les PersistentVolumes (slides `E_02`) : [solution](https://github.com/k8s-school/k8s-advanced/blob/master/labs/2_authorization/3_RBAC_clusterrole.sh)
 - [Upgrade a cluster with kubeadm](https://k8s-school.fr/labs/k8s/en/1_labs/kubeadm-upgrade/index.html) (slides `E_01`)
 

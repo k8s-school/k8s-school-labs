@@ -223,7 +223,7 @@ kubectl proxy &
 curl http://localhost:8001/XXXXXXX
 ```
 
-Lab: [kubectl proxy](https://k8s-school.fr/labs/k8s/en/1_labs/kubectl-proxy/index.html)
+Lab: [Service accounts, tokens and kubectl proxy](https://k8s-school.fr/labs/k8s/en/1_labs/service-account/index.html)
 
 ---
 

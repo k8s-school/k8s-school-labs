@@ -149,7 +149,7 @@ A `Role` and its `RoleBinding` only give rights in their namespace. To read the 
 2. How do you find all the subjects which can read the Secrets of a namespace?
 
 {{%expand "Answers" %}}
-1. The `default` service account of its namespace. A pod which does not call the API should not get a token: set `automountServiceAccountToken: false` in the pod, or in the service account. See the [Service Account Token lab]({{% ref "/1_Labs/service-account" %}}).
+1. The `default` service account of its namespace. A pod which does not call the API should not get a token: set `automountServiceAccountToken: false` in the pod, or in the service account. See the [service account lab]({{% ref "/1_Labs/service-account" %}}).
 2. `kubectl auth can-i` answers for one subject. To search, list the bindings: `kubectl get rolebindings,clusterrolebindings -A -o wide`, or use a tool like `rbac-tool who-can get secrets`, see the [RBAC monitoring lab]({{% ref "/1_Labs/rbac-secissue" %}}).
 {{% /expand%}}
 

@@ -12,6 +12,10 @@ Formation en trois parties à l'**administration d'OpenShift 4**. Les sujets com
 Les travaux pratiques sont rédigés en anglais.
 {{% /notice %}}
 
+{{% notice note %}}
+Les labs marqués **(optionnel)** sont faits en séance si le temps le permet. Ceux marqués **Pour aller plus loin** sont à faire en autonomie après la formation.
+{{% /notice %}}
+
 ## Supports utilisés tout au long de la formation
 
 Ces supports servent dans toutes les parties :
@@ -34,8 +38,8 @@ Ressources techniques, utiles dans tous les labs :
 
 **Labs :**
 
-- [Kubernetes Controllers](https://k8s-school.fr/labs/k8s/en/1_labs/controller/index.html)
-- [Multi-Container Pod Design Patterns](https://k8s-school.fr/labs/k8s/en/1_labs/multi-container-patterns/index.html)
+- [Kubernetes Controllers](https://k8s-school.fr/labs/k8s/en/1_labs/controller/index.html) (optionnel)
+- [Multi-Container Pod Design Patterns](https://k8s-school.fr/labs/k8s/en/1_labs/multi-container-patterns/index.html) (optionnel)
 - [Kubelet and static pods](https://k8s-school.fr/labs/k8s/en/1_labs/openshift-staticpod/index.html)
 - [etcd administration](https://k8s-school.fr/labs/k8s/en/1_labs/openshift-etcd/index.html)
 
@@ -74,10 +78,9 @@ Ressources techniques, utiles dans tous les labs :
 
 **Labs :**
 
-- [Kubectl proxy and curl](https://k8s-school.fr/labs/k8s/en/1_labs/kubectl-proxy/index.html)
+- [Service accounts, tokens and kubectl proxy](https://k8s-school.fr/labs/k8s/en/1_labs/service-account/index.html)
 - [RBAC](https://k8s-school.fr/labs/k8s/en/1_labs/rbac/index.html)
-- [RBAC monitoring](https://k8s-school.fr/labs/k8s/en/1_labs/rbac-secissue/index.html)
-- Bonus : [Kubernetes Service Account Token Lab](https://k8s-school.fr/labs/k8s/en/1_labs/service-account/index.html)
+- [RBAC monitoring](https://k8s-school.fr/labs/k8s/en/1_labs/rbac-secissue/index.html) (optionnel)
 
 ### Opérateurs
 
@@ -99,7 +102,7 @@ Ressources techniques, utiles dans tous les labs :
 **Labs :**
 
 - [Monitoring with Prometheus](https://k8s-school.fr/labs/k8s/en/1_labs/prometheus/index.html)
-- [Démo de l'opérateur Prometheus](https://github.com/k8s-school/demo-prometheus)
+- [Démo de l'opérateur Prometheus](https://github.com/k8s-school/demo-prometheus) (optionnel)
 
 ### Applications stateful
 
@@ -129,10 +132,10 @@ Ressources techniques, utiles dans tous les labs :
 
 **Labs :**
 
-- [Security context](https://k8s-school.fr/labs/k8s/en/1_labs/security-context/index.html) (sur kind)
-- [Pod Security Admission](https://k8s-school.fr/labs/k8s/en/1_labs/pod-security-admission/index.html) (sur kind)
+- [Security context](https://k8s-school.fr/labs/k8s/en/1_labs/security-context/index.html) (optionnel, sur kind)
+- [Pod Security Admission](https://k8s-school.fr/labs/k8s/en/1_labs/pod-security-admission/index.html) (optionnel, sur kind)
 - [OpenShift Security Context Constraints (SCC)](https://k8s-school.fr/labs/k8s/en/1_labs/openshift-scc/index.html)
-- [Helm on OpenShift: Migrating to Security Context Constraints](https://k8s-school.fr/labs/k8s/en/1_labs/helm-openshift-migration/index.html)
+- [Helm on OpenShift: Migrating to Security Context Constraints](https://k8s-school.fr/labs/k8s/en/1_labs/helm-openshift-migration/index.html) (optionnel)
 - [NetworkPolicy](https://k8s-school.fr/labs/k8s/en/1_labs/networkpolicy/index.html) (optionnel, sur kind)
 
 ### Autoscaling
@@ -145,7 +148,7 @@ Ressources techniques, utiles dans tous les labs :
 
 - Requests, limits, quotas et LimitRanges : [scripts](https://github.com/k8s-school/openshift-advanced/tree/master/labs/4_computational_resources)
 - [Horizontal Pod Autoscaling (HPA)](https://k8s-school.fr/labs/k8s/en/1_labs/hpa/index.html)
-- [Vertical Pod Autoscaling (VPA)](https://k8s-school.fr/labs/k8s/en/1_labs/vpa/index.html)
+- [Vertical Pod Autoscaling (VPA)](https://k8s-school.fr/labs/k8s/en/1_labs/vpa/index.html) (optionnel)
 
 ## Partie 3 : déploiement et dépannage
 
@@ -160,7 +163,7 @@ Ressources techniques, utiles dans tous les labs :
 
 - [StatefulSet : canary avec partition, rolling update et rollback de MongoDB](https://k8s-school.fr/labs/k8s/en/1_labs/mongo/index.html#rolling-update)
 - [Gateway API: canary release and A/B testing](https://k8s-school.fr/labs/k8s/en/1_labs/gateway-api-ab-testing/index.html)
-- Bonus : [Deployments: rolling update, rollback and canary](https://k8s-school.fr/labs/k8s/en/1_labs/rollout/index.html)
+- [Deployments: rolling update, rollback and canary](https://k8s-school.fr/labs/k8s/en/1_labs/rollout/index.html) (optionnel)
 
 ### Dépannage
 
@@ -172,4 +175,4 @@ Ressources techniques, utiles dans tous les labs :
 
 - [Debug running pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/) : `kubectl describe`, pods Pending, logs, `kubectl exec`, jusqu'à « Debugging with an ephemeral debug container » (documentation Kubernetes)
 - [Debugging with an ephemeral container](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/#ephemeral-container) (documentation Kubernetes)
-- Bonus : [Troubleshooting an application from A to Z](https://k8s-school.fr/labs/k8s/en/1_labs/troubleshooting/index.html)
+- Pour aller plus loin : [Troubleshooting an application from A to Z](https://k8s-school.fr/labs/k8s/en/1_labs/troubleshooting/index.html)

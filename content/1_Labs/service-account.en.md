@@ -1,317 +1,284 @@
 ---
-title: 'Kubernetes Service Account Token Lab'
+title: 'Service accounts, tokens and kubectl proxy'
 date: 2025-11-18T14:15:26+10:00
 draft: false
-weight: 60
-tags: ["kubernetes", "service account", "JWT token"]
+weight: 64
+tags: ["kubernetes", "service account", "JWT token", "kubectl", "api server", "curl"]
+aliases:
+  - /en/1_labs/kubectl-proxy/
 ---
 
 **Author:** Fabrice JAMMES ([LinkedIn](https://www.linkedin.com/in/fabrice-jammes-5b29b042/)).
 
-A simple lab to explore Service Accounts and their tokens in Kubernetes.
+## Objective
+
+Understand how a pod authenticates to the API server with the token of its service account, then use `kubectl proxy` and `curl` to explore the API. This lab comes before the [RBAC lab]({{% ref "/1_Labs/rbac" %}}): here the API server **authenticates** the requests, RBAC will **authorize** them.
 
 ## Prerequisites
 
-- A Kubernetes cluster (kind, minikube, or any cluster)
-- kubectl configured
-- jq installed (for JSON parsing)
+- A running Kubernetes cluster
+- `kubectl`, `curl` and `jq` installed
 
-## Lab Overview
+## Setup
 
-1. Understanding default Service Accounts
-2. Creating custom Service Accounts
-3. Exploring Service Account tokens (JWT)
-4. Using tokens to authenticate
-5. Token mounting behavior
-
----
-
-## Part 1: Default Service Account
-
-Every namespace automatically gets a `default` service account.
+The cluster is shared by the trainees: work in a namespace of your own.
 
 ```bash
-# Create a lab namespace
 # The shared kind cluster (on the CKS training server: kind export kubeconfig, then kubectx kind-kind)
 kubectx kind-kind
 NS=sa-$(whoami)
 kubectl create namespace $NS
-
-# View the default service account
-kubectl get serviceaccount -n $NS
-kubectl describe serviceaccount default -n $NS
-
-# No Secret is associated: since Kubernetes 1.24, the tokens are not stored in Secrets any more
-kubectl get serviceaccount default -n $NS -o yaml
+kubectl config set-context --current --namespace=$NS
 ```
 
----
+## Part 1: The default service account
 
-## Part 2: Create a Pod with Default Service Account
+Every namespace gets a `default` service account, and a pod which does not set `serviceAccountName` uses it.
 
 ```bash
-# Create a simple pod
+kubectl get serviceaccount
+# No Secret: since Kubernetes 1.24, the tokens are not stored in Secrets any more
+kubectl get serviceaccount default -o yaml
+
 cat <<EOF | kubectl apply -f -
 apiVersion: v1
 kind: Pod
 metadata:
   name: default-sa-pod
-  namespace: $NS
 spec:
   containers:
-  - name: nginx
-    image: nginx:alpine
-    command: ["sleep", "3600"]
+  - name: client
+    image: curlimages/curl:8.11.1
+    command: ["sleep", "infinity"]
 EOF
-
-# Wait for the pod to be ready
-kubectl wait --for=condition=ready pod/default-sa-pod -n $NS --timeout=60s
-
-# Check which service account the pod uses
-kubectl get pod default-sa-pod -n $NS -o jsonpath='{.spec.serviceAccountName}'
-echo
-
-# View the mounted service account files
-kubectl exec default-sa-pod -n $NS -- ls -la /var/run/secrets/kubernetes.io/serviceaccount/
+kubectl wait --for=condition=Ready pod/default-sa-pod
+kubectl get pod default-sa-pod -o jsonpath='{.spec.serviceAccountName}{"\n"}'
+# default
 ```
 
-**What you'll find:**
-- `token` - JWT token for authentication
-- `ca.crt` - Certificate authority for the cluster
-- `namespace` - The namespace the pod is running in
+## Part 2: A service account of your own
 
----
+Create a service account named `api-reader`, then a pod named `client` which runs with this service account (image `curlimages/curl:8.11.1`, command `sleep infinity`).
 
-## Part 3: Explore the Token
-
+{{%expand "Solution" %}}
 ```bash
-# Read the token
-kubectl exec default-sa-pod -n $NS -- cat /var/run/secrets/kubernetes.io/serviceaccount/token
+kubectl create serviceaccount api-reader
 
-# Save the token to a variable
-TOKEN=$(kubectl exec default-sa-pod -n $NS -- cat /var/run/secrets/kubernetes.io/serviceaccount/token)
-
-# View the token
-echo $TOKEN
-
-# Decode the JWT payload (it's base64 encoded)
-# JWT format: header.payload.signature, each part in base64url without padding
-echo $TOKEN | jq -R 'split(".")[1] | gsub("-";"+") | gsub("_";"/") | @base64d | fromjson'
-
-# Read the namespace file
-kubectl exec default-sa-pod -n $NS -- cat /var/run/secrets/kubernetes.io/serviceaccount/namespace
-```
-
----
-
-## Part 4: Create Custom Service Accounts
-
-```bash
-# Create two custom service accounts
-cat <<EOF | kubectl apply -f -
-apiVersion: v1
-kind: ServiceAccount
-metadata:
-  name: app-sa
-  namespace: $NS
----
-apiVersion: v1
-kind: ServiceAccount
-metadata:
-  name: monitor-sa
-  namespace: $NS
-EOF
-
-# List all service accounts
-kubectl get serviceaccount -n $NS
-
-# Describe a custom service account
-kubectl describe serviceaccount app-sa -n $NS
-```
-
----
-
-## Part 5: Use Custom Service Account in a Pod
-
-```bash
-# Create a pod with the custom service account
 cat <<EOF | kubectl apply -f -
 apiVersion: v1
 kind: Pod
 metadata:
-  name: app-pod
-  namespace: $NS
+  name: client
 spec:
-  serviceAccountName: app-sa
+  serviceAccountName: api-reader
   containers:
-  - name: app
-    image: nginx:alpine
-    command: ["sleep", "3600"]
+  - name: client
+    image: curlimages/curl:8.11.1
+    command: ["sleep", "infinity"]
 EOF
+kubectl wait --for=condition=Ready pod/client
+```
+{{% /expand%}}
 
-# Wait and verify
-kubectl wait --for=condition=ready pod/app-pod -n $NS --timeout=60s
-kubectl get pod app-pod -n $NS -o jsonpath='{.spec.serviceAccountName}'
-echo
+## Part 3: The token inside the pod
+
+Where is the token mounted in the container? Display it.
+
+{{%expand "Solution" %}}
+```bash
+kubectl get pod client -o jsonpath='{.spec.volumes[0]}{"\n"}'
+kubectl exec client -- ls /var/run/secrets/kubernetes.io/serviceaccount
+# ca.crt  namespace  token
+kubectl exec client -- cat /var/run/secrets/kubernetes.io/serviceaccount/token; echo
 ```
 
-Compare the identity carried by the token of each pod: the `sub` claim of the payload. The first characters of the tokens do not tell them apart: they encode the header of the JWT (algorithm and key id), the same for all the tokens of the cluster.
+The kubelet mounts a `projected` volume with three files: the token, the CA certificate of the API server, and the namespace of the pod.
+{{% /expand%}}
 
+## Part 4: Analyze the token
+
+Copy the token and paste it in the debugger of [jwt.io](https://jwt.io/).
+
+{{% notice warning %}}
+A token is a credential: only paste the token of a lab cluster in a website, never a production one.
+{{% /notice %}}
+
+To decode the payload locally instead (a JWT is `header.payload.signature`, each part in base64url):
+
+```bash
+kubectl exec client -- cat /var/run/secrets/kubernetes.io/serviceaccount/token |
+  jq -R 'split(".")[1] | gsub("-";"+") | gsub("_";"/") | @base64d | fromjson'
+```
+
+- Which identity does the API server see for this pod?
+- Who issued the token, and for which audience?
+- How long is the token valid?
+- What happens to the token if the pod is deleted?
+
+{{%expand "Answers" %}}
+- `sub`: `system:serviceaccount:<namespace>:api-reader`, this is the user name the RBAC rules apply to. The pod also belongs to the groups `system:serviceaccounts` and `system:serviceaccounts:<namespace>`.
+- `iss` is the issuer (the API server), `aud` the audience: the token is only accepted by the API server.
+- The pod requests a one-hour token (`expirationSeconds: 3607` in the projected volume), and the kubelet renews the file before it expires. But `exp - iat` is one year: the API server extends the tokens mounted in pods (`--service-account-extend-token-expiration`, default `true`), so that old clients which never re-read the file keep working. `kubernetes.io.warnafter` is the real one-hour limit: after it, the API server still accepts the token but flags it as stale (audit annotation and metric).
+- The `kubernetes.io` claim binds the token to the pod and to its node (name and `uid`), and to the service account: the token becomes invalid when the pod is deleted.
+- The token is signed by the API server (`alg: RS256`), it is not encrypted: anybody can read it, nobody can modify it.
+{{% /expand%}}
+
+Compare the identity carried by the token of each pod. The first characters of the tokens do not tell them apart: they encode the header of the JWT (algorithm and key id), the same for all the tokens of the cluster.
+
+{{%expand "Solution" %}}
 ```bash
 # The sub claim of a pod's token
 sub() {
-  kubectl exec $1 -n $NS -- cat /var/run/secrets/kubernetes.io/serviceaccount/token \
+  kubectl exec $1 -- cat /var/run/secrets/kubernetes.io/serviceaccount/token \
     | jq -rR 'split(".")[1] | gsub("-";"+") | gsub("_";"/") | @base64d | fromjson | .sub'
 }
 sub default-sa-pod
 # system:serviceaccount:sa-<user>:default
-sub app-pod
-# system:serviceaccount:sa-<user>:app-sa
+sub client
+# system:serviceaccount:sa-<user>:api-reader
 ```
 
-**Notice:** each pod gets a token of its own, which carries its service account.
+Each pod gets a token of its own, which carries its service account.
+{{% /expand%}}
 
----
+## Part 5: Call the API server with the token
 
-## Part 6: Use Token from Outside the Pod
+### From inside the pod
 
-Call the API server with the token of `app-pod`, from your terminal.
+Use the token to list the pods of your namespace. What is the answer? Why?
+
+{{%expand "Solution" %}}
+```bash
+kubectl exec client -- sh -c '
+SA=/var/run/secrets/kubernetes.io/serviceaccount
+curl -s --cacert $SA/ca.crt -H "Authorization: Bearer $(cat $SA/token)" \
+  https://kubernetes.default.svc/api/v1/namespaces/$(cat $SA/namespace)/pods'
+```
+
+The API server answers `403 Forbidden`: the token **authenticates** the pod as `system:serviceaccount:<namespace>:api-reader`, but no RBAC rule **authorizes** this identity to list pods. The [RBAC lab]({{% ref "/1_Labs/rbac" %}}) grants these permissions.
+{{% /expand%}}
+
+### From your terminal
+
+A stolen token works outside the pod too. Call the API server with the token of `client`, from your terminal.
 
 {{% notice warning %}}
 `kubectl --token` alone is not enough: kubectl still sends the client certificate of your kubeconfig, and the API server authenticates you as the administrator. `--kubeconfig=/dev/null` leaves out all the credentials of your kubeconfig.
 {{% /notice %}}
 
+{{%expand "Solution" %}}
 ```bash
 # Get the token, and the CA certificate which signed the certificate of the API server
-APP_TOKEN=$(kubectl exec app-pod -n $NS -- cat /var/run/secrets/kubernetes.io/serviceaccount/token)
-kubectl exec app-pod -n $NS -- cat /var/run/secrets/kubernetes.io/serviceaccount/ca.crt > /tmp/ca-$NS.crt
-
-# Get the API server URL
+TOKEN=$(kubectl exec client -- cat /var/run/secrets/kubernetes.io/serviceaccount/token)
+kubectl exec client -- cat /var/run/secrets/kubernetes.io/serviceaccount/ca.crt > /tmp/ca-$NS.crt
 APISERVER=$(kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}')
 
 # Only the token: which identity does the API server see?
 kubectl --kubeconfig=/dev/null --server="$APISERVER" --certificate-authority=/tmp/ca-$NS.crt \
-  --token="$APP_TOKEN" auth whoami
-# Username   system:serviceaccount:sa-<user>:app-sa
+  --token="$TOKEN" auth whoami
+# Username   system:serviceaccount:sa-<user>:api-reader
 
-# Try to list pods using the token
 kubectl --kubeconfig=/dev/null --server="$APISERVER" --certificate-authority=/tmp/ca-$NS.crt \
-  --token="$APP_TOKEN" get pods -n $NS || echo "EXPECTED ERROR"
-# Error from server (Forbidden): pods is forbidden: User "system:serviceaccount:sa-<user>:app-sa" cannot list resource "pods" ...
+  --token="$TOKEN" get pods -n $NS || echo "EXPECTED ERROR"
+# Error from server (Forbidden): pods is forbidden: User "system:serviceaccount:sa-<user>:api-reader" cannot list resource "pods" ...
 rm /tmp/ca-$NS.crt
 ```
-
-The token authenticates the request, but the service account has no permission by default: RBAC denies it.
-
----
-
-## Part 7: Inspect Token Details
-
-Inspect JWT token
-
-{{%expand "Answer" %}}
-
-
-```bash
-# Get full token details
-APP_TOKEN=$(kubectl exec app-pod -n $NS -- cat /var/run/secrets/kubernetes.io/serviceaccount/token)
-
-# Decode header
-echo "=== JWT Header ==="
-echo $APP_TOKEN | jq -R 'split(".")[0] | gsub("-";"+") | gsub("_";"/") | @base64d | fromjson'
-
-# Decode payload
-echo "=== JWT Payload ==="
-echo $APP_TOKEN | jq -R 'split(".")[1] | gsub("-";"+") | gsub("_";"/") | @base64d | fromjson'
-
-# Key fields in the payload:
-# - iss: issuer, the API server (https://kubernetes.default.svc.cluster.local on kind)
-# - aud: audience, the API server
-# - sub: system:serviceaccount:<namespace>:<service account>
-# - kubernetes.io: namespace, service account, pod and node: the token is bound to the pod
-# - iat, exp: issue and expiration times
-```
-
 {{% /expand%}}
 
----
+## Part 6: A pod without a token
 
-## Part 8: Multiple Containers, Same Token
+A pod which does not call the API server does not need a token: a stolen token is a risk for nothing. Create a pod `no-token` which runs with the service account `api-reader`, but does not get its token. Check it.
 
-All containers in a pod share the same service account token.
-
+{{%expand "Solution" %}}
 ```bash
-# Create a pod with multiple containers
 cat <<EOF | kubectl apply -f -
 apiVersion: v1
 kind: Pod
 metadata:
-  name: multi-container-pod
-  namespace: $NS
+  name: no-token
 spec:
-  serviceAccountName: monitor-sa
+  serviceAccountName: api-reader
+  automountServiceAccountToken: false
   containers:
-  - name: container1
-    image: nginx:alpine
-    command: ["sleep", "3600"]
-  - name: container2
-    image: busybox:1.37
-    command: ["sleep", "3600"]
+  - name: client
+    image: curlimages/curl:8.11.1
+    command: ["sleep", "infinity"]
 EOF
-
-# Wait for ready
-kubectl wait --for=condition=ready pod/multi-container-pod -n $NS --timeout=60s
+kubectl wait --for=condition=Ready pod/no-token
+kubectl exec no-token -- ls /var/run/secrets/kubernetes.io/serviceaccount || echo "EXPECTED ERROR"
+# ls: /var/run/secrets/kubernetes.io/serviceaccount: No such file or directory
 ```
 
-Check tokens in both containers
-
-{{%expand "Answer" %}}
-
-```bash
-SA_DIR=/var/run/secrets/kubernetes.io/serviceaccount
-T1=$(kubectl exec multi-container-pod -n $NS -c container1 -- cat $SA_DIR/token)
-T2=$(kubectl exec multi-container-pod -n $NS -c container2 -- cat $SA_DIR/token)
-[ "$T1" = "$T2" ] && echo "Same token in both containers"
-# Same token in both containers
-```
-
+`automountServiceAccountToken: false` can also be set in the service account: then no pod of this service account gets the token, unless the pod sets `automountServiceAccountToken: true`. The pod setting wins.
 {{% /expand%}}
 
-**They're identical!** The token is a volume of the pod, mounted in each container.
+## Part 7: kubectl proxy
 
----
+`kubectl proxy` opens a local HTTP port, and forwards the requests to the API server with the credentials of your kubeconfig: `curl` can then call the API without a token or a certificate.
+
+In a pod, `kubectl proxy` uses the token of the service account of the pod instead: the [RBAC lab]({{% ref "/1_Labs/rbac" %}}) runs it in an `ambassador` container, so that the main container calls the API on `localhost:8001` with the rights of the service account.
+
+### Step 1: Start `kubectl proxy`
+
+The server is shared by the trainees: each one uses a port of their own, computed from their user id.
+
+```bash
+PORT=$((8000 + $(id -u) % 1000))
+kubectl proxy --port=$PORT &
+PROXY_PID=$!
+sleep 2
+```
+
+### Step 2: List the Services of a namespace with `curl`
+
+List the Services of the `default` namespace through the proxy, and display only their names.
+
+{{%expand "Answer" %}}
+```bash
+curl -s http://localhost:$PORT/api/v1/namespaces/default/services | jq -r '.items[].metadata.name'
+# kubernetes
+```
+
+The path of a resource is `/api/v1/namespaces/<namespace>/<resource>` for the core API group, and `/apis/<group>/<version>/namespaces/<namespace>/<resource>` for the others, for example `/apis/apps/v1/namespaces/default/deployments`.
+{{% /expand%}}
+
+### Step 3: Which rights?
+
+With which identity does the proxy call the API server? What would happen with `kubectl proxy --address=0.0.0.0`?
+
+{{%expand "Answer" %}}
+```bash
+curl -s http://localhost:$PORT/apis/authentication.k8s.io/v1/selfsubjectreviews -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"apiVersion":"authentication.k8s.io/v1","kind":"SelfSubjectReview"}' | jq '.status.userInfo.username'
+# "kubernetes-admin"
+```
+
+The proxy uses your identity, here the administrator of the cluster: every process which can reach the port has your rights, without authentication. By default, the proxy only listens on `127.0.0.1`. With `--address=0.0.0.0`, anybody on the network would be administrator of the cluster: never expose it.
+{{% /expand%}}
+
+### Step 4: Stop the proxy
+
+```bash
+kill $PROXY_PID
+```
+
+Only stop your own proxy: `pkill kubectl` would also stop your other `kubectl` commands, like a `port-forward`.
 
 ## Cleanup
 
 ```bash
 kubectl delete namespace $NS
+kubectl config set-context --current --namespace=default
 ```
 
----
+## Key takeaways
 
-## Key Takeaways
+1. Every pod runs with a service account: `default` if it does not set `serviceAccountName`.
+2. The kubelet mounts the token, the CA certificate and the namespace in `/var/run/secrets/kubernetes.io/serviceaccount/`, in every container of the pod: all the containers of a pod share its token.
+3. The token is a JWT signed by the API server, bound to the pod and to its service account: readable by anybody, usable by anybody who steals it.
+4. **The token authenticates, RBAC authorizes**: without a RoleBinding, the API server answers `403 Forbidden`.
+5. A pod which does not call the API server should not get a token: `automountServiceAccountToken: false`.
+6. `kubectl proxy` gives a local, unauthenticated access to the API with your own rights: useful to explore the API with `curl`, dangerous if exposed.
 
-1. **Every pod uses a service account** - default if not specified
-2. **Tokens are JWT** - they contain namespace, SA name, and other metadata
-3. **Tokens are auto-mounted** at `/var/run/secrets/kubernetes.io/serviceaccount/`
-4. **Three files are mounted**: `token`, `ca.crt`, `namespace`
-5. **Each pod gets its own token**, bound to the pod and to its service account
-6. **All containers in a pod share the same token**
-7. **Tokens authenticate, RBAC authorizes** (permissions need separate Role/RoleBinding)
-
----
-
-## Exercises
-
-1. Create a service account named `my-app-sa` and use it in a pod
-2. Extract the token and decode its payload to see all claims
-3. Create two pods with different service accounts and compare their tokens
-
----
-
-## Next Steps
-
-To give service accounts actual permissions, you need to learn about:
-- **Role** and **RoleBinding** (namespace-scoped permissions)
-- **ClusterRole** and **ClusterRoleBinding** (cluster-wide permissions)
-- **RBAC** (Role-Based Access Control)
+Next: the [RBAC lab]({{% ref "/1_Labs/rbac" %}}) gives permissions to service accounts.
