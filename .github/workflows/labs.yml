@@ -17,11 +17,19 @@ jobs:
   lab:
     name: ${{ matrix.lab }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    # rollout waits on several 10-replica rollouts
+    timeout-minutes: ${{ matrix.lab == 'rollout' && 60 || 30 }}
     strategy:
       fail-fast: false
       matrix:
         lab:
+          # OpenShift administration training, kubernetes part
+          - antiaffinity
+          - controller
+          - mongo
+          - multi-container-patterns
+          - rollout
+          # CKS training
           - allowed-registries
           - apparmor
           - audit-logs
@@ -61,7 +69,13 @@ jobs:
           kind version; kubectx --help >/dev/null; helm version --short; kubectl version --client; trivy --version; cosign version
       - name: Create the shared kind cluster (kind-kind)
         run: |
-          kind create cluster --name kind --wait 120s
+          # antiaffinity spreads pods over 3 workers and reserves one of them for infra pods
+          if [ "${{ matrix.lab }}" = antiaffinity ]; then
+            printf 'kind: Cluster\napiVersion: kind.x-k8s.io/v1alpha4\nnodes:\n- role: control-plane\n- role: worker\n- role: worker\n- role: worker\n' > kind-config.yaml
+            kind create cluster --name kind --config kind-config.yaml --wait 120s
+          else
+            kind create cluster --name kind --wait 120s
+          fi
           # The service account controller must be running before the labs create pods
           until kubectl get serviceaccount default -n default >/dev/null 2>&1; do sleep 2; done
       - name: Run the lab page
