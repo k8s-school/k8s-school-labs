@@ -20,10 +20,23 @@ Create a pod with an init container and a sidecar - **There are 2 bugs to fix!**
 - **Main container**: nginx 1.25.3 web server
 - **Sidecar**: counts requests in access logs every 10 seconds
 
-### Task
-Deploy the following pod and fix the errors:
+### Setup
 
-```yaml
+The cluster is shared by the trainees: work in a namespace of your own.
+
+```bash
+# The shared kind cluster
+kubectx kind-kind
+NS=multi-container-$(whoami)
+kubectl create namespace $NS
+kubectl config set-context --current --namespace=$NS
+```
+
+### Task
+Save the following pod in `webapp-demo.yaml`, deploy it and fix the errors:
+
+```bash
+cat > webapp-demo.yaml <<'EOF'
 apiVersion: v1
 kind: Pod
 metadata:
@@ -75,6 +88,7 @@ spec:
     emptyDir: {}
   - name: logs
     emptyDir: {}
+EOF
 ```
 
 ### Questions
@@ -89,6 +103,7 @@ spec:
 
 ### Debugging Commands
 
+<!-- ci-skip -->
 ```bash
 # Deploy the pod
 kubectl apply -f webapp-demo.yaml
@@ -97,8 +112,15 @@ kubectl apply -f webapp-demo.yaml
 kubectl get pod webapp-demo
 ```
 
+<!-- ci-exec
+# The API server rejects the buggy pod: the volume names do not match
+if out=$(kubectl apply -f webapp-demo.yaml 2>&1); then echo "buggy pod accepted"; exit 1; fi
+echo "$out" | grep 'volumeMounts\[0\].name: Not found'
+-->
+
 {{%expand "Troubleshooting" %}}
 
+<!-- ci-skip -->
 ```bash
 # Check init container logs
 kubectl logs webapp-demo -c setup-content
@@ -139,7 +161,8 @@ curl localhost:808<ID>
 
 ### Corrected YAML
 
-```yaml
+```bash
+cat > webapp-demo.yaml <<'EOF'
 apiVersion: v1
 kind: Pod
 metadata:
@@ -191,6 +214,14 @@ spec:
     emptyDir: {}
   - name: logs
     emptyDir: {}
+EOF
+kubectl apply -f webapp-demo.yaml
+kubectl wait --for=condition=Ready pod/webapp-demo --timeout=120s
+# The init container wrote the page served by nginx
+kubectl exec webapp-demo -c nginx -- curl -s localhost
+# The sidecar counts the requests in the shared log volume
+sleep 11
+kubectl logs webapp-demo -c request-counter --tail=2
 ```
 
 {{% /expand%}}

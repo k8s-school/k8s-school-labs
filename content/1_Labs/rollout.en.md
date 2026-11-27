@@ -120,9 +120,20 @@ Update the image to `k8sschool/kuard-amd64:1.9.10`, with the change cause `Updat
 ```bash
 sed -i 's/kuard-amd64:green/kuard-amd64:1.9.10/; s/Update to green kuard/Update to kuard 1.9.10/' $HOME/tmp/kuard.yaml
 kubectl apply -f $HOME/tmp/kuard.yaml
+```
+
+<!-- ci-skip -->
+```bash
 kubectl rollout status deployment kuard --timeout=60s
 # Waiting for deployment "kuard" rollout to finish: 5 out of 10 new replicas have been updated...
 # error: timed out waiting for the condition
+```
+
+<!-- ci-exec
+if kubectl rollout status deployment kuard --timeout=60s; then echo "rollout should be stuck"; exit 1; fi
+-->
+
+```bash
 kubectl get replicaset -l app=kuard
 kubectl get pods -l app=kuard
 kubectl describe pod -l app=kuard | grep -A3 "Failed"

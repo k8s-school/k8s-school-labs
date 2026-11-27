@@ -61,10 +61,11 @@ Then reserve the infra node:
 ```bash
 # Reuse the infra node if another trainee already reserved it, else reserve the last worker
 INFRA_NODE=$(kubectl get nodes -l dedicated=infra -o jsonpath='{.items[*].metadata.name}')
-INFRA_NODE=${INFRA_NODE:-${WORKERS[-1]}}
-# If the node is already reserved, 'not labeled' and 'already has dedicated taint(s)' are expected
-kubectl label node $INFRA_NODE dedicated=infra
-kubectl taint node $INFRA_NODE dedicated=infra:NoSchedule
+if [ -z "$INFRA_NODE" ]; then
+  INFRA_NODE=${WORKERS[-1]}
+  kubectl label node $INFRA_NODE dedicated=infra
+  kubectl taint node $INFRA_NODE dedicated=infra:NoSchedule
+fi
 kubectl get nodes -L dedicated -o custom-columns=NAME:.metadata.name,TAINTS:.spec.taints
 ```
 
@@ -79,7 +80,8 @@ Never use `--overwrite` or remove this label and taint: the exercises of the oth
 Use the image `nginxinc/nginx-unprivileged:alpine`, container port `8080`.
 
 {{%expand "Solution" %}}
-```yaml
+```bash
+cat > deployment.yaml <<'EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -99,6 +101,7 @@ spec:
         image: nginxinc/nginx-unprivileged:alpine
         ports:
         - containerPort: 8080
+EOF
 ```
 
 ```bash
@@ -141,7 +144,8 @@ The `topologyKey` value will be `kubernetes.io/hostname` because pods must not b
 {{% /notice %}}
 
 {{%expand "Solution" %}}
-```yaml
+```bash
+cat > deployment.yaml <<'EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -171,6 +175,7 @@ spec:
         image: nginxinc/nginx-unprivileged:alpine
         ports:
         - containerPort: 8080
+EOF
 ```
 {{% /expand%}}
 
@@ -178,11 +183,19 @@ spec:
 
 Apply the updated `deployment.yaml` and watch the rollout:
 
+<!-- ci-skip -->
 ```bash
 kubectl apply -f deployment.yaml
 kubectl rollout status deployment nginx --timeout=60s
 kubectl get pods -o wide
 ```
+
+<!-- ci-exec
+kubectl apply -f deployment.yaml
+# Expected: the rollout gets stuck, a new pod stays Pending
+if kubectl rollout status deployment nginx --timeout=30s; then echo "rollout should be stuck"; exit 1; fi
+kubectl get pods -o wide
+-->
 
 The rollout does not finish: a new pod stays `Pending`. Find out why, then fix it.
 
@@ -347,7 +360,8 @@ You also need a node affinity: `$INFRA_NODE` has the label `dedicated=infra`.
 {{% /notice %}}
 
 {{%expand "Solution" %}}
-```yaml
+```bash
+cat > infra.yaml <<'EOF'
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -381,6 +395,7 @@ spec:
         image: nginxinc/nginx-unprivileged:alpine
         ports:
         - containerPort: 8080
+EOF
 ```
 
 ```bash
@@ -485,8 +500,20 @@ kubectl patch deployment infra --type=json -p '[{
 kubectl get deployment infra -o jsonpath='{.spec.template.spec.tolerations}' | jq
 kubectl rollout status deployment infra
 kubectl taint node $INFRA_NODE maintenance=true:NoExecute
+```
+
+Watch the pods (`Ctrl-C` to stop):
+
+<!-- ci-skip -->
+```bash
 kubectl get pods -l app=infra -o wide -w
 ```
+
+<!-- ci-exec
+# Past tolerationSeconds, the first pods have been evicted and replaced
+sleep 75
+kubectl get pods -l app=infra -o wide
+-->
 
 The `infra` pods stay on `$INFRA_NODE` for 60 seconds, then they are evicted.
 Their replacements are scheduled on `$INFRA_NODE` again: the toleration also matches at scheduling time, whatever `tolerationSeconds` is. They are evicted 60 seconds later, and so on.
@@ -534,6 +561,7 @@ kubectl get nodes -o custom-columns=NAME:.metadata.name,TAINTS:.spec.taints
 
 The whole lab is automated and validated in [openshift-advanced](https://github.com/k8s-school/openshift-advanced/blob/master/labs/5_scheduler/ex1-placement.sh):
 
+<!-- ci-skip -->
 ```bash
 # Trainee: exercises 1 to 3, several trainees can run it at the same time
 ./labs/5_scheduler/ex1-placement.sh

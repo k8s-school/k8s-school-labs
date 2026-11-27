@@ -30,7 +30,12 @@ kubectl apply -f https://raw.githubusercontent.com/k8s-school/k8s-school/master/
 kubectl apply -f https://raw.githubusercontent.com/k8s-school/k8s-school/master/labs/1_kubernetes/15-11-mongo-service.yaml
 ```
 
-Check that the pods start in order.
+Check that the pods start in order: `mongo-1` only starts once `mongo-0` is ready.
+
+```bash
+kubectl get pods -l app=mongo
+kubectl rollout status statefulset mongo --timeout=300s
+```
 
 Start a shell in an Ubuntu pod (`kubectl run -i --rm --tty shell --image=ubuntu:24.04 -- bash`), install `nslookup` or `dig`, and attempt a DNS resolution of:
 
@@ -83,9 +88,17 @@ What are the areas for improvement for this StatefulSet?
 
 First, delete the MongoDB StatefulSet.
 
+```bash
+kubectl delete statefulset mongo
+```
+
 ### Adding an Automated Configuration Script
 
 Apply the [mongo-configmap.yaml](https://github.com/k8s-school/k8s-school/blob/master/labs/1_kubernetes/15-12-mongo-configmap.yaml) file.
+
+```bash
+kubectl apply -f https://raw.githubusercontent.com/k8s-school/k8s-school/master/labs/1_kubernetes/15-12-mongo-configmap.yaml
+```
 
 ### Adding Persistent Storage
 
@@ -93,11 +106,29 @@ Using [this example](https://kubernetes.io/docs/concepts/workloads/controllers/s
 
 {{%expand "Online Solution" %}}
 https://github.com/k8s-school/k8s-school/blob/master/labs/1_kubernetes/.solution/15-14-mongo-pvc.yaml
+
+```bash
+kubectl apply -f https://raw.githubusercontent.com/k8s-school/k8s-school/master/labs/1_kubernetes/.solution/15-14-mongo-pvc.yaml
+```
 {{% /expand%}}
 
 Verify that the StatefulSet has started correctly, then list the `PVs` and `PVCs`.
 
+```bash
+kubectl rollout status statefulset mongo --timeout=300s
+kubectl get pv,pvc
+```
+
 Also, ensure that all nodes are subscribed to the cluster using the following command:
+
+<!-- ci-exec
+# The init-mongo sidecar configures the replica set: wait for a primary and 3 healthy members
+for i in $(seq 60); do
+  n=$(kubectl exec mongo-0 -c mongodb -- mongosh --quiet --eval 'rs.status().members.filter(m => m.health == 1 && (m.stateStr == "PRIMARY" || m.stateStr == "SECONDARY")).length' 2>/dev/null || echo 0)
+  [ "$n" = 3 ] && break
+  sleep 5
+done
+-->
 
 ```bash
 kubectl exec mongo-0 -c mongodb -- mongosh --quiet --eval 'rs.status().members.map(m => m.name + " " + m.stateStr)'
