@@ -95,6 +95,7 @@ kubectl get pods -l app=kuard --show-labels
 
 In a second terminal, watch the ReplicaSets:
 
+<!-- ci-skip -->
 ```bash
 kubectl get replicaset -l app=kuard -w
 ```

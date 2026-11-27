@@ -66,7 +66,7 @@ if [ -z "$INFRA_NODE" ]; then
   kubectl label node $INFRA_NODE dedicated=infra
   kubectl taint node $INFRA_NODE dedicated=infra:NoSchedule
 fi
-kubectl get nodes -L dedicated -o custom-columns=NAME:.metadata.name,TAINTS:.spec.taints
+kubectl get nodes -o custom-columns=NAME:.metadata.name,DEDICATED:.metadata.labels.dedicated,TAINTS:.spec.taints
 ```
 
 {{% notice warning %}}
@@ -426,7 +426,7 @@ INFRA_NODE=${INFRA_NODE:-${WORKERS[-1]}}
 # If the node is already reserved, 'not labeled' and 'already has dedicated taint(s)' are expected
 kubectl label node $INFRA_NODE dedicated=infra || true
 kubectl taint node $INFRA_NODE dedicated=infra:NoSchedule || true
-kubectl get nodes -L dedicated -o custom-columns=NAME:.metadata.name,TAINTS:.spec.taints
+kubectl get nodes -o custom-columns=NAME:.metadata.name,DEDICATED:.metadata.labels.dedicated,TAINTS:.spec.taints
 
 kubectl create deployment nginx --image=nginxinc/nginx-unprivileged:alpine --replicas=6
 
