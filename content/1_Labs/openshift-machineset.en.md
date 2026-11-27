@@ -98,7 +98,7 @@ oc get $SOURCE -n $MAPI -o jsonpath='{.spec.template.spec.providerSpec.value}' |
 - `location`: the Azure region
 - `zone`: the availability zone, `1`, `2` or `3`; on the Node, the cloud controller manager turns it into the label `topology.kubernetes.io/zone=<region>-<zone>`, e.g. `francecentral-1`
 - `vmSize`: the VM type, which sets the CPU and memory of the node
-- `image`: the RHCOS image of the VM. `image.resourceID` points to the image the installer uploaded to an Azure Compute Gallery, in the cluster resource group (`/resourceGroups/<infra_id>-rg/providers/Microsoft.Compute/galleries/...`). A Marketplace image is given by `publisher`, `offer`, `sku` and `version` instead, with an empty `resourceID`
+- `image`: the RHCOS image of the VM. Recent OpenShift versions use a Marketplace image published by Red Hat, given by `publisher`, `offer`, `sku` and `version` (e.g. `azureopenshift`, `aro4`, `aro_422-v2`), with an empty `resourceID`. Older versions set `image.resourceID` instead, pointing to an image the installer uploaded to an Azure Compute Gallery in the cluster resource group (`/resourceGroups/<infra_id>-rg/providers/Microsoft.Compute/galleries/...`)
 - `subnet`: the subnet of the cluster network the VM NIC is attached to (`<infra_id>-worker-subnet`)
 
 A MachineSet is bound to **one** zone: to spread nodes across zones, use one MachineSet per zone.
@@ -226,7 +226,7 @@ oc get node -l training/trainee=$ID -L topology.kubernetes.io/zone
 
 The node labels come from the MachineSet: every node created by it gets them, so `nodeSelector` and affinities keep working when the MachineSet replaces a node. The label `topology.kubernetes.io/zone` is set by the cloud controller manager: use it in `topologySpreadConstraints` to spread an application across zones.
 
-**Infrastructure nodes.** A MachineSet can also set taints on its nodes. OpenShift uses it to dedicate nodes to the infrastructure components (router, internal registry, monitoring): they no longer compete with the applications for resources. See [Creating infrastructure machine sets](https://docs.redhat.com/en/documentation/openshift_container_platform/4.21/html/machine_management/creating-infrastructure-machinesets) in the OpenShift documentation, and the [pod placement lab]({{% ref "/1_Labs/antiaffinity" %}}) for taints and tolerations.
+**Infrastructure nodes.** A MachineSet can also set taints on its nodes. OpenShift uses it to dedicate nodes to the infrastructure components (router, internal registry, monitoring): they no longer compete with the applications for resources. See [Creating infrastructure machine sets](https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/machine_management/creating-infrastructure-machinesets) in the OpenShift documentation, and the [pod placement lab]({{% ref "/1_Labs/antiaffinity" %}}) for taints and tolerations.
 {{% /expand%}}
 
 ## Exercise 5: a Machine without its MachineSet
@@ -247,9 +247,11 @@ oc get $MACHINE -n $MAPI -o json | jq --arg n "$NEW-copy" '
   del(.metadata.uid, .metadata.resourceVersion, .metadata.creationTimestamp, .metadata.generation,
       .metadata.managedFields, .metadata.generateName, .metadata.ownerReferences, .spec.providerID, .status)
   | .metadata.name = $n' | oc apply -f -
+# The warning about the finalizer "machine.machine.openshift.io" is harmless:
+# it only advises a domain-qualified finalizer name
 oc get machines -n $MAPI -l machine.openshift.io/cluster-api-machineset=$NEW
 oc logs -n $MAPI deployment/machine-api-controllers -c machineset-controller | grep $NEW
-# controller.go:302] Too many replicas for machine.openshift.io/v1beta1, Kind=MachineSet openshift-machine-api/<name>, need 1, deleting 1
+# ... Too many replicas for machine.openshift.io/v1beta1, Kind=MachineSet openshift-machine-api/<name>, need 1, deleting 1
 ```
 
 The copy keeps the label `machine.openshift.io/cluster-api-machineset`: it matches the selector of your MachineSet, which now sees 2 Machines for 1 replica, and deletes one of them. With the default `spec.deletePolicy: Random`, it can delete the new Machine **or the one running your pods**.
@@ -274,4 +276,4 @@ Scaling down drains the node first: its pods are evicted, then the VM is deleted
 ## Going further
 
 - Autoscaling: a `ClusterAutoscaler` (one per cluster) and a `MachineAutoscaler` per MachineSet scale the MachineSets when pods are `Pending` for lack of resources (trainer demo)
-- The OpenShift documentation: [Machine management](https://docs.redhat.com/en/documentation/openshift_container_platform/4.21/html/machine_management/index), [Creating a compute machine set on Azure](https://docs.redhat.com/en/documentation/openshift_container_platform/4.21/html/machine_management/managing-compute-machines-with-the-machine-api#creating-machineset-azure)
+- The OpenShift documentation: [Machine management](https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/machine_management/index), [Creating a compute machine set on Azure](https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/machine_management/managing-compute-machines-with-the-machine-api#creating-machineset-azure)
