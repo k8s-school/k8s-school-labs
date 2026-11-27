@@ -86,7 +86,11 @@ Where is the token mounted in the container? Display it.
 
 {{%expand "Solution" %}}
 ```bash
-kubectl get pod client -o jsonpath='{.spec.volumes[0]}{"\n"}'
+# Where: the mount point of the service account volume
+kubectl get pod client -o jsonpath='{range .spec.containers[0].volumeMounts[*]}{.name}{"\t"}{.mountPath}{"\n"}{end}'
+# kube-api-access-xxxxx   /var/run/secrets/kubernetes.io/serviceaccount
+# What: the projected volume behind it (token + CA + namespace)
+kubectl get pod client -o jsonpath='{.spec.volumes[?(@.projected)]}{"\n"}'
 kubectl exec client -- ls /var/run/secrets/kubernetes.io/serviceaccount
 # ca.crt  namespace  token
 kubectl exec client -- cat /var/run/secrets/kubernetes.io/serviceaccount/token; echo
