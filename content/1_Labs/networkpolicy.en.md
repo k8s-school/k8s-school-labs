@@ -3,7 +3,7 @@ title: 'NetworkPolicy'
 date: 2024-06-06T14:15:26+10:00
 draft: false
 weight: 75
-tags: ["Kubernetes", "NetworkPolicy", "Security", "CKS"]
+tags: ["Kubernetes", "NetworkPolicy", "Security", "CKS", "OpenShift"]
 ---
 
 **Author:** Fabrice JAMMES ([LinkedIn](https://www.linkedin.com/in/fabrice-jammes-5b29b042/)).

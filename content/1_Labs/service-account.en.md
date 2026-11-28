@@ -3,7 +3,7 @@ title: 'Service accounts, tokens and kubectl proxy'
 date: 2025-11-18T14:15:26+10:00
 draft: false
 weight: 64
-tags: ["kubernetes", "service account", "JWT token", "kubectl", "api server", "curl"]
+tags: ["kubernetes", "service account", "JWT token", "kubectl", "api server", "curl", "OpenShift"]
 aliases:
   - /en/1_labs/kubectl-proxy/
 ---

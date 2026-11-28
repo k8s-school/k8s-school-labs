@@ -3,7 +3,7 @@ title: 'RBAC monitoring'
 date: 2024-06-06T14:15:26+10:00
 draft: false
 weight: 70
-tags: ["Kubernetes", "RBAC", "Authorization", "Monitoring", "Security", "CKA", "CKS"]
+tags: ["Kubernetes", "RBAC", "Authorization", "Monitoring", "Security", "CKA", "CKS", "OpenShift"]
 ---
 
 **Author:** Fabrice JAMMES ([LinkedIn](https://www.linkedin.com/in/fabrice-jammes-5b29b042/)).

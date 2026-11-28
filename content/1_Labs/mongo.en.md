@@ -3,7 +3,7 @@ title: 'Understanding StatefulSets'
 date: 2025-02-25T14:15:26+10:00
 draft: false
 weight: 190
-tags: ["Kubernetes", "StatefulSet", "Storage", "MongoDB", "Installation", "CKA"]
+tags: ["Kubernetes", "StatefulSet", "Storage", "MongoDB", "Installation", "CKA", "OpenShift"]
 ---
 
 ## Setup

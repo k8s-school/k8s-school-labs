@@ -63,6 +63,8 @@ EOF
 
 Check that the `PodSecurity` admission plugin is enabled, with `kube-apiserver -h`.
 
+On OpenShift, the API server does not run in `kube-system` but in `openshift-kube-apiserver`: skip this exercise, Pod Security Admission is always enabled there.
+
 {{%expand "Solution" %}}
 ```bash
 APISERVER_POD=$(kubectl -n kube-system get pods -l component=kube-apiserver -o jsonpath='{.items[0].metadata.name}')

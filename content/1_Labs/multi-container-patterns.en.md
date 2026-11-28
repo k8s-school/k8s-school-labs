@@ -3,7 +3,7 @@ title: 'Multi-Container Pod Design Patterns'
 date: 2025-11-24T14:15:26+10:00
 draft: false
 weight: 15
-tags: ["kubernetes", "pod", "containers"]
+tags: ["kubernetes", "pod", "containers", "OpenShift"]
 ---
 
 **Auteur:** Fabrice JAMMES ([LinkedIn](https://www.linkedin.com/in/fabrice-jammes-5b29b042/)).
