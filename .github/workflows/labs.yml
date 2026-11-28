@@ -57,6 +57,10 @@ jobs:
         run: |
           curl -fsSLo kind https://kind.sigs.k8s.io/dl/v0.31.0/kind-linux-amd64
           sudo install kind /usr/local/bin/kind
+          # kubectl matching the kind node image (kind v0.31.0: v1.35.0), as ktbx installs it
+          # on the training server: the runner's own kubectl is several minor versions ahead.
+          curl -fsSLo kubectl https://dl.k8s.io/release/v1.35.11/bin/linux/amd64/kubectl
+          sudo install kubectl /usr/local/bin/kubectl
           curl -fsSL https://github.com/ahmetb/kubectx/releases/download/v0.9.5/kubectx_v0.9.5_linux_x86_64.tar.gz | tar xz kubectx
           sudo install kubectx /usr/local/bin/kubectx
           curl -fsSL https://get.helm.sh/helm-v3.19.0-linux-amd64.tar.gz | tar xz linux-amd64/helm
