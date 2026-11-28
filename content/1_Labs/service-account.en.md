@@ -149,8 +149,6 @@ Each pod gets a token of its own, which carries its service account.
 
 ## Part 5: Call the API server with the token
 
-### From inside the pod
-
 Use the token to list the pods of your namespace. What is the answer? Why?
 
 {{%expand "Solution" %}}
@@ -162,33 +160,6 @@ curl -s --cacert $SA/ca.crt -H "Authorization: Bearer $(cat $SA/token)" \
 ```
 
 The API server answers `403 Forbidden`: the token **authenticates** the pod as `system:serviceaccount:<namespace>:api-reader`, but no RBAC rule **authorizes** this identity to list pods. The [RBAC lab]({{% ref "/1_Labs/rbac" %}}) grants these permissions.
-{{% /expand%}}
-
-### From your terminal
-
-A stolen token works outside the pod too. Call the API server with the token of `client`, from your terminal.
-
-{{% notice warning %}}
-`kubectl --token` alone is not enough: kubectl still sends the client certificate of your kubeconfig, and the API server authenticates you as the administrator. `--kubeconfig=/dev/null` leaves out all the credentials of your kubeconfig.
-{{% /notice %}}
-
-{{%expand "Solution" %}}
-```bash
-# Get the token, and the CA certificate which signed the certificate of the API server
-TOKEN=$(kubectl exec client -- cat /var/run/secrets/kubernetes.io/serviceaccount/token)
-kubectl exec client -- cat /var/run/secrets/kubernetes.io/serviceaccount/ca.crt > /tmp/ca-$NS.crt
-APISERVER=$(kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}')
-
-# Only the token: which identity does the API server see?
-kubectl --kubeconfig=/dev/null --server="$APISERVER" --certificate-authority=/tmp/ca-$NS.crt \
-  --token="$TOKEN" auth whoami
-# Username   system:serviceaccount:sa-<user>:api-reader
-
-kubectl --kubeconfig=/dev/null --server="$APISERVER" --certificate-authority=/tmp/ca-$NS.crt \
-  --token="$TOKEN" get pods -n $NS || echo "EXPECTED ERROR"
-# Error from server (Forbidden): pods is forbidden: User "system:serviceaccount:sa-<user>:api-reader" cannot list resource "pods" ...
-rm /tmp/ca-$NS.crt
-```
 {{% /expand%}}
 
 ## Part 6: A pod without a token
@@ -270,6 +241,33 @@ kill $PROXY_PID
 ```
 
 Only stop your own proxy: `pkill kubectl` would also stop your other `kubectl` commands, like a `port-forward`.
+
+## Bonus: call the API server with a stolen token
+
+An alternative to `kubectl proxy` to call the API server from your terminal, but with another identity: `kubectl proxy` uses the credentials of your kubeconfig (the administrator), here you only send the token of `client`. A stolen token works outside the pod too.
+
+{{% notice warning %}}
+`kubectl --token` alone is not enough: kubectl still sends the client certificate of your kubeconfig, and the API server authenticates you as the administrator. `--kubeconfig=/dev/null` leaves out all the credentials of your kubeconfig.
+{{% /notice %}}
+
+{{%expand "Solution" %}}
+```bash
+# Get the token, and the CA certificate which signed the certificate of the API server
+TOKEN=$(kubectl exec client -- cat /var/run/secrets/kubernetes.io/serviceaccount/token)
+kubectl exec client -- cat /var/run/secrets/kubernetes.io/serviceaccount/ca.crt > /tmp/ca-$NS.crt
+APISERVER=$(kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}')
+
+# Only the token: which identity does the API server see?
+kubectl --kubeconfig=/dev/null --server="$APISERVER" --certificate-authority=/tmp/ca-$NS.crt \
+  --token="$TOKEN" auth whoami
+# Username   system:serviceaccount:sa-<user>:api-reader
+
+kubectl --kubeconfig=/dev/null --server="$APISERVER" --certificate-authority=/tmp/ca-$NS.crt \
+  --token="$TOKEN" get pods -n $NS || echo "EXPECTED ERROR"
+# Error from server (Forbidden): pods is forbidden: User "system:serviceaccount:sa-<user>:api-reader" cannot list resource "pods" ...
+rm /tmp/ca-$NS.crt
+```
+{{% /expand%}}
 
 ## Cleanup
 
