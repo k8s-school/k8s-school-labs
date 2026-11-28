@@ -137,7 +137,8 @@ if kubectl rollout status deployment kuard --timeout=60s; then echo "rollout sho
 ```bash
 kubectl get replicaset -l app=kuard
 kubectl get pods -l app=kuard
-kubectl describe pod -l app=kuard | grep -A3 "Failed"
+# --show-events: since kubectl 1.36, describing several objects (-l) omits their events by default
+kubectl describe pod --show-events -l app=kuard | grep -A3 "Failed"
 ```
 
 The tag `1.9.10` does not exist: the new pods are in `ErrImagePull` / `ImagePullBackOff`. The rollout is stuck, but the application is still available: the rolling update never removes more than `maxUnavailable` ready pods, so 8 green pods still serve traffic.

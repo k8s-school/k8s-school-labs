@@ -201,7 +201,8 @@ The rollout does not finish: a new pod stays `Pending`. Find out why, then fix i
 
 {{%expand "Solution" %}}
 ```bash
-kubectl describe pod -l app=nginx | grep -A5 Events
+# --show-events: since kubectl 1.36, describing several objects (-l) omits their events by default
+kubectl describe pod --show-events -l app=nginx | grep -A5 Events
 # ... 0/4 nodes are available: 1 node(s) had untolerated taint {dedicated: infra},
 # 1 node(s) had untolerated taint {node-role.kubernetes.io/control-plane: },
 # 2 node(s) didn't match pod anti-affinity rules ...

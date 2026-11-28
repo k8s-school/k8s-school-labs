@@ -204,7 +204,7 @@ helm install nginx ./nginx-chart \
 ```bash
 kubectl get pod -l app=nginx \
     -o jsonpath='{range .items[0].spec.containers[*]}{.name}: {.image}{"\n"}{end}'
-kubectl describe pod -l app=nginx | grep -A10 Events:
+kubectl describe pod --show-events -l app=nginx | grep -A10 Events:
 
 # WARNING: Do not run it, ask trainer which owns the registry.
 podman logs local-registry 2>&1 | grep GET

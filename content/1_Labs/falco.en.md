@@ -289,7 +289,7 @@ The rule keeps the default condition, with its future updates, and only gets the
 
 ```bash
 # The Falco pods and their events
-kubectl describe pods -n falco -l app.kubernetes.io/name=falco | tail -20
+kubectl describe pods --show-events -n falco -l app.kubernetes.io/name=falco | tail -20
 # The loaded rules
 kubectl exec -n falco daemonset/falco -c falco -- falco -L | grep -i -E "CKS|Terminal shell"
 ```

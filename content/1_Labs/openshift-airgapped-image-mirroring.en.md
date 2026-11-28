@@ -143,7 +143,7 @@ helm install nginx-mirror ./nginx-chart \
     --wait --timeout 120s
 ```
 
-**Question:** Look at the Pod's image reference (`kubectl get pod -l app=nginx-mirror -o jsonpath='{.items[0].spec.containers[0].image}'`) and at `kubectl describe pod -l app=nginx-mirror` (Events). Where did the image actually come from — `docker.io` or your mirror? How can you tell?
+**Question:** Look at the Pod's image reference (`kubectl get pod -l app=nginx-mirror -o jsonpath='{.items[0].spec.containers[0].image}'`) and at `kubectl describe pod --show-events -l app=nginx-mirror` (Events). Where did the image actually come from — `docker.io` or your mirror? How can you tell?
 
 {{%expand "Answer" %}}
 The Pod's image reference is **unchanged** — still `nginx:1.25.3`, exactly as the chart's default `values.yaml` declares it (`image.repository: nginx`, no registry):
@@ -156,7 +156,7 @@ kubectl get pod -l app=nginx-mirror -o jsonpath='{.items[0].spec.containers[0].i
 The pull event doesn't reveal the source registry either:
 
 ```bash
-kubectl describe pod -l app=nginx-mirror | grep -A6 Events:
+kubectl describe pod --show-events -l app=nginx-mirror | grep -A6 Events:
 # Normal  Pulling  Pulling image "nginx:1.25.3"
 # Normal  Pulled   Successfully pulled image "nginx:1.25.3" in 10.919s ... Image size: 190871508 bytes
 ```
@@ -256,7 +256,7 @@ kubectl get pod -l app=nginx-explicit -o jsonpath='{.items[0].spec.containers[0]
 And the kubelet doesn't even pull anything:
 
 ```bash
-kubectl describe pod -l app=nginx-explicit | grep -A5 Events:
+kubectl describe pod --show-events -l app=nginx-explicit | grep -A5 Events:
 # Normal  Pulled  Container image "<mirror_ip_address>:5000/nginx:1.25.3" already present on machine
 ```
 

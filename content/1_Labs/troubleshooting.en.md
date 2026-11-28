@@ -140,7 +140,8 @@ Why are the pods not scheduled? Fix the Deployment.
 {{%expand "Solution" %}}
 ```bash
 kubectl get pods
-kubectl describe pod -l app=web | grep -A3 Events
+# --show-events: since kubectl 1.36, describing several objects (-l) omits their events by default
+kubectl describe pod --show-events -l app=web | grep -A3 Events
 # Warning  FailedScheduling  default-scheduler  0/4 nodes are available: 1 node(s) had untolerated taint(s),
 #   3 Insufficient memory. preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling.
 ```
@@ -173,7 +174,7 @@ kubectl set image deployment web nginx=nginx:1.27-alpine
 
 {{%expand "Solution" %}}
 ```bash
-kubectl describe pod -l app=web | grep Error:
+kubectl describe pod --show-events -l app=web | grep Error:
 # Error: couldn't find key message in ConfigMap troubleshoot-<id>/web-config
 ```
 
@@ -212,7 +213,7 @@ kubectl rollout restart deployment web
 ```bash
 kubectl get pods
 # web-67547c8b6f-qj4tl   0/1     Running   0          30s
-kubectl describe pod -l app=web | grep Unhealthy
+kubectl describe pod --show-events -l app=web | grep Unhealthy
 # Warning  Unhealthy  kubelet  Readiness probe failed: HTTP probe failed with statuscode: 404
 ```
 
