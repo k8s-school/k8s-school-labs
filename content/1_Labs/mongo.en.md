@@ -201,7 +201,7 @@ The `controller-revision-hash` label points to a `ControllerRevision`: the State
 
 ### Finish the update
 
-Update the other members. In which order are the pods updated? Which member is the primary at the end? Are the data and the PVCs still the same?
+Update the other members. In which order are the pods updated? Which member is the primary at the end? Are the data and the PVCs still the same? When does the StatefulSet move on to the next pod, and what does `Ready` mean for a `mongo` pod (look at the `readinessProbe` of the `mongodb` container)?
 
 {{%expand "Solution" %}}
 ```bash
@@ -223,6 +223,24 @@ kubectl get pvc -o custom-columns=NAME:.metadata.name,VOLUME:.spec.volumeName
 - The pods are updated one at a time, in **reverse ordinal order** (`mongo-1`, then `mongo-0`), and each pod must be `Ready` before the next one is deleted.
 - When the pod of the primary is deleted, the replica set elects a new primary among the secondaries: the primary is not `mongo-0` any more. This is why the clients must connect to the replica set (`?replicaSet=rs0`) and not to a pod.
 - Each new pod gets the PVC of its ordinal back (`database-mongo-<i>`, same volume): the data is not copied, it stays in the volume.
+
+**Ready must mean what the update needs.**
+
+```bash
+kubectl get statefulset mongo -o jsonpath='{.spec.template.spec.containers[0].readinessProbe.exec.command}{"\n"}'
+# ["mongosh","--quiet","--eval","quit(db.hello().isWritablePrimary || db.hello().secondary ? 0 : 1)"]
+```
+
+- The `readinessProbe` reports a member `Ready` only once it is `PRIMARY` or `SECONDARY`, i.e. back in the replica set and replicating.
+- Without it, a pod is `Ready` as soon as its containers start, a few seconds before `mongod` rejoins the replica set. The StatefulSet would then delete the next member too early: with 2 members out of 3 down, the replica set loses its majority and its primary, and the writes fail.
+- The probe has a side effect on the headless Service: by default, its DNS only publishes the `Ready` pods. But a member needs its DNS name **before** it is `Ready`: `mongod` resolves the host names of the replica set configuration (`mongo-1.mongo:27017`...) to find itself in it, and the primary reaches the new member by this name (the `init-mongo` sidecar of the new member sends `rs.add()` to the replica set, so the primary runs it, then sends heartbeats to the new member). Without its DNS name, a member never joins the replica set, so it is never `Ready`, so it never gets its DNS name: from the start, `mongo-0` could not become primary, and the StatefulSet, which creates the pods in order, would never create `mongo-1`. `publishNotReadyAddresses: true` publishes the DNS names of all the pods:
+
+```bash
+kubectl get service mongo -o jsonpath='{.spec.publishNotReadyAddresses}{"\n"}'
+# true
+```
+
+Just after a restart, `rs.status()` on the new member can still answer `Our replica set config is invalid or we are not a member of it` for a few seconds, while `mongod` finds itself in the configuration: this is why the probe, and not the start of the container, tells when the member is back.
 {{% /expand%}}
 
 ### Rollback
