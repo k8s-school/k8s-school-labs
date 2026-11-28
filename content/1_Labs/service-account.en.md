@@ -126,6 +126,7 @@ kubectl exec client -- cat /var/run/secrets/kubernetes.io/serviceaccount/token |
 - `iss` is the issuer (the API server), `aud` the audience: the token is only accepted by the API server.
 - The pod requests a one-hour token (`expirationSeconds: 3607` in the projected volume), and the kubelet renews the file before it expires. But `exp - iat` is one year: the API server extends the tokens mounted in pods (`--service-account-extend-token-expiration`, default `true`), so that old clients which never re-read the file keep working. `kubernetes.io.warnafter` is the real one-hour limit: after it, the API server still accepts the token but flags it as stale (audit annotation and metric).
 - The `kubernetes.io` claim binds the token to the pod and to its node (name and `uid`), and to the service account: the token becomes invalid when the pod is deleted.
+- Bound to the pod does not mean usable only from the pod: the API server checks that the pod still exists, not where the request comes from. Until the pod is deleted or the token expires, whichever comes first, the token works from anywhere: this is why a stolen token is dangerous (see the bonus part).
 - The token is signed by the API server (`alg: RS256`), it is not encrypted: anybody can read it, nobody can modify it.
 {{% /expand%}}
 
