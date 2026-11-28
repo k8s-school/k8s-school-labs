@@ -164,7 +164,7 @@ The API server answers `403 Forbidden`: the token **authenticates** the pod as `
 
 ## Part 6: A pod without a token
 
-A pod which does not call the API server does not need a token: a stolen token is a risk for nothing. Create a pod `no-token` which runs with the service account `api-reader`, but does not get its token. Check it.
+A pod which does not call the API server does not need a token: a mounted token is of no use to it, but an attacker who compromises the pod (through a flaw of the application) can steal it and call the API server. Create a pod `no-token` which runs with the service account `api-reader`, but does not get its token. Check it.
 
 {{%expand "Solution" %}}
 ```bash
