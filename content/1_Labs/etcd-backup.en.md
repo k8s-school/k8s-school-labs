@@ -95,7 +95,7 @@ The values are in protobuf, not in JSON: `etcdctl get` shows them with binary pa
 
 ## Exercise 2: back up etcd
 
-1. Create a ConfigMap `before-backup` in the `default` namespace.
+1. Create a ConfigMap `before-backup` in the `default` namespace. It is a witness: after a restore, it shows whether the cluster really came back to the state of the snapshot.
 2. Save a snapshot of etcd in `/var/lib/etcd/snapshot.db`, with `etcdctl` inside the `etcd` pod.
 3. Check the snapshot with `etcdutl`: its hash, its revision, its number of keys.
 4. Copy the snapshot out of the cluster.
