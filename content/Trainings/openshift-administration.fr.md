@@ -38,12 +38,12 @@ Ressources techniques, utiles dans tous les labs :
 
 **Labs :**
 
+- [etcd administration](https://k8s-school.fr/labs/k8s/en/1_labs/openshift-etcd/index.html)
+- [Kubelet and static pods](https://k8s-school.fr/labs/k8s/en/1_labs/openshift-staticpod/index.html)
+- [Infrastructure pod on OpenShift](https://k8s-school.fr/labs/k8s/en/1_labs/openshift-infrastructure-pod/index.html) : investigation d'un nœud OpenShift
 - [Kubernetes Controllers](https://k8s-school.fr/labs/k8s/en/1_labs/controller/index.html) (optionnel)
 - [Multi-Container Pod Design Patterns](https://k8s-school.fr/labs/k8s/en/1_labs/multi-container-patterns/index.html) (optionnel)
 - [Infrastructure pod](https://k8s-school.fr/labs/k8s/en/1_labs/infrastructure-pod/index.html) : investigation d'un nœud kind (optionnel)
-- [Infrastructure pod on OpenShift](https://k8s-school.fr/labs/k8s/en/1_labs/openshift-infrastructure-pod/index.html) : investigation d'un nœud OpenShift
-- [Kubelet and static pods](https://k8s-school.fr/labs/k8s/en/1_labs/openshift-staticpod/index.html)
-- [etcd administration](https://k8s-school.fr/labs/k8s/en/1_labs/openshift-etcd/index.html)
 
 ### Ingress, Routes et DeploymentConfig
 
@@ -137,8 +137,8 @@ Ressources techniques, utiles dans tous les labs :
 - [Security context](https://k8s-school.fr/labs/k8s/en/1_labs/security-context/index.html) (optionnel, sur kind)
 - [Pod Security Admission](https://k8s-school.fr/labs/k8s/en/1_labs/pod-security-admission/index.html) (optionnel, sur kind)
 - [OpenShift Security Context Constraints (SCC)](https://k8s-school.fr/labs/k8s/en/1_labs/openshift-scc/index.html)
-- [Helm on OpenShift: Migrating to Security Context Constraints](https://k8s-school.fr/labs/k8s/en/1_labs/helm-openshift-migration/index.html) (optionnel)
 - [NetworkPolicy](https://k8s-school.fr/labs/k8s/en/1_labs/networkpolicy/index.html) (optionnel, sur kind)
+- [Helm on OpenShift: Migrating to Security Context Constraints](https://k8s-school.fr/labs/k8s/en/1_labs/helm-openshift-migration/index.html) (optionnel)
 
 ### Autoscaling
 

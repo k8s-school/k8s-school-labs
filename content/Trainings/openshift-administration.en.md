@@ -34,12 +34,12 @@ Technical resources, useful in every lab:
 
 **Labs:**
 
+- [etcd administration]({{% ref "/1_Labs/openshift-etcd" %}})
+- [Kubelet and static pods]({{% ref "/1_Labs/openshift-staticpod" %}})
+- [Infrastructure pod on OpenShift]({{% ref "/1_Labs/openshift-infrastructure-pod" %}}): investigate an OpenShift node
 - [Kubernetes Controllers]({{% ref "/1_Labs/controller" %}}) (optional)
 - [Multi-Container Pod Design Patterns]({{% ref "/1_Labs/multi-container-patterns" %}}) (optional)
 - [Infrastructure pod]({{% ref "/1_Labs/infrastructure-pod" %}}): investigate a kind node (optional)
-- [Infrastructure pod on OpenShift]({{% ref "/1_Labs/openshift-infrastructure-pod" %}}): investigate an OpenShift node
-- [Kubelet and static pods]({{% ref "/1_Labs/openshift-staticpod" %}})
-- [etcd administration]({{% ref "/1_Labs/openshift-etcd" %}})
 
 ### Ingress, Routes and DeploymentConfig
 
@@ -133,8 +133,8 @@ Technical resources, useful in every lab:
 - [Security context]({{% ref "/1_Labs/security-context" %}}) (optional, on kind)
 - [Pod Security Admission]({{% ref "/1_Labs/pod-security-admission" %}}) (optional, on kind)
 - [OpenShift Security Context Constraints (SCC)]({{% ref "/1_Labs/openshift-scc" %}})
-- [Helm on OpenShift: Migrating to Security Context Constraints]({{% ref "/1_Labs/helm-openshift-migration" %}}) (optional)
 - [NetworkPolicy]({{% ref "/1_Labs/networkpolicy" %}}) (optional, on kind)
+- [Helm on OpenShift: Migrating to Security Context Constraints]({{% ref "/1_Labs/helm-openshift-migration" %}}) (optional)
 
 ### Autoscaling
 
