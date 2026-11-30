@@ -77,3 +77,39 @@ kubectl cp -n "openshift-etcd" "$etcd_pod":/var/lib/etcd/etcd-snapshot.db  ./etc
 kubectl describe pod -n "openshift-etcd" "$etcd_pod"
 ```
 {{% /expand%}}
+
+## Going further: the backup and restore scripts of OpenShift
+
+OpenShift provides its own scripts, on each control plane node, in `/usr/local/bin`. They are maintained by the etcd cluster operator: use them rather than `etcdctl` for a real backup.
+
+`cluster-backup.sh` is a wrapper around `etcdctl snapshot save`. It checks the snapshot, and also saves the resources of the static pods of the control plane, needed by the restore:
+
+<!-- ci-skip -->
+```bash
+oc debug --as-root node/<control-plane-node>
+# In the debug pod
+chroot /host
+/usr/local/bin/cluster-backup.sh /home/core/assets/backup
+# ...
+# Snapshot saved at /home/core/assets/backup/snapshot_2026-11-30_124523.db
+# {"hash":785686592,"revision":60554,"totalKey":3784,"totalSize":88399872,"version":"3.6.0"}
+# snapshot db and kube resources are successfully saved to /home/core/assets/backup
+ls /home/core/assets/backup
+# snapshot_2026-11-30_124523.db  static_kuberesources_2026-11-30_124523.tar.gz
+```
+
+The backup is on the node, readable by `root` only: copy it to a secure storage, out of the cluster.
+
+{{% notice warning %}}
+**Do not restore etcd during the training.** A restore stops the control plane and brings the whole cluster back to the state of the backup: on the shared training cluster, it breaks the cluster of all the participants. Try it after the training, on a cluster of your own.
+{{% /notice %}}
+
+The restore procedure, in short:
+
+1. Copy the backup directory to one control plane node, the recovery host, and reach the other control plane nodes over ssh.
+2. On the recovery host, run `sudo -E /usr/local/bin/cluster-restore.sh /home/core/<etcd-backup-directory>`: it stops the static pods of the control plane, and restores etcd from the snapshot.
+3. Follow the documentation for the other control plane nodes, the kubelets and the pending certificates (`oc adm certificate approve`): the etcd operator then re-creates the other etcd members.
+
+With no backup, when a majority of the etcd members is lost, `sudo -E /usr/local/bin/quorum-restore.sh` creates a new single-member etcd cluster from the local data of the recovery host. The other nodes then join it.
+
+Official documentation: [Control plane backup and restore](https://docs.redhat.com/en/documentation/openshift_container_platform/latest/html/backup_and_restore/control-plane-backup-and-restore).
