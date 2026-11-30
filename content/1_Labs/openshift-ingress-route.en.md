@@ -304,6 +304,41 @@ curl --cacert tls.crt https://$APP_HOST
 The `secretName` must match a host of `spec.tls[].hosts` and point at a valid `kubernetes.io/tls` secret, otherwise the controller ignores it. With `reencrypt`, the `spec.tls` secret still provides the certificate the router shows to clients. The connection from the router to the Pod is a second TLS connection: the Pod presents its own certificate, which the router checks with the CA from the secret named in the `route.openshift.io/destination-ca-certificate-secret` annotation.
 {{% /expand%}}
 
+### Optional: change the TLS termination of an `Ingress` with `spec.tls`
+
+**Question:** can you keep `spec.tls` and still choose the TLS termination of the generated `Route`?
+
+{{%expand "Answer" %}}
+Yes: add the `route.openshift.io/termination` annotation of Exercise 2 to the same `Ingress`:
+
+<!-- ci-skip -->
+```yaml
+metadata:
+  name: example-ingress
+  annotations:
+    route.openshift.io/termination: reencrypt   # edge | reencrypt | passthrough
+```
+
+| Value | Generated `Route` | Role of the `web-tls` secret |
+|---|---|---|
+| none, or `edge` | the router terminates TLS, plain HTTP to the Pod | certificate shown to the clients |
+| `reencrypt` | the router terminates TLS, then opens a second TLS connection to the Pod | certificate shown to the clients; the Pod must serve TLS, checked with the CA of `route.openshift.io/destination-ca-certificate-secret`, or by default with the service CA |
+| `passthrough` | the router forwards the encrypted stream | **ignored**: only the Pod terminates TLS |
+
+Tested on OpenShift 4.21:
+- `reencrypt`: the `Route` switches to `termination: reencrypt` and keeps the certificate of the secret.
+- `passthrough` with `path: /`: **no `Route`** is created or updated, a passthrough `Route` cannot have a path. The `Ingress` only gets a warning event, an existing `Route` keeps its old termination:
+
+<!-- ci-skip -->
+```bash
+kubectl get events -n "$NSAPP" --field-selector involvedObject.kind=Ingress
+# FailedIngressToRouteConversion  Error in converting Ingress to Route: ... spec.path: Invalid value: "/":
+#   passthrough termination does not support paths
+```
+
+`hello-app` only serves plain HTTP on port 8080: only `edge` works with it, `reencrypt` and `passthrough` need a Pod which serves TLS. And `insecureEdgeTerminationPolicy: Redirect` stays with every value: no annotation sets `Allow` or `None`, write your own `Route` for them.
+{{% /expand%}}
+
 ## Cleanup
 
 ```bash

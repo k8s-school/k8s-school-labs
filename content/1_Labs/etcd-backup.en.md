@@ -71,21 +71,27 @@ kubectl get pod -n kube-system $ETCD_POD -o jsonpath='{.spec.containers[0].comma
 etcd only accepts the clients which present a certificate signed by its CA (`--client-cert-auth=true`). The API server uses `/etc/kubernetes/pki/apiserver-etcd-client.crt`; inside the `etcd` pod, `etcdctl` can use the `server` certificate of etcd, mounted from `/etc/kubernetes/pki/etcd` on the node. `etcdctl` connects to `127.0.0.1:2379` by default.
 
 ```bash
-etcdctl() {
-  kubectl exec -n kube-system $ETCD_POD -- etcdctl \
-    --cacert=/etc/kubernetes/pki/etcd/ca.crt \
-    --cert=/etc/kubernetes/pki/etcd/server.crt \
-    --key=/etc/kubernetes/pki/etcd/server.key "$@"
-}
-etcdctl endpoint health
+kubectl exec -n kube-system $ETCD_POD -- etcdctl \
+  --cacert=/etc/kubernetes/pki/etcd/ca.crt \
+  --cert=/etc/kubernetes/pki/etcd/server.crt \
+  --key=/etc/kubernetes/pki/etcd/server.key \
+  endpoint health
 # 127.0.0.1:2379 is healthy: successfully committed proposal: took = ...
 
-etcdctl get /registry --prefix --keys-only | grep /default/ | head
+kubectl exec -n kube-system $ETCD_POD -- etcdctl \
+  --cacert=/etc/kubernetes/pki/etcd/ca.crt \
+  --cert=/etc/kubernetes/pki/etcd/server.crt \
+  --key=/etc/kubernetes/pki/etcd/server.key \
+  get /registry --prefix --keys-only | grep /default/ | head
 # /registry/configmaps/default/kube-root-ca.crt
 # /registry/serviceaccounts/default/default
 # /registry/services/endpoints/default/kubernetes
 # /registry/services/specs/default/kubernetes
-etcdctl get /registry --prefix --keys-only | grep -c .
+kubectl exec -n kube-system $ETCD_POD -- etcdctl \
+  --cacert=/etc/kubernetes/pki/etcd/ca.crt \
+  --cert=/etc/kubernetes/pki/etcd/server.crt \
+  --key=/etc/kubernetes/pki/etcd/server.key \
+  get /registry --prefix --keys-only | grep -c .
 ```
 
 Kubernetes stores each object under `/registry/<resource>/<namespace>/<name>`, or `/registry/<resource>/<name>` for the cluster-wide ones. OpenShift stores them under `/kubernetes.io` and `/openshift.io`.
@@ -104,7 +110,11 @@ The values are in protobuf, not in JSON: `etcdctl get` shows them with binary pa
 ```bash
 kubectl create configmap before-backup --from-literal=state=saved
 
-etcdctl snapshot save /var/lib/etcd/snapshot.db
+kubectl exec -n kube-system $ETCD_POD -- etcdctl \
+  --cacert=/etc/kubernetes/pki/etcd/ca.crt \
+  --cert=/etc/kubernetes/pki/etcd/server.crt \
+  --key=/etc/kubernetes/pki/etcd/server.key \
+  snapshot save /var/lib/etcd/snapshot.db
 # Snapshot saved at /var/lib/etcd/snapshot.db
 
 kubectl exec -n kube-system $ETCD_POD -- etcdutl --write-out=table snapshot status /var/lib/etcd/snapshot.db
