@@ -3,7 +3,7 @@ title: 'Kubernetes Controllers'
 date: 2025-03-23T14:15:26+10:00
 draft: false
 weight: 10
-tags: ["kubernetes", "control-plane", "controller", "reconciliation loop"]
+tags: ["kubernetes", "control-plane", "controller", "reconciliation loop", "OpenShift"]
 ---
 
 ## Objective
