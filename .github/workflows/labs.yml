@@ -26,6 +26,7 @@ jobs:
           # OpenShift administration training, kubernetes part
           - antiaffinity
           - controller
+          - infrastructure-pod
           - mongo
           - multi-container-patterns
           - rollout

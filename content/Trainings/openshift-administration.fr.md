@@ -40,6 +40,8 @@ Ressources techniques, utiles dans tous les labs :
 
 - [Kubernetes Controllers](https://k8s-school.fr/labs/k8s/en/1_labs/controller/index.html) (optionnel)
 - [Multi-Container Pod Design Patterns](https://k8s-school.fr/labs/k8s/en/1_labs/multi-container-patterns/index.html) (optionnel)
+- [Infrastructure pod](https://k8s-school.fr/labs/k8s/en/1_labs/infrastructure-pod/index.html) : investigation d'un nœud kind (optionnel)
+- [Infrastructure pod on OpenShift](https://k8s-school.fr/labs/k8s/en/1_labs/openshift-infrastructure-pod/index.html) : investigation d'un nœud OpenShift
 - [Kubelet and static pods](https://k8s-school.fr/labs/k8s/en/1_labs/openshift-staticpod/index.html)
 - [etcd administration](https://k8s-school.fr/labs/k8s/en/1_labs/openshift-etcd/index.html)
 

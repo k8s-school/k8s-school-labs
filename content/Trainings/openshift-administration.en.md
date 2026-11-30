@@ -36,6 +36,8 @@ Technical resources, useful in every lab:
 
 - [Kubernetes Controllers]({{% ref "/1_Labs/controller" %}}) (optional)
 - [Multi-Container Pod Design Patterns]({{% ref "/1_Labs/multi-container-patterns" %}}) (optional)
+- [Infrastructure pod]({{% ref "/1_Labs/infrastructure-pod" %}}): investigate a kind node (optional)
+- [Infrastructure pod on OpenShift]({{% ref "/1_Labs/openshift-infrastructure-pod" %}}): investigate an OpenShift node
 - [Kubelet and static pods]({{% ref "/1_Labs/openshift-staticpod" %}})
 - [etcd administration]({{% ref "/1_Labs/openshift-etcd" %}})
 
