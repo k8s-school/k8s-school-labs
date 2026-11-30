@@ -185,7 +185,9 @@ Service ──▶ Pods
 | `Gateway` | Platform Team | Defines entry points: listeners, ports, TLS certificates |
 | `HTTPRoute` | Developer | Defines routing rules: hosts, paths, headers, weights |
 
-### Key Advantages over Ingress
+---
+
+## Gateway API — Key Advantages over Ingress
 
 - **No more annotation sprawl**: Advanced features are in the spec, not annotations
 - **Traffic splitting**: Native `weight` field on `backendRefs`
@@ -234,6 +236,8 @@ spec:
 ```
 
 ---
+
+<!-- _class: small -->
 
 ## Gateway API — YAML Example (3/3): HTTPRoute with Traffic Splitting
 
@@ -287,6 +291,8 @@ OpenShift future        ──▶ Routes deprecated, Gateway API default
 ```
 
 ---
+
+<!-- _class: small -->
 
 ## Comparison Summary
 

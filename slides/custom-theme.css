@@ -37,6 +37,11 @@ section.split {
     align-items: start;
 }
 
+/* Dense slides (large tables): <!-- _class: small --> */
+section.small {
+    font-size: 23px;
+}
+
 /* Style des listes */
 ul li {
     margin-bottom: 15px;
