@@ -3,7 +3,7 @@ title: 'etcd administration'
 date: 2024-06-30T14:15:26+10:00
 draft: false
 weight: 215
-tags: ["kubernetes", "openshift", "etcd", "control-plane"]
+tags: ["openshift", "etcd", "control-plane"]
 ---
 
 **Author:** Fabrice JAMMES ([LinkedIn](https://www.linkedin.com/in/fabrice-jammes-5b29b042/)).

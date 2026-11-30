@@ -10,7 +10,7 @@ tags: ["kubernetes", "etcd", "backup", "control plane", "CKA", "CKS"]
 
 ## Objective
 
-- Read the keys of the Kubernetes objects in etcd, with `etcdctl` and the client certificates of etcd
+- Read the keys of the Kubernetes objects in etcd, with `etcdctl` inside the `etcd` pod and the client certificates of etcd
 - Back up etcd with a snapshot, and check the snapshot
 - Restore the snapshot, and get back a deleted object
 
@@ -36,18 +36,17 @@ CP=$CLUSTER-control-plane
 until kubectl get serviceaccount default -n default >/dev/null 2>&1; do sleep 2; done
 -->
 
-`$CP` is the control plane node: kind runs it as a docker container, and `etcd` runs in it as a static pod. The image of the `etcd` pod has no shell: work on the node, as in the exam, where `etcdctl` and `etcdutl` are installed on the control plane node.
-
-Install them on the kind node, in the version of the etcd of the cluster:
+`$CP` is the control plane node: kind runs it as a docker container. `etcd` runs on it as a static pod, in the `kube-system` namespace. The image of the `etcd` pod contains `etcdctl` and `etcdutl`: run them inside the pod, with `kubectl exec`.
 
 ```bash
-ETCD_VER=$(kubectl get pod -n kube-system etcd-$CP -o jsonpath='{.spec.containers[0].image}' | sed 's/.*://; s/-.*//')
-echo $ETCD_VER
-# 3.6.6
-docker exec $CP sh -c "curl -fsSL https://github.com/etcd-io/etcd/releases/download/v$ETCD_VER/etcd-v$ETCD_VER-linux-amd64.tar.gz \
-  | tar xz -C /usr/local/bin --strip-components=1 etcd-v$ETCD_VER-linux-amd64/etcdctl etcd-v$ETCD_VER-linux-amd64/etcdutl"
-docker exec $CP etcdctl version
+kubectl wait --timeout=240s --for=condition=Ready -n kube-system pods -l component=etcd,tier=control-plane
+ETCD_POD=$(kubectl get pods -n kube-system -l component=etcd,tier=control-plane -o jsonpath='{.items[0].metadata.name}')
+kubectl exec -n kube-system $ETCD_POD -- etcdctl version
 ```
+
+{{% notice note %}}
+The image of the `etcd` pod is minimal: no shell, no `tar`. `kubectl exec ... -- sh -c` and `kubectl cp` do not work, call the binaries directly. In the exam, `etcdctl` and `etcdutl` are usually installed on the control plane node: the commands are the same, without `kubectl exec`.
+{{% /notice %}}
 
 ## Exercise 1: the keys of the Kubernetes objects
 
@@ -60,8 +59,8 @@ Read the command line of the `etcd` static pod: `--listen-client-urls`, `--trust
 
 {{%expand "Solution" %}}
 ```bash
-# In the exam: kubectl describe pod -n kube-system etcd-<node>, or read /etc/kubernetes/manifests/etcd.yaml
-kubectl get pod -n kube-system etcd-$CP -o jsonpath='{.spec.containers[0].command}' | tr ',' '\n' | grep -E 'client-urls|trusted-ca|cert-file|key-file'
+# Or read /etc/kubernetes/manifests/etcd.yaml on the control plane node
+kubectl get pod -n kube-system $ETCD_POD -o jsonpath='{.spec.containers[0].command}' | tr ',' '\n' | grep -E 'client-urls|trusted-ca|cert-file|key-file'
 # "--advertise-client-urls=https://172.18.0.3:2379"
 # "--cert-file=/etc/kubernetes/pki/etcd/server.crt"
 # "--key-file=/etc/kubernetes/pki/etcd/server.key"
@@ -69,18 +68,17 @@ kubectl get pod -n kube-system etcd-$CP -o jsonpath='{.spec.containers[0].comman
 # "--trusted-ca-file=/etc/kubernetes/pki/etcd/ca.crt"
 ```
 
-etcd only accepts the clients which present a certificate signed by its CA (`--client-cert-auth=true`). The API server uses `/etc/kubernetes/pki/apiserver-etcd-client.crt`; on the node, `etcdctl` can use the `server` certificate of etcd.
+etcd only accepts the clients which present a certificate signed by its CA (`--client-cert-auth=true`). The API server uses `/etc/kubernetes/pki/apiserver-etcd-client.crt`; inside the `etcd` pod, `etcdctl` can use the `server` certificate of etcd, mounted from `/etc/kubernetes/pki/etcd` on the node. `etcdctl` connects to `127.0.0.1:2379` by default.
 
 ```bash
-# In the exam: ssh to the control plane node, then run the commands without docker exec
 etcdctl() {
-  docker exec $CP etcdctl --endpoints=https://127.0.0.1:2379 \
+  kubectl exec -n kube-system $ETCD_POD -- etcdctl \
     --cacert=/etc/kubernetes/pki/etcd/ca.crt \
     --cert=/etc/kubernetes/pki/etcd/server.crt \
     --key=/etc/kubernetes/pki/etcd/server.key "$@"
 }
 etcdctl endpoint health
-# https://127.0.0.1:2379 is healthy: successfully committed proposal: took = ...
+# 127.0.0.1:2379 is healthy: successfully committed proposal: took = ...
 
 etcdctl get /registry --prefix --keys-only | grep /default/ | head
 # /registry/configmaps/default/kube-root-ca.crt
@@ -90,7 +88,7 @@ etcdctl get /registry --prefix --keys-only | grep /default/ | head
 etcdctl get /registry --prefix --keys-only | grep -c .
 ```
 
-Kubernetes stores each object under `/registry/<resource>/<namespace>/<name>`, or `/registry/<resource>/<name>` for the cluster-wide ones. OpenShift adds its own resources under `/openshift.io`.
+Kubernetes stores each object under `/registry/<resource>/<namespace>/<name>`, or `/registry/<resource>/<name>` for the cluster-wide ones. OpenShift stores them under `/kubernetes.io` and `/openshift.io`.
 
 The values are in protobuf, not in JSON: `etcdctl get` shows them with binary parts. The Secrets are readable in clear, unless they are encrypted at rest, see the [etcd encryption lab]({{% ref "/1_Labs/etcd-encryption" %}}).
 {{% /expand%}}
@@ -98,32 +96,37 @@ The values are in protobuf, not in JSON: `etcdctl get` shows them with binary pa
 ## Exercise 2: back up etcd
 
 1. Create a ConfigMap `before-backup` in the `default` namespace.
-2. Save a snapshot of etcd in `/var/lib/etcd-backup/snapshot.db` on the control plane node, with `etcdctl`.
+2. Save a snapshot of etcd in `/var/lib/etcd/snapshot.db`, with `etcdctl` inside the `etcd` pod.
 3. Check the snapshot with `etcdutl`: its hash, its revision, its number of keys.
-4. Copy the snapshot out of the node.
+4. Copy the snapshot out of the cluster.
 
 {{%expand "Solution" %}}
 ```bash
 kubectl create configmap before-backup --from-literal=state=saved
 
-# In the exam: ssh to the control plane node, then run the commands without docker exec
-docker exec $CP mkdir -p /var/lib/etcd-backup
-etcdctl snapshot save /var/lib/etcd-backup/snapshot.db
-# Snapshot saved at /var/lib/etcd-backup/snapshot.db
+etcdctl snapshot save /var/lib/etcd/snapshot.db
+# Snapshot saved at /var/lib/etcd/snapshot.db
 
-docker exec $CP etcdutl --write-out=table snapshot status /var/lib/etcd-backup/snapshot.db
+kubectl exec -n kube-system $ETCD_POD -- etcdutl --write-out=table snapshot status /var/lib/etcd/snapshot.db
 # +----------+----------+------------+------------+---------+
 # |   HASH   | REVISION | TOTAL KEYS | TOTAL SIZE | VERSION |
 # +----------+----------+------------+------------+---------+
-# | 8c8c9a7e |     1503 |       1080 |     4.1 MB |   3.6.0 |
+# | 96a39c4b |      502 |        354 |     1.0 MB |   3.6.0 |
 # +----------+----------+------------+------------+---------+
-
-# In the exam: scp from the control plane node
-docker cp $CP:/var/lib/etcd-backup/snapshot.db ./etcd-snapshot.db
-ls -l etcd-snapshot.db
 ```
 
-`etcdctl snapshot save` asks a running etcd for a consistent copy of its database, through the network. `etcdutl` works on the files, offline: `etcdctl snapshot status` and `etcdctl snapshot restore` were removed in etcd 3.6, use `etcdutl`.
+`etcdctl snapshot save` asks the running etcd for a consistent copy of its database. `etcdutl` works on the files, offline: `etcdctl snapshot status` and `etcdctl snapshot restore` were removed in etcd 3.6, use `etcdutl`.
+
+`/var/lib/etcd` in the pod is the `hostPath` volume `etcd-data`: the snapshot is on the control plane node, in `/var/lib/etcd/snapshot.db`. `kubectl cp` needs `tar` in the container, so copy the file from the node:
+
+```bash
+kubectl get pod -n kube-system $ETCD_POD -o jsonpath='{.spec.volumes}'
+# [...{"hostPath":{"path":"/var/lib/etcd","type":"DirectoryOrCreate"},"name":"etcd-data"}]
+
+# In the exam: scp from the control plane node
+docker cp $CP:/var/lib/etcd/snapshot.db ./etcd-snapshot.db
+ls -l etcd-snapshot.db
+```
 
 The snapshot holds all the Secrets of the cluster: store it outside the node, encrypted, with restricted access. A backup left on the control plane node disappears with the node.
 {{% /expand%}}
@@ -131,9 +134,9 @@ The snapshot holds all the Secrets of the cluster: store it outside the node, en
 ## Exercise 3: restore the snapshot
 
 1. Delete the ConfigMap `before-backup`, and create a ConfigMap `after-backup`.
-2. Stop the API server.
-3. Restore the snapshot in a new data directory, `/var/lib/etcd-restore`, with `etcdutl`, and make the `etcd` static pod use this directory.
-4. Check in etcd which ConfigMaps exist, then start the API server again.
+2. Restore the snapshot in a new data directory, `/var/lib/etcd/restore`, with `etcdutl` inside the `etcd` pod.
+3. Stop the API server, make the `etcd` static pod use the restored directory, then start the API server again.
+4. Check which ConfigMaps exist, with `kubectl` and in etcd.
 
 {{% notice warning %}}
 **Very important for the CKS exam**: save a copy of the manifests **outside** `/etc/kubernetes/manifests`, e.g. in `/root`. The kubelet runs every file of this directory as a static pod: a backup copy there would start a second etcd.
@@ -145,7 +148,14 @@ kubectl delete configmap before-backup
 kubectl create configmap after-backup --from-literal=state=lost
 ```
 
-Stop the API server first: it keeps the objects in a cache, and would keep serving `after-backup`, a state newer than the restored etcd. The kubelet stops a static pod when its manifest leaves the directory:
+Restore the snapshot in a new directory, while the API server still runs, since `kubectl exec` goes through it. `/var/lib/etcd/restore` in the pod is `/var/lib/etcd/restore` on the node:
+
+```bash
+kubectl exec -n kube-system $ETCD_POD -- etcdutl snapshot restore /var/lib/etcd/snapshot.db --data-dir /var/lib/etcd/restore
+# ... restored snapshot {"path": "/var/lib/etcd/snapshot.db", ..., "data-dir": "/var/lib/etcd/restore", ...}
+```
+
+The running etcd does not use this directory yet. Stop the API server before switching etcd: it keeps the objects in a cache, and would keep serving `after-backup`, a state newer than the restored etcd. The kubelet stops a static pod when its manifest leaves the directory:
 
 ```bash
 # In the exam: ssh to the control plane node, then run the commands without docker exec
@@ -153,21 +163,12 @@ docker exec $CP mv /etc/kubernetes/manifests/kube-apiserver.yaml /root/kube-apis
 until ! kubectl get --raw /readyz >/dev/null 2>&1; do sleep 2; done
 ```
 
-Restore the snapshot in a new directory:
-
-```bash
-# In the exam: ssh to the control plane node, then run the commands without docker exec
-docker exec $CP etcdutl snapshot restore /var/lib/etcd-backup/snapshot.db --data-dir /var/lib/etcd-restore
-docker exec $CP ls /var/lib/etcd-restore
-# member
-```
-
 The data directory of etcd is the `hostPath` volume `etcd-data` of its manifest. Point it to the restored directory: in the exam, edit the file with `vi`, here `sed` does the change.
 
 ```bash
 # In the exam: ssh to the control plane node, then run the commands without docker exec
 docker exec $CP cp /etc/kubernetes/manifests/etcd.yaml /root/etcd.yaml.orig
-docker exec $CP sed -i 's|path: /var/lib/etcd$|path: /var/lib/etcd-restore|' /etc/kubernetes/manifests/etcd.yaml
+docker exec $CP sed -i 's|path: /var/lib/etcd$|path: /var/lib/etcd/restore|' /etc/kubernetes/manifests/etcd.yaml
 # diff exits with code 1 when the files differ, which is the expected case here
 docker exec $CP diff -u /root/etcd.yaml.orig /etc/kubernetes/manifests/etcd.yaml || true
 ```
@@ -175,41 +176,41 @@ docker exec $CP diff -u /root/etcd.yaml.orig /etc/kubernetes/manifests/etcd.yaml
 ```diff
    - hostPath:
 -      path: /var/lib/etcd
-+      path: /var/lib/etcd-restore
++      path: /var/lib/etcd/restore
        type: DirectoryOrCreate
      name: etcd-data
 ```
 
-Only the `hostPath` changes: in the container, the data directory is still `/var/lib/etcd` (`--data-dir`). The kubelet re-creates the `etcd` pod. Wait until it serves the restored data, then check the ConfigMaps in etcd:
+Only the `hostPath` changes: in the container, the data directory is still `/var/lib/etcd` (`--data-dir`). The kubelet re-creates the `etcd` pod. Wait for it, then start the API server again:
 
 ```bash
-until etcdctl get /registry/configmaps/default/before-backup --keys-only 2>/dev/null | grep -q before-backup; do sleep 5; done
+# In the exam: ssh to the control plane node, then run the commands without docker exec
+until docker exec $CP crictl ps --name etcd --state running -q | grep -q .; do sleep 5; done
+docker exec $CP mv /root/kube-apiserver.yaml /etc/kubernetes/manifests/kube-apiserver.yaml
+sleep 10
+until kubectl get --raw /readyz >/dev/null 2>&1; do sleep 5; done
+```
+
+Check the ConfigMaps, with `kubectl` and in etcd. The static pod keeps its name, `$ETCD_POD` is still valid:
+
+```bash
+kubectl get configmaps
+# NAME               DATA   AGE
+# before-backup      1      5m
+# kube-root-ca.crt   1      10m
 etcdctl get /registry/configmaps/default --prefix --keys-only
 # /registry/configmaps/default/before-backup
 # /registry/configmaps/default/kube-root-ca.crt
 ```
 
-Start the API server again, and check with `kubectl`:
-
-```bash
-# In the exam: ssh to the control plane node, then run the command without docker exec
-docker exec $CP mv /root/kube-apiserver.yaml /etc/kubernetes/manifests/kube-apiserver.yaml
-sleep 10
-until kubectl get --raw /readyz >/dev/null 2>&1; do sleep 5; done
-kubectl get configmaps
-# NAME               DATA   AGE
-# before-backup      1      5m
-# kube-root-ca.crt   1      10m
-```
-
 The cluster is back to the state of the snapshot: `before-backup` exists again, `after-backup` is lost. Everything created after the snapshot is lost too: pods, Deployments, Secrets... With several control plane nodes, stop all the API servers, and restart the controller manager and the scheduler after the restore, so that no component keeps a state newer than etcd.
 
-If etcd or the API server does not come back, read their logs on the node, and restore the copies of the manifests if needed:
+If etcd or the API server does not come back, `kubectl` does not work any more: read their logs on the node, and restore the copies of the manifests if needed:
 
 <!-- ci-skip -->
 ```bash
 # In the exam: ssh to the control plane node, then run the commands without docker exec
-docker exec $CP sh -c 'crictl ps -a | grep etcd'
+docker exec $CP crictl ps -a --name 'etcd|kube-apiserver'
 docker exec $CP crictl logs <container-id>
 docker exec $CP cp /root/etcd.yaml.orig /etc/kubernetes/manifests/etcd.yaml
 docker exec $CP mv /root/kube-apiserver.yaml /etc/kubernetes/manifests/kube-apiserver.yaml
@@ -237,4 +238,4 @@ rm -f etcd-snapshot.db
 if [ -z "${CLUSTER_NAME:-}" ]; then kind delete cluster --name $CLUSTER; fi
 ```
 
-On the CKS training server, your cluster keeps the restored etcd, in `/var/lib/etcd-restore`: it is harmless for the next labs.
+On the CKS training server, your cluster keeps the restored etcd, in `/var/lib/etcd/restore` on the node: it is harmless for the next labs.
