@@ -9,7 +9,7 @@ backgroundColor: #ffffff
 
 ## RBAC
 
-<img src="images/logo.svg" alt="K8s School Logo" width="40%"> <img src="images/logo-sparks.png" alt="Sparks Formation" width="30%">
+<img src="images/logo.svg" alt="K8s School Logo" width="40%"> <img src="images/logo-ambient-it.svg" alt="Ambient IT" width="30%">
 
 Fabrice Jammes, Karim Ammous, https://k8s-school.fr
 
