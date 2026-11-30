@@ -129,6 +129,13 @@ spec:
 
 **Question:** Match each field of the `Route`'s `spec` to the `Ingress` field it came from. Then try both:
 
+The router (HAProxy) reloads its configuration a few seconds after each change of a `Route`: if `curl` does not answer as expected, wait a little and retry.
+
+<!-- ci-exec
+# Wait for the router to serve the new Route
+until [ "$(curl -s -o /dev/null -w '%{http_code}' http://$APP_HOST)" = 200 ]; do sleep 2; done
+-->
+
 ```bash
 curl http://$APP_HOST
 curl -k https://$APP_HOST
@@ -189,6 +196,11 @@ spec:
 ```
 
 Try both `curl`s again:
+
+<!-- ci-exec
+# Wait for the router to load the TLS configuration of the Route
+until [ "$(curl -s -o /dev/null -w '%{http_code}' http://$APP_HOST)" = 302 ]; do sleep 2; done
+-->
 
 ```bash
 curl -k https://$APP_HOST
@@ -279,6 +291,11 @@ kubectl get route -n "$NSAPP" "$ROUTE" -o jsonpath='{.spec.tls.termination}{"\n"
 ```
 
 `curl` succeeds **without `-k`** when it trusts only your certificate — it would fail with the router's default certificate:
+
+<!-- ci-exec
+# Wait for the router to serve the certificate of the secret
+until curl -s -o /dev/null --cacert tls.crt https://$APP_HOST; do sleep 2; done
+-->
 
 ```bash
 curl --cacert tls.crt https://$APP_HOST
