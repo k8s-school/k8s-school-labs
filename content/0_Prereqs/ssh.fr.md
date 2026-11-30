@@ -10,7 +10,7 @@ tags: ["kubernetes", "ktbx", "pre-requis"]
 
 Le mot de passe vous sera transmis par le formateur:
 ```bash
-ssh student<ID>@<serverip>
+ssh student<ID>@training.k8s-school.fr
 ```
 
 ## Le lab kubeadm : vos deux nœuds

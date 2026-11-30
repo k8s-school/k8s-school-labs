@@ -10,7 +10,7 @@ tags: ["kubernetes", "ktbx", "prerequisites"]
 
 The password will be provided by the trainer:
 ```bash
-ssh student<ID>@<serverip>
+ssh student<ID>@training.k8s-school.fr
 ```
 
 ## The kubeadm lab: your own two nodes

@@ -16,7 +16,7 @@ cat > my-file.sh
 ## Enable ssh persistent session with Byobu
 
 ```shell
-ssh k8s<ID>@<server-ip>
+ssh student<ID>@training.k8s-school.fr
 byobu
 # F2: create new tab
 # F3/F4: switch to left/right tab
@@ -27,13 +27,13 @@ If the session crashes, reconnect and launch byobu to recover it
 ## Create a SSH Tunnel
 
 ```shell
-ssh k8s<ID>@<server-ip> -L 808<ID>:localhost:808<ID> -N
+ssh student<ID>@training.k8s-school.fr -L 808<ID>:localhost:808<ID> -N
 ```
 
 ### With Putty
 
 ```shell
-plink -ssh -L 8088:localhost:8088 -P 22 k8s<ID>@<server-ip>
+plink -ssh -L 8088:localhost:8088 -P 22 student<ID>@training.k8s-school.fr
 ```
 
 ## CKA tips
