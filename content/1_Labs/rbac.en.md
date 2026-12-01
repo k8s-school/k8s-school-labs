@@ -23,6 +23,14 @@ ID=$(whoami)
 mkdir -p $HOME/rbac && cd $HOME/rbac
 ```
 
+{{% notice info %}}
+**On OpenShift** the lab works the same (tested on OpenShift 4.21), with a few differences:
+- Switch to your OpenShift context instead of `kind-kind`.
+- The pods print a warning `would violate PodSecurity "restricted:latest"`: it does not block them, they run with the `restricted-v2` SCC.
+- Exercise 3: `kubectl auth can-i --list` is much longer. OpenShift gives rights to the group `system:authenticated`: list the `projects`, request one (`projectrequests`), use the SCCs `restricted-v2` and `restricted-v3`, read your own `user` (`~`).
+- Question 2: `oc adm policy who-can get secrets -n <namespace>` lists the subjects which can read the Secrets.
+{{% /notice %}}
+
 ## Exercise 1: namespaces and Services
 
 Create two namespaces, `foo-$ID` and `bar-$ID`, and a ClusterIP Service in each one: `foo-service` and `bar-service`, on port `80`.
