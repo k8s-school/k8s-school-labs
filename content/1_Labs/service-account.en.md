@@ -31,6 +31,15 @@ kubectl create namespace $NS
 kubectl config set-context --current --namespace=$NS
 ```
 
+{{% notice info %}}
+**On OpenShift** the lab works the same (tested on OpenShift 4.21), with a few differences:
+- Switch to your OpenShift context instead of `kind-kind`.
+- Part 1: the `default` service account lists a Secret `default-dockercfg-xxxxx`, in `secrets` and `imagePullSecrets`: it pulls the images of the internal registry, it is not a token.
+- The pods print a warning `would violate PodSecurity "restricted:latest"`: it does not block them, they run with the `restricted-v2` SCC.
+- Part 3: the volume holds a fourth file, `service-ca.crt`: the CA of OpenShift which signs the certificates of the Services.
+- Part 7: the proxy calls the API server as `system:admin`, or as your user after `oc login` (for example `kubeadmin`), instead of `kubernetes-admin`.
+{{% /notice %}}
+
 ## Part 1: The default service account
 
 Every namespace gets a `default` service account, and a pod which does not set `serviceAccountName` uses it.
