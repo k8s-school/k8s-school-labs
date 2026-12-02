@@ -70,7 +70,7 @@ Ressources techniques, utiles dans tous les labs :
 
 - [Taints et tolérations]({{% ref "/Articles/Taints_and_Tolerations" %}})
 
-## Partie 2 : administration : RBAC, opérateurs et supervision
+## Partie 2 : contrôle d'accès, opérateurs et supervision
 
 ### RBAC
 
@@ -106,7 +106,7 @@ Ressources techniques, utiles dans tous les labs :
 - [Monitoring with Prometheus](https://k8s-school.fr/labs/k8s/en/1_labs/prometheus/index.html)
 - [Démo de l'opérateur Prometheus](https://github.com/k8s-school/demo-prometheus) (optionnel)
 
-## Partie 3 : sécurité : security context et SCC
+## Partie 3 : sécurité des pods : security context et SCC
 
 ### Security context et SCC
 
@@ -122,7 +122,7 @@ Ressources techniques, utiles dans tous les labs :
 - [NetworkPolicy](https://k8s-school.fr/labs/k8s/en/1_labs/networkpolicy/index.html) (optionnel, sur kind)
 - [Helm on OpenShift: Migrating to Security Context Constraints](https://k8s-school.fr/labs/k8s/en/1_labs/helm-openshift-migration/index.html) (optionnel)
 
-## Partie 4 : stockage, disponibilité et autoscaling
+## Partie 4 : applications stateful, machines et autoscaling
 
 ### Applications stateful
 

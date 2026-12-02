@@ -66,7 +66,7 @@ Technical resources, useful in every lab:
 
 - [Taints and tolerations]({{% ref "/Articles/Taints_and_Tolerations/01-Taints" %}})
 
-## Part 2: Administration: RBAC, operators and monitoring
+## Part 2: Access control, operators and monitoring
 
 ### RBAC
 
@@ -102,7 +102,7 @@ Technical resources, useful in every lab:
 - [Monitoring with Prometheus]({{% ref "/1_Labs/prometheus" %}})
 - [Prometheus operator demo](https://github.com/k8s-school/demo-prometheus) (optional)
 
-## Part 3: Security: security context and SCCs
+## Part 3: Pod security: security context and SCCs
 
 ### Security context and SCCs
 
@@ -118,7 +118,7 @@ Technical resources, useful in every lab:
 - [NetworkPolicy]({{% ref "/1_Labs/networkpolicy" %}}) (optional, on kind)
 - [Helm on OpenShift: Migrating to Security Context Constraints]({{% ref "/1_Labs/helm-openshift-migration" %}}) (optional)
 
-## Part 4: Storage, availability and autoscaling
+## Part 4: Stateful applications, machines and autoscaling
 
 ### Stateful applications
 
