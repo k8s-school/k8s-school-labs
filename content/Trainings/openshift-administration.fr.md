@@ -134,8 +134,8 @@ Ressources techniques, utiles dans tous les labs :
 
 **Labs :**
 
-- [Security context](https://k8s-school.fr/labs/k8s/en/1_labs/security-context/index.html) (optionnel, sur kind)
-- [Pod Security Admission](https://k8s-school.fr/labs/k8s/en/1_labs/pod-security-admission/index.html) (optionnel, sur kind)
+- [Security context](https://k8s-school.fr/labs/k8s/en/1_labs/security-context/index.html) (sur kind)
+- [Pod Security Admission](https://k8s-school.fr/labs/k8s/en/1_labs/pod-security-admission/index.html) (sur kind)
 - [OpenShift Security Context Constraints (SCC)](https://k8s-school.fr/labs/k8s/en/1_labs/openshift-scc/index.html)
 - [NetworkPolicy](https://k8s-school.fr/labs/k8s/en/1_labs/networkpolicy/index.html) (optionnel, sur kind)
 - [Helm on OpenShift: Migrating to Security Context Constraints](https://k8s-school.fr/labs/k8s/en/1_labs/helm-openshift-migration/index.html) (optionnel)

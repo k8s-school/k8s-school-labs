@@ -130,8 +130,8 @@ Technical resources, useful in every lab:
 
 **Labs:**
 
-- [Security context]({{% ref "/1_Labs/security-context" %}}) (optional, on kind)
-- [Pod Security Admission]({{% ref "/1_Labs/pod-security-admission" %}}) (optional, on kind)
+- [Security context]({{% ref "/1_Labs/security-context" %}}) (on kind)
+- [Pod Security Admission]({{% ref "/1_Labs/pod-security-admission" %}}) (on kind)
 - [OpenShift Security Context Constraints (SCC)]({{% ref "/1_Labs/openshift-scc" %}})
 - [NetworkPolicy]({{% ref "/1_Labs/networkpolicy" %}}) (optional, on kind)
 - [Helm on OpenShift: Migrating to Security Context Constraints]({{% ref "/1_Labs/helm-openshift-migration" %}}) (optional)
