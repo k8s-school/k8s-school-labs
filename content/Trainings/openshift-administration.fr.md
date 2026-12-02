@@ -152,7 +152,11 @@ Ressources techniques, utiles dans tous les labs :
 
 **Labs :**
 
-- Requests, limits, quotas et LimitRanges : [scripts](https://github.com/k8s-school/openshift-advanced/tree/master/labs/4_computational_resources)
+- Requests, limits, quotas et LimitRanges : [scripts](https://github.com/k8s-school/openshift-advanced/tree/main/labs/4_computational_resources), et les exemples de la documentation Kubernetes :
+  - [Configure Quotas for API Objects](https://kubernetes.io/docs/tasks/administer-cluster/quota-api-object/)
+  - [Limit Storage Consumption](https://kubernetes.io/docs/tasks/administer-cluster/limit-storage-consumption/)
+  - [Configure Minimum and Maximum CPU Constraints for a Namespace](https://kubernetes.io/docs/tasks/administer-cluster/manage-resources/cpu-constraint-namespace/)
+  - [Configure Default CPU Requests and Limits for a Namespace](https://kubernetes.io/docs/tasks/administer-cluster/manage-resources/cpu-default-namespace/)
 - [Horizontal Pod Autoscaling (HPA)](https://k8s-school.fr/labs/k8s/en/1_labs/hpa/index.html)
 - [Vertical Pod Autoscaling (VPA)](https://k8s-school.fr/labs/k8s/en/1_labs/vpa/index.html) (optionnel)
 
@@ -169,7 +173,7 @@ Ressources techniques, utiles dans tous les labs :
 
 - [StatefulSet : canary avec partition, rolling update et rollback de MongoDB](https://k8s-school.fr/labs/k8s/en/1_labs/mongo/index.html#rolling-update)
 - [Gateway API: canary release and A/B testing](https://k8s-school.fr/labs/k8s/en/1_labs/gateway-api-ab-testing/index.html)
-- [Deployments: rolling update, rollback and canary](https://k8s-school.fr/labs/k8s/en/1_labs/rollout/index.html) (optionnel)
+- [Deployments: rolling update, rollback and canary](https://k8s-school.fr/labs/k8s/en/1_labs/rollout/index.html)
 
 ### Dépannage
 
