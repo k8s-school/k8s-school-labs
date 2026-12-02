@@ -6,7 +6,7 @@ weight: 120
 tags: ["kubernetes", "labs", "pre-requisite", "openshift"]
 ---
 
-Three-part training on **OpenShift 4 administration**. Topics shared with vanilla Kubernetes use the Kubernetes slides, listed with each topic below.
+Four-part training on **OpenShift 4 administration**, plus a bonus part. Topics shared with vanilla Kubernetes use the Kubernetes slides, listed with each topic below.
 
 {{% notice note %}}
 Labs marked **(optional)** are done in class if time allows. Labs marked **Going further** are for self-study after the training.
@@ -66,7 +66,7 @@ Technical resources, useful in every lab:
 
 - [Taints and tolerations]({{% ref "/Articles/Taints_and_Tolerations/01-Taints" %}})
 
-## Part 2: Administration and security
+## Part 2: Administration: RBAC, operators and monitoring
 
 ### RBAC
 
@@ -102,25 +102,7 @@ Technical resources, useful in every lab:
 - [Monitoring with Prometheus]({{% ref "/1_Labs/prometheus" %}})
 - [Prometheus operator demo](https://github.com/k8s-school/demo-prometheus) (optional)
 
-### Stateful applications
-
-**Slides:**
-
-- [C_K8s_02_standard_API.pdf](https://k8s-school.fr/labs/k8s/pdf/C_K8s_02_standard_API.pdf): StatefulSets
-
-**Labs:**
-
-- [MongoDB]({{% ref "/1_Labs/mongo" %}}): up to the Rolling Update section, which is done in Part 3
-
-### MachineSets and availability zones
-
-**Slides:**
-
-- [OPENSHIFT.pdf](https://k8s-school.fr/labs/k8s/pdf/OPENSHIFT.pdf): Machine API, MachineSets
-
-**Labs:**
-
-- [OpenShift MachineSets and availability zones]({{% ref "/1_Labs/openshift-machineset" %}}) (on the shared Azure IPI cluster)
+## Part 3: Security: security context and SCCs
 
 ### Security context and SCCs
 
@@ -136,6 +118,28 @@ Technical resources, useful in every lab:
 - [NetworkPolicy]({{% ref "/1_Labs/networkpolicy" %}}) (optional, on kind)
 - [Helm on OpenShift: Migrating to Security Context Constraints]({{% ref "/1_Labs/helm-openshift-migration" %}}) (optional)
 
+## Part 4: Storage, availability and autoscaling
+
+### Stateful applications
+
+**Slides:**
+
+- [C_K8s_02_standard_API.pdf](https://k8s-school.fr/labs/k8s/pdf/C_K8s_02_standard_API.pdf): StatefulSets
+
+**Labs:**
+
+- [MongoDB]({{% ref "/1_Labs/mongo" %}}): up to the Rolling Update section, which is done in Part 5 (bonus)
+
+### MachineSets and availability zones
+
+**Slides:**
+
+- [OPENSHIFT.pdf](https://k8s-school.fr/labs/k8s/pdf/OPENSHIFT.pdf): Machine API, MachineSets
+
+**Labs:**
+
+- [OpenShift MachineSets and availability zones]({{% ref "/1_Labs/openshift-machineset" %}}) (on the shared Azure IPI cluster)
+
 ### Autoscaling
 
 **Slides:**
@@ -148,7 +152,7 @@ Technical resources, useful in every lab:
 - [Horizontal Pod Autoscaling (HPA)]({{% ref "/1_Labs/hpa" %}})
 - [Vertical Pod Autoscaling (VPA)]({{% ref "/1_Labs/vpa" %}}) (optional)
 
-## Part 3: Deployment and troubleshooting
+## Part 5 (bonus): Deployment and troubleshooting
 
 ### Rolling updates, rollback, canary and A/B testing
 

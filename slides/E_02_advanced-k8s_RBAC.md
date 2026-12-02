@@ -324,6 +324,8 @@ See https://kubernetes.io/docs/reference/access-authn-authz/authorization/#privi
 
 ---
 
+<!-- _class: small -->
+
 ## RBAC: specific combinations of roles and bindings types
 
 | For accessing | Role type to use | Binding type to use |
@@ -331,8 +333,14 @@ See https://kubernetes.io/docs/reference/access-authn-authz/authorization/#privi
 | Cluster-level resources (Nodes, PersistentVolumes, ...) | ClusterRole | ClusterRoleBinding |
 | Non-resource URLs (`/api`, `/healthz`, ...) | ClusterRole | ClusterRoleBinding |
 | Namespaced resources in any namespace, and across all namespaces | ClusterRole | ClusterRoleBinding |
-| Namespaced resources in a specific namespace (**reusing the same ClusterRole in multiple namespaces**) | ClusterRole | RoleBinding |
+| ⭐ **Namespaced resources in a specific namespace, reusing the same ClusterRole in multiple namespaces** | ⭐ **ClusterRole** | ⭐ **RoleBinding** |
 | Namespaced resources in a specific namespace (the Role must be defined in each namespace) | Role | RoleBinding |
+
+⭐ **ClusterRole + RoleBinding, the most useful combination:** define the rules once, grant them namespace by namespace. The built-in ClusterRoles `view`, `edit` and `admin` are made for it:
+
+```bash
+kubectl create rolebinding alice-edit --clusterrole=edit --user=alice -n team-a
+```
 
 ---
 

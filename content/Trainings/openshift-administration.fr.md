@@ -6,7 +6,7 @@ weight: 120
 tags: ["kubernetes", "labs", "pre-requis", "openshift"]
 ---
 
-Formation en trois parties à l'**administration d'OpenShift 4**. Les sujets communs avec Kubernetes utilisent les supports Kubernetes, indiqués avec chaque thème ci-dessous.
+Formation en quatre parties à l'**administration d'OpenShift 4**, plus une partie bonus. Les sujets communs avec Kubernetes utilisent les supports Kubernetes, indiqués avec chaque thème ci-dessous.
 
 {{% notice note %}}
 Les travaux pratiques sont rédigés en anglais.
@@ -70,7 +70,7 @@ Ressources techniques, utiles dans tous les labs :
 
 - [Taints et tolérations]({{% ref "/Articles/Taints_and_Tolerations" %}})
 
-## Partie 2 : administration et sécurité
+## Partie 2 : administration : RBAC, opérateurs et supervision
 
 ### RBAC
 
@@ -106,25 +106,7 @@ Ressources techniques, utiles dans tous les labs :
 - [Monitoring with Prometheus](https://k8s-school.fr/labs/k8s/en/1_labs/prometheus/index.html)
 - [Démo de l'opérateur Prometheus](https://github.com/k8s-school/demo-prometheus) (optionnel)
 
-### Applications stateful
-
-**Slides :**
-
-- [C_K8s_02_standard_API.pdf](https://k8s-school.fr/labs/k8s/pdf/C_K8s_02_standard_API.pdf) : StatefulSets
-
-**Labs :**
-
-- [MongoDB](https://k8s-school.fr/labs/k8s/en/1_labs/mongo/index.html) : jusqu'à la section Rolling Update, faite en partie 3
-
-### MachineSets et zones de disponibilité
-
-**Slides :**
-
-- [OPENSHIFT.pdf](https://k8s-school.fr/labs/k8s/pdf/OPENSHIFT.pdf) : Machine API, MachineSets
-
-**Labs :**
-
-- [OpenShift MachineSets and availability zones](https://k8s-school.fr/labs/k8s/en/1_labs/openshift-machineset/index.html) (sur le cluster Azure IPI partagé)
+## Partie 3 : sécurité : security context et SCC
 
 ### Security context et SCC
 
@@ -140,6 +122,28 @@ Ressources techniques, utiles dans tous les labs :
 - [NetworkPolicy](https://k8s-school.fr/labs/k8s/en/1_labs/networkpolicy/index.html) (optionnel, sur kind)
 - [Helm on OpenShift: Migrating to Security Context Constraints](https://k8s-school.fr/labs/k8s/en/1_labs/helm-openshift-migration/index.html) (optionnel)
 
+## Partie 4 : stockage, disponibilité et autoscaling
+
+### Applications stateful
+
+**Slides :**
+
+- [C_K8s_02_standard_API.pdf](https://k8s-school.fr/labs/k8s/pdf/C_K8s_02_standard_API.pdf) : StatefulSets
+
+**Labs :**
+
+- [MongoDB](https://k8s-school.fr/labs/k8s/en/1_labs/mongo/index.html) : jusqu'à la section Rolling Update, faite en partie 5 (bonus)
+
+### MachineSets et zones de disponibilité
+
+**Slides :**
+
+- [OPENSHIFT.pdf](https://k8s-school.fr/labs/k8s/pdf/OPENSHIFT.pdf) : Machine API, MachineSets
+
+**Labs :**
+
+- [OpenShift MachineSets and availability zones](https://k8s-school.fr/labs/k8s/en/1_labs/openshift-machineset/index.html) (sur le cluster Azure IPI partagé)
+
 ### Autoscaling
 
 **Slides :**
@@ -152,7 +156,7 @@ Ressources techniques, utiles dans tous les labs :
 - [Horizontal Pod Autoscaling (HPA)](https://k8s-school.fr/labs/k8s/en/1_labs/hpa/index.html)
 - [Vertical Pod Autoscaling (VPA)](https://k8s-school.fr/labs/k8s/en/1_labs/vpa/index.html) (optionnel)
 
-## Partie 3 : déploiement et dépannage
+## Partie 5 (bonus) : déploiement et dépannage
 
 ### Rolling update, rollback, canary et A/B testing
 
