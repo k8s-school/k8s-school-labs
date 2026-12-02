@@ -18,10 +18,10 @@ Complete this lab in 45 minutes.
 
 {{% notice info %}}
 **Part 1, the core of the lab: Setup and Exercises 1 to 3, on kind.** They cover the Gateway API: `GatewayClass`, `Gateway`, `HTTPRoute`, canary release and A/B testing. On OpenShift, the `HTTPRoute`s are the same.
-**Part 2 (optional): [On OpenShift](#part-2-optional-on-openshift)**, the same canary release with a `Route`, and how OpenShift manages the Gateway API.
+**Part 2 (optional): [On OpenShift](#part-2-optional-on-openshift)**, how OpenShift manages the Gateway API.
 {{% /notice %}}
 
-Each trainee works in a namespace of their own, `gateway-<user>`: `setup.sh` creates it in Part 1, `oc new-project` in Part 2.
+Each trainee works in a namespace of their own, `gateway-<user>`: `setup.sh` creates it.
 
 ## Prerequisites
 
@@ -192,39 +192,9 @@ An `HTTPRoute` can also match on the path, the method or a query parameter, and 
 
 ## Part 2 (optional): on OpenShift
 
-### Optional: same with an OpenShift Route
-
-A `Route` can split the traffic by weight between Services, with `spec.alternateBackends`. Deploy both versions in a project of your own:
-
-```bash
-oc new-project gateway-$(whoami)
-oc create deployment web --image=gcr.io/google-samples/hello-app:1.0
-oc expose deployment web --port=8080
-oc create deployment web-v2 --image=gcr.io/google-samples/hello-app:2.0
-oc expose deployment web-v2 --port=8080
-oc wait --for=condition=available deployment web web-v2
-
-oc expose service web
-oc set route-backends web web=90 web-v2=10
-oc set route-backends web
-# NAME       KIND     TO      WEIGHT
-# routes/web Service  web     90 (90%)
-# routes/web Service  web-v2  10 (10%)
-
-APP_HOST=$(oc get route web -o jsonpath='{.spec.host}')
-sleep 5
-for i in $(seq 100); do curl -s http://$APP_HOST | grep Version; done | sort | uniq -c
-#      91 Version: 1.0.0
-#       9 Version: 2.0.0
-```
-
-The HAProxy router reloads its configuration a few seconds after the change, hence the `sleep`. It also sets a session cookie: a browser sticks to one version, whereas `curl` without cookies shows the split.
-
-A `Route` has no header-based routing: for A/B testing, use the Gateway API.
-
 ### Gateway API on OpenShift
 
-From OpenShift 4.19, the Ingress Operator manages the Gateway API, with an Envoy-based implementation (OpenShift Service Mesh 3). Tested on OpenShift 4.21 (CRC): Exercises 1 to 3 work the same, with two changes in the YAML.
+From OpenShift 4.19, the Ingress Operator manages the Gateway API, with an Envoy-based implementation (OpenShift Service Mesh 3). Tested on OpenShift 4.21 (CRC): Exercises 1 to 3 work the same, with the same `HTTPRoute`s.
 
 **Cluster admin, once per cluster:** create the `GatewayClass`, then a `Gateway` in the namespace `openshift-ingress`, which accepts the `HTTPRoute`s of all the namespaces:
 
@@ -249,21 +219,58 @@ spec:
     - name: http
       protocol: HTTP
       port: 80
-      hostname: hello-world.info
+      hostname: "*.hello-world.info"
       allowedRoutes:
         namespaces:
           from: All
 EOF
 ```
 
-**Each trainee:** the `HTTPRoute`s of Exercises 1 to 3, in their own namespace, with the `Gateway` of `openshift-ingress` as parent:
+**Each trainee:** the application and the `HTTPRoute` of Exercise 1, in a namespace of their own. Copy and paste, no YAML to edit: the changes from kind are the `Gateway` of `openshift-ingress` as parent, and a host name of your own.
 
-```yaml
+<!-- ci-skip -->
+```bash
+NS=gateway-$(whoami)
+oc new-project $NS
+oc create deployment web --image=gcr.io/google-samples/hello-app:1.0
+oc expose deployment web --port=8080
+oc create deployment web-v2 --image=gcr.io/google-samples/hello-app:2.0
+oc expose deployment web-v2 --port=8080
+oc wait --for=condition=available deployment web web-v2
+
+# Call the Envoy of the Gateway. On a cloud: the address of its LoadBalancer Service.
+# On CRC (no LoadBalancer): the NodePort of this Service, at the IP of the CRC VM (crc ip)
+NODE_IP=192.168.130.11
+NODE_PORT=$(oc get svc -n openshift-ingress -l gateway.networking.k8s.io/gateway-name=example-gateway \
+  -o jsonpath='{.items[0].spec.ports[?(@.port==80)].nodePort}')
+# Your own host name: the Gateway accepts *.hello-world.info
+HOST=$NS.hello-world.info
+gw() { curl -s --resolve $HOST:$NODE_PORT:$NODE_IP "$@" http://$HOST:$NODE_PORT; }
+
+# Exercise 1: all the requests to web
+cat <<EOF | oc apply -f -
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: example-httproute
 spec:
   parentRefs:
     - name: example-gateway
       namespace: openshift-ingress
+  hostnames:
+    - $NS.hello-world.info
+  rules:
+    - backendRefs:
+        - name: web
+          port: 8080
+EOF
+sleep 5
+gw
 ```
+
+The canary release and the A/B test of Exercises 2 and 3 work the same: the `rules` of the `HTTPRoute` do not change, only its `parentRefs` and its `hostnames`.
+
+All the trainees share the same `Gateway`: each `HTTPRoute` has its own host name, `gateway-<user>.hello-world.info`, so that the routes of the different namespaces do not compete for the same requests.
 
 What happens on the cluster when the `GatewayClass` is created:
 
@@ -294,6 +301,7 @@ oc logs -n openshift-ingress-operator deployment/ingress-operator -c ingress-ope
 
 ```bash
 kubectl delete namespace gateway-$(whoami)
+# Part 2, on OpenShift
 oc delete project gateway-$(whoami)
 ```
 
