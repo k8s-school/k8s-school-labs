@@ -16,6 +16,13 @@ The [Gateway API](https://gateway-api.sigs.k8s.io/) is the successor of `Ingress
 
 Complete this lab in 45 minutes.
 
+{{% notice info %}}
+**Part 1, the core of the lab: Setup and Exercises 1 to 3, on kind.** They cover the Gateway API: `GatewayClass`, `Gateway`, `HTTPRoute`, canary release and A/B testing. On OpenShift, the `HTTPRoute`s are the same.
+**Part 2 (optional): [On OpenShift](#part-2-optional-on-openshift)**, the same canary release with a `Route`, and how OpenShift manages the Gateway API.
+{{% /notice %}}
+
+Each trainee works in a namespace of their own, `gateway-<user>`: `setup.sh` creates it in Part 1, `oc new-project` in Part 2.
+
 ## Prerequisites
 
 - A Kubernetes cluster (kind is fine), version 1.31 or later, with `kubectl` and `helm`: older API servers reject the Gateway API CRDs installed by Envoy Gateway (`undeclared reference to 'isIP'`)
@@ -33,14 +40,16 @@ Complete this lab in 45 minutes.
 Trainer only, once per cluster, before the lab: run `./setup.sh` below. It installs the Envoy Gateway controller shared by all the trainees. Otherwise, trainees starting `setup.sh` at the same time install it concurrently, and Helm fails with `cannot re-use a name that is still in use`.
 {{% /notice %}}
 
-Install the [Envoy Gateway](https://gateway.envoyproxy.io/) controller (skipped if already installed), its `GatewayClass` `eg`, and version 1 of the application:
+Install the [Envoy Gateway](https://gateway.envoyproxy.io/) controller (skipped if already installed), its `GatewayClass` `eg`, and version 1 of the application.
+
+**`setup.sh` creates your namespace `gateway-<user>`, and deploys the application in it: do not create it yourself.** Run again, `setup.sh` deletes this namespace and creates it again, empty. A namespace created by hand, without the label `demo=gateway-api-<user>` of `setup.sh`, is not deleted: `setup.sh` then fails with `AlreadyExists`.
 
 ```bash
 git clone https://github.com/k8s-school/demo-apigateway
 cd demo-apigateway
 ./setup.sh
 
-# setup.sh deploys the application in a namespace of your own
+# Your namespace, created by setup.sh: work in it
 NS=gateway-$(whoami)
 kubectl config set-context --current --namespace=$NS
 # GatewayClass is a cluster-wide resource (no namespace): the "eg" class is shared by all the trainees
@@ -181,7 +190,7 @@ When several rules match a request, the rule with the most specific match wins, 
 An `HTTPRoute` can also match on the path, the method or a query parameter, and combine matches with weights.
 {{% /expand%}}
 
-## On OpenShift
+## Part 2 (optional): on OpenShift
 
 ### Optional: same with an OpenShift Route
 
@@ -215,12 +224,71 @@ A `Route` has no header-based routing: for A/B testing, use the Gateway API.
 
 ### Gateway API on OpenShift
 
-From OpenShift 4.19, the Ingress Operator manages the Gateway API, with an Envoy-based implementation (OpenShift Service Mesh):
+From OpenShift 4.19, the Ingress Operator manages the Gateway API, with an Envoy-based implementation (OpenShift Service Mesh 3). Tested on OpenShift 4.21 (CRC): Exercises 1 to 3 work the same, with two changes in the YAML.
 
-- The cluster admin creates a `GatewayClass` with `controllerName: openshift.io/gateway-controller/v1`, and a `Gateway` in the namespace `openshift-ingress`
-- Each application team creates its `HTTPRoute`s in its own namespace: they are the same as in this lab
+**Cluster admin, once per cluster:** create the `GatewayClass`, then a `Gateway` in the namespace `openshift-ingress`, which accepts the `HTTPRoute`s of all the namespaces:
 
-The Gateway API does not create `Route`s: the `Gateway` has its own Envoy proxy and LoadBalancer Service, next to the HAProxy router.
+<!-- ci-skip -->
+```bash
+cat <<EOF | oc apply -f -
+apiVersion: gateway.networking.k8s.io/v1
+kind: GatewayClass
+metadata:
+  name: openshift-default
+spec:
+  controllerName: openshift.io/gateway-controller/v1
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: example-gateway
+  namespace: openshift-ingress
+spec:
+  gatewayClassName: openshift-default
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
+      hostname: hello-world.info
+      allowedRoutes:
+        namespaces:
+          from: All
+EOF
+```
+
+**Each trainee:** the `HTTPRoute`s of Exercises 1 to 3, in their own namespace, with the `Gateway` of `openshift-ingress` as parent:
+
+```yaml
+spec:
+  parentRefs:
+    - name: example-gateway
+      namespace: openshift-ingress
+```
+
+What happens on the cluster when the `GatewayClass` is created:
+
+<!-- ci-skip -->
+```bash
+# 1. The Ingress Operator accepts the GatewayClass, and installs OpenShift Service Mesh 3 with OLM
+oc get gatewayclass openshift-default
+oc get subscription,csv -n openshift-operators | grep servicemesh
+# 2. It creates an Istio control plane dedicated to the Gateway API, in openshift-ingress
+oc get istio
+oc get pods -n openshift-ingress
+# istiod-openshift-gateway-...   the control plane
+# router-default-...             the HAProxy router, unchanged
+# 3. For each Gateway: an Envoy Deployment and its LoadBalancer Service
+oc get deployment,service -n openshift-ingress -l gateway.networking.k8s.io/gateway-name=example-gateway
+# 4. The status of the Gateway and of the HTTPRoutes
+oc get gateway -n openshift-ingress example-gateway -o jsonpath='{range .status.conditions[*]}{.type}={.status} {.reason}{"\n"}{end}'
+oc get httproute -A -o jsonpath='{range .items[*].status.parents[*].conditions[*]}{.type}={.status} {.reason}{"\n"}{end}'
+# 5. The controllers at work
+oc logs -n openshift-ingress-operator deployment/ingress-operator -c ingress-operator | grep -E 'gatewayclass|gateway_labeler|gateway-service-dns'
+```
+
+- The Gateway API does not create `Route`s: the `Gateway` has its own Envoy proxy and LoadBalancer Service, next to the HAProxy router.
+- On a cloud, the LoadBalancer gets an address, and the Ingress Operator creates the DNS records of the listener hostnames in the cluster domain (`DNSRecord` objects).
+- CRC has no LoadBalancer: the `Gateway` stays `Programmed=False` (`AddressNotAssigned`), but Envoy works. Call it on the `NodePort` of its Service, at the IP of the CRC VM (`crc ip`), with `curl --resolve` as in Exercise 1.
 
 ## Clean up
 
