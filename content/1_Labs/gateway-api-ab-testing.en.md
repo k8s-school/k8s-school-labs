@@ -101,6 +101,10 @@ kubectl get gateway,httproute
 
 The Envoy Gateway controller creates an Envoy Deployment and its Service for the `Gateway`, in the namespace `envoy-gateway-system`:
 
+<!-- ci-exec
+# Non-interactive bash: enable the aliases of the lab
+shopt -s expand_aliases
+-->
 ```bash
 # Each trainee has a Gateway named example-gateway: select yours by namespace too
 GW_LABELS=gateway.envoyproxy.io/owning-gateway-namespace=$NS,gateway.envoyproxy.io/owning-gateway-name=example-gateway
@@ -299,9 +303,16 @@ oc logs -n openshift-ingress-operator deployment/ingress-operator -c ingress-ope
 
 ## Clean up
 
+Part 1, on kind:
+
 ```bash
 kubectl delete namespace gateway-$(whoami)
-# Part 2, on OpenShift
+```
+
+Part 2, on OpenShift:
+
+<!-- ci-skip -->
+```bash
 oc delete project gateway-$(whoami)
 ```
 

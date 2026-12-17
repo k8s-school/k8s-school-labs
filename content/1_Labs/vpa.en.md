@@ -54,7 +54,8 @@ The cluster is shared by the trainees: `metrics-server` and the **official** VPA
 Trainer only, once per cluster, before the lab:
 
 ```bash
-git clone https://github.com/k8s-school/k8s-advanced
+# The HPA and VPA labs share this repository: clone it once
+[ -d k8s-advanced ] || git clone https://github.com/k8s-school/k8s-advanced
 cd k8s-advanced/labs/8_finops
 ./install.sh
 ```
@@ -148,6 +149,9 @@ EOF
 
 The recommender needs a few minutes of metrics before it emits advice.
 
+<!-- ci-exec
+timeout 600 sh -c 'until kubectl get vpa hamster-vpa -o jsonpath={.status.recommendation} | grep -q .; do sleep 10; done'
+-->
 ```bash
 # Watch until status.recommendation appears
 kubectl get vpa hamster-vpa -o yaml | grep -A20 "recommendation:"
@@ -189,6 +193,10 @@ kubectl patch vpa hamster-vpa --type merge \
 
 Watch the requests change as the updater evicts and recreates pods:
 
+<!-- ci-exec
+timeout 120 kubectl get pods -l app=hamster -w -o custom-columns='NAME:.metadata.name,CPU_REQ:.spec.containers[0].resources.requests.cpu' || true
+-->
+<!-- ci-skip -->
 ```bash
 kubectl get pods -o custom-columns=\
 'NAME:.metadata.name,CPU_REQ:.spec.containers[0].resources.requests.cpu,MEM_REQ:.spec.containers[0].resources.requests.memory' -w
@@ -248,6 +256,10 @@ kubectl patch vpa hamster-vpa --type merge \
 
 Watch the requests change while the pod keeps the **same `NAME` and `START` time**:
 
+<!-- ci-exec
+timeout 120 kubectl get pods -l app=hamster -w -o custom-columns='NAME:.metadata.name,START:.status.startTime,CPU_REQ:.spec.containers[0].resources.requests.cpu' || true
+-->
+<!-- ci-skip -->
 ```bash
 kubectl get pods -l app=hamster -w \
   -o custom-columns='NAME:.metadata.name,START:.status.startTime,CPU_REQ:.spec.containers[0].resources.requests.cpu,MEM_REQ:.spec.containers[0].resources.requests.memory'

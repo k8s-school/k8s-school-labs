@@ -156,10 +156,15 @@ kubectl set resources deployment web --requests=memory=64Mi
 ## Exercise 2: the image
 
 {{%expand "Solution" %}}
+<!-- ci-exec
+timeout 180 sh -c 'until kubectl get pods -l app=web | grep -qE "ErrImagePull|ImagePullBackOff"; do sleep 3; done'
+-->
 ```bash
 kubectl get pods --sort-by=.metadata.creationTimestamp
 # web-79cfc88b6d-rf4kp   0/1     ImagePullBackOff   0          15s
-kubectl describe pod web-79cfc88b6d-rf4kp | grep Failed
+# The newest pod
+POD=$(kubectl get pods -l app=web --sort-by=.metadata.creationTimestamp -o name | tail -1)
+kubectl describe $POD | grep Failed
 # Failed to pull image "nginx:1.27-alpne": ... docker.io/library/nginx:1.27-alpne: not found
 ```
 
@@ -188,11 +193,15 @@ kubectl patch configmap web-config --type=merge -p '{"data":{"message":"Welcome"
 ## Exercise 4: CrashLoopBackOff
 
 {{%expand "Solution" %}}
+<!-- ci-exec
+timeout 180 sh -c 'until kubectl get pods -l app=web | grep -qE "CrashLoopBackOff"; do sleep 3; done'
+-->
 ```bash
 kubectl get pods --sort-by=.metadata.creationTimestamp
 # web-554f8678d7-zt57d   0/1     CrashLoopBackOff   2 (7s ago)   49s
-kubectl logs web-554f8678d7-zt57d
-kubectl logs web-554f8678d7-zt57d --previous
+POD=$(kubectl get pods -l app=web --sort-by=.metadata.creationTimestamp -o name | tail -1)
+kubectl logs $POD
+kubectl logs $POD --previous
 # nginx: [emerg] unexpected "}" in /etc/nginx/conf.d/default.conf:8
 ```
 
@@ -200,6 +209,13 @@ The container starts, then exits: the logs of the **previous** container explain
 
 Fix the ConfigMap, then restart the pods: the kubelet updates a mounted ConfigMap after up to a minute, and nginx only reads its configuration at startup.
 
+<!-- ci-exec
+# Non-interactive equivalent of kubectl edit
+kubectl get configmap web-config -o yaml | sed 's/return 200 "ok\\n"$/return 200 "ok\\n";/' | kubectl apply -f -
+kubectl get configmap web-config -o yaml | grep 'return 200'
+kubectl rollout restart deployment web
+-->
+<!-- ci-skip -->
 ```bash
 kubectl edit configmap web-config
 # return 200 "ok\n";
@@ -210,6 +226,9 @@ kubectl rollout restart deployment web
 ## Exercise 5: Running, but not ready
 
 {{%expand "Solution" %}}
+<!-- ci-exec
+timeout 180 sh -c 'until kubectl describe pod --show-events -l app=web | grep -q Unhealthy; do sleep 5; done'
+-->
 ```bash
 kubectl get pods
 # web-67547c8b6f-qj4tl   0/1     Running   0          30s
@@ -233,6 +252,10 @@ kubectl rollout status deployment web
 The pods are ready. Call the Service from the client pod, and fix it.
 
 {{%expand "Solution" %}}
+<!-- ci-exec
+# The calls below fail on purpose
+set +e
+-->
 ```bash
 kubectl exec client -- curl -sS -m 5 http://web
 # curl: (7) Failed to connect to web port 80 after 0 ms: Could not connect to server
@@ -264,8 +287,17 @@ kubectl get service web -o jsonpath='{.spec.ports}'
 
 The pod answers on port 8080, but the Service sends the traffic to port 80 of the pods:
 
+<!-- ci-exec
+set -e
+-->
 ```bash
 kubectl patch service web --type=json -p '[{"op":"replace","path":"/spec/ports/0/targetPort","value":8080}]'
+```
+
+<!-- ci-exec
+timeout 60 sh -c 'until kubectl exec client -- curl -s -m 2 http://web >/dev/null; do sleep 2; done'
+-->
+```bash
 kubectl exec client -- curl -sS -m 5 http://web
 # Hello from web-cf9c98b97-tfcqc
 ```
@@ -277,6 +309,7 @@ kube-proxy needs a few seconds to update the node rules: retry if the first call
 
 Deploy the application on OpenShift, with the fixes of exercises 1 to 6:
 
+<!-- ci-skip -->
 ```bash
 oc new-project troubleshoot-$ID
 oc run client --image=curlimages/curl:8.10.1 -- sleep infinity
@@ -289,13 +322,15 @@ oc apply -f $HOME/tmp/web-fixed.yaml
 The pods crash. Diagnose why, and fix the Deployment **without** granting a new SCC.
 
 {{%expand "Solution" %}}
+<!-- ci-skip -->
 ```bash
 oc get pods
 # web-649b7d686c-nfpvl   0/1     CrashLoopBackOff   2 (19s ago)   40s
-oc logs web-649b7d686c-nfpvl --previous
+POD=$(oc get pods -l app=web --sort-by=.metadata.creationTimestamp -o name | tail -1)
+oc logs $POD --previous
 # nginx: [warn] the "user" directive makes sense only if the master process runs with super-user privileges, ignored ...
 # nginx: [emerg] mkdir() "/var/cache/nginx/client_temp" failed (13: Permission denied)
-oc get pod web-649b7d686c-nfpvl -o jsonpath='{.metadata.annotations.openshift\.io/scc}'
+oc get $POD -o jsonpath='{.metadata.annotations.openshift\.io/scc}'
 # restricted-v2
 ```
 
@@ -303,6 +338,7 @@ The pod is admitted by the SCC `restricted-v2`: it runs with a random UID of the
 
 Reproduce the problem in a debug pod, a copy of the pod with a shell. As cluster-admin, `oc debug` runs as root by default, and the problem disappears: force the UID of the project.
 
+<!-- ci-skip -->
 ```bash
 UID_START=$(oc get project troubleshoot-$ID -o jsonpath='{.metadata.annotations.openshift\.io/sa\.scc\.uid-range}' | cut -d/ -f1)
 oc debug deployment/web --as-user=$UID_START -- id
@@ -313,6 +349,7 @@ oc debug deployment/web --as-user=$UID_START -- mkdir /var/cache/nginx/client_te
 
 Use an image built for an arbitrary UID: its writable directories belong to the group 0.
 
+<!-- ci-skip -->
 ```bash
 oc set image deployment web nginx=nginxinc/nginx-unprivileged:1.27-alpine
 oc rollout status deployment web
@@ -333,5 +370,11 @@ Granting the SCC `anyuid` to the service account would also work, but the contai
 
 ```bash
 kubectl delete namespace $NS
+```
+
+Exercise 7, on OpenShift:
+
+<!-- ci-skip -->
+```bash
 oc delete project troubleshoot-$ID
 ```

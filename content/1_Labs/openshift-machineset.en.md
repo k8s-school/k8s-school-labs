@@ -197,7 +197,7 @@ watch -n 5 "oc get csr --sort-by=.metadata.creationTimestamp | grep -E '^NAME|no
 On Azure, the Node is named after its Machine, which contains your `$ID`. The CSRs come in this order:
 - a **client** certificate (signer `kubernetes.io/kube-apiserver-client-kubelet`), requested by `system:serviceaccount:openshift-machine-config-operator:node-bootstrapper`: the Node does not exist yet, so the `REQUESTOR` column does not hold your `$ID`, and the bootstrapper requests of the other trainees show up too. The Node name is inside the request: `oc get csr <name> -o jsonpath='{.spec.request}' | base64 -d | openssl req -noout -subject`
 - a **serving** certificate (signer `kubernetes.io/kubelet-serving`), requested by `system:node:<node name>` once the Node is registered: this one holds your `$ID`
-- a few minutes later, client certificates for other node components (signer `kubernetes.io/kube-apiserver-client`, valid 24h), requested by `system:node:<node name>` too
+- shortly after, client certificates for other node components (signer `kubernetes.io/kube-apiserver-client`, valid 24h), requested by `system:node:<node name>` too
 
 If the Machine stays in `Provisioning` or goes to `Failed`, read its status and the controller logs:
 

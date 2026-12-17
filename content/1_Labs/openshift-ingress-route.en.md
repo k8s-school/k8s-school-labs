@@ -43,7 +43,7 @@ oc get ingressclasses
 
 ```
 NAME                CONTROLLER                       PARAMETERS   AGE
-openshift-default   openshift.io/ingress-to-route     <none>       ...
+openshift-default   openshift.io/ingress-to-route   IngressController.operator.openshift.io/default   ...
 ```
 
 `openshift-default` is the one handled by the **ingress-to-route controller** (`openshift.io/ingress-to-route`). Any `Ingress` whose `ingressClassName` points at a *different* controller — or at an `IngressClass` that doesn't exist — is silently **ignored**: no `Route` is created for it at all.
@@ -90,11 +90,11 @@ kubectl get -n "$NSAPP" ingress,route
 ```
 
 ```
-NAME                                  CLASS               HOSTS                          ADDRESS   PORTS   AGE
-ingress.networking.k8s.io/example-ingress   openshift-default   hello-world-alice.apps-crc.testing             3s
+NAME                                        CLASS               HOSTS                                ADDRESS   PORTS   AGE
+ingress.networking.k8s.io/example-ingress   openshift-default   hello-world-alice.apps-crc.testing             80      3s
 
-NAME                                            HOST/PORT                            PATH   SERVICES   PORT   TERMINATION   WILDCARD
-route.route.openshift.io/example-ingress-xxxxx   hello-world-alice.apps-crc.testing          web        8080                 None
+NAME                                             HOST/PORT                            PATH   SERVICES   PORT    TERMINATION   WILDCARD
+route.route.openshift.io/example-ingress-xxxxx   hello-world-alice.apps-crc.testing   /      web        <all>                 None
 ```
 
 The controller generated a `Route` named `example-ingress-xxxxx` (your `Ingress` name plus a random 5-character suffix), **owned by your Ingress** (`ownerReferences`). Fetch its full spec:
@@ -122,8 +122,6 @@ spec:
     kind: Service
     name: web
     weight: 100
-  port:
-    targetPort: 8080
   wildcardPolicy: None
 ```
 
@@ -149,7 +147,7 @@ What's the result of each command, and why?
 | `spec.host` | `Ingress.spec.rules[0].host` |
 | `spec.path` | `Ingress.spec.rules[0].http.paths[0].path` |
 | `spec.to.{kind,name}` | `Ingress.spec.rules[0].http.paths[0].backend.service.name` (always `kind: Service`) |
-| `spec.port.targetPort` | `Ingress.spec.rules[0].http.paths[0].backend.service.port.number` |
+| `spec.port.targetPort` | the **name** of the `Service` port selected by `backend.service.port`. `kubectl expose` creates a single port with no name, so here the `Route` has no `spec.port` at all: the router sends traffic to every port of the `Service` (`<all>` in `oc get route`) |
 
 `curl http://$APP_HOST` succeeds — the router serves the `Route` on its insecure (HTTP) front-end:
 
@@ -187,8 +185,6 @@ spec:
     kind: Service
     name: web
     weight: 100
-  port:
-    targetPort: 8080
   tls:
     termination: edge
     insecureEdgeTerminationPolicy: Redirect
@@ -325,7 +321,7 @@ metadata:
 | `reencrypt` | the router terminates TLS, then opens a second TLS connection to the Pod | certificate shown to the clients; the Pod must serve TLS, checked with the CA of `route.openshift.io/destination-ca-certificate-secret`, or by default with the service CA |
 | `passthrough` | the router forwards the encrypted stream | **ignored**: only the Pod terminates TLS |
 
-Tested on OpenShift 4.21:
+Tested on OpenShift 4.22:
 - `reencrypt`: the `Route` switches to `termination: reencrypt` and keeps the certificate of the secret.
 - `passthrough` with `path: /`: **no `Route`** is created or updated, a passthrough `Route` cannot have a path. The `Ingress` only gets a warning event, an existing `Route` keeps its old termination:
 

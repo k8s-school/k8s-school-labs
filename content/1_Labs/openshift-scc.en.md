@@ -28,6 +28,10 @@ SCC are cluster-wide resources. On a shared cluster, each trainee works in their
 
 ## Setup
 
+<!-- ci-exec
+# Non-interactive bash: enable the aliases of the lab
+shopt -s expand_aliases
+-->
 ```bash
 ID=$(whoami)
 NS=scc-$ID

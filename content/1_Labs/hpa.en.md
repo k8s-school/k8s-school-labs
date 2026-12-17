@@ -49,7 +49,8 @@ The cluster is shared by the trainees: `metrics-server` are installed once for t
 Trainer only, once per cluster, before the lab:
 
 ```bash
-git clone https://github.com/k8s-school/k8s-advanced
+# The HPA and VPA labs share this repository: clone it once
+[ -d k8s-advanced ] || git clone https://github.com/k8s-school/k8s-advanced
 cd k8s-advanced/labs/8_finops
 ./install.sh
 ```
@@ -102,6 +103,10 @@ kubectl get hpa php-apache
 
 The first reading may show `<unknown>` for a few seconds until `metrics-server` reports usage:
 
+<!-- ci-exec
+timeout 90 kubectl get hpa php-apache -w || true
+-->
+<!-- ci-skip -->
 ```bash
 # Wait until TARGETS shows a percentage instead of <unknown>
 kubectl get hpa php-apache -w
@@ -115,6 +120,10 @@ Open **two terminals** (or use `byobu`).
 
 **Terminal 1** — watch the autoscaler and the deployment:
 
+<!-- ci-exec
+timeout 90 kubectl get hpa php-apache -w || true
+-->
+<!-- ci-skip -->
 ```bash
 kubectl get hpa php-apache -w
 ```
@@ -143,6 +152,10 @@ kubectl delete pod load-generator
 
 After the stabilization window (default ~5 minutes for scale-down) the replica count drops back to `1`:
 
+<!-- ci-exec
+timeout 90 kubectl get hpa php-apache -w || true
+-->
+<!-- ci-skip -->
 ```bash
 kubectl get hpa php-apache -w
 ```

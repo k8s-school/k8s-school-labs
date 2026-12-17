@@ -32,12 +32,12 @@ kubectl wait -n kube-system --for=condition=Ready pod -l k8s-app=kube-dns --time
 ## Connect to a kind node
 
 {{%expand "Answer" %}}
-kind runs each node as a docker container, named after the node:
+kind runs each node as a docker container, named after the node. Pick the node that runs a CoreDNS pod, used as an example below:
 
 ```bash
 docker ps
 kubectl get nodes
-NODE=$(kubectl get nodes -l node-role.kubernetes.io/control-plane -o jsonpath='{.items[0].metadata.name}')
+NODE=$(kubectl get pods -n kube-system -l k8s-app=kube-dns -o jsonpath='{.items[0].spec.nodeName}')
 echo $NODE
 ```
 

@@ -42,6 +42,10 @@ Once the deployment is complete, follow these exercises to interact with the mon
 1. **Watch all pods in the monitoring namespace:**
 
 {{%expand "Answer" %}}
+<!-- ci-exec
+timeout 60 kubectl get pods -n monitoring --watch || true
+-->
+<!-- ci-skip -->
 ```bash
 kubectl get pods -n monitoring --watch
 ```
@@ -91,6 +95,7 @@ kubectl get secret -n monitoring prometheus-stack-grafana -o jsonpath='{.data.ad
 4. **Port forward Prometheus web UI to access it in a web browser:**
 
 {{%expand "Answer" %}}
+<!-- ci-skip -->
 ```bash
 kubectl port-forward -n monitoring prometheus-prometheus-stack-kube-prom-prometheus-0 9090
 ```
@@ -107,6 +112,7 @@ Check the metrics and the alert rules.
 Retrieve the Grafana port using `kubectl get svc ...`.
 
 {{%expand "Answer" %}}
+<!-- ci-skip -->
 ```bash
 # port-forward to svc
 kubectl port-forward svc/prometheus-stack-grafana -n monitoring 8080:80
