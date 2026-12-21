@@ -286,7 +286,12 @@ The `Route` now embeds the certificate and the key of the secret:
 kubectl get route -n "$NSAPP" "$ROUTE" -o jsonpath='{.spec.tls.termination}{"\n"}{.spec.tls.certificate}'
 ```
 
-`curl` succeeds **without `-k`** when it trusts only your certificate — it would fail with the router's default certificate:
+Then check what the router really sends. With `--cacert tls.crt`, `curl` accepts **only your certificate**:
+
+- the command works: the router serves your certificate
+- the command fails with a certificate error: the router still serves its default certificate
+
+Do not use `-k` here: `curl` would accept any certificate, and the test would prove nothing.
 
 <!-- ci-exec
 # Wait for the router to serve the certificate of the secret
