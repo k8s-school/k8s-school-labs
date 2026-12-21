@@ -93,8 +93,8 @@ kubectx
 In your own project, start the same image twice: once as a bare pod, once through a Deployment.
 
 ```bash
-oc run web --image=nginx
-oc create deployment web --image=nginx
+oc run web --image=public.ecr.aws/nginx/nginx:1.29
+oc create deployment web --image=public.ecr.aws/nginx/nginx:1.29
 
 # Wait a few seconds
 oc get pods
@@ -103,7 +103,7 @@ oc get pods
 ```
 NAME                   READY   STATUS             RESTARTS     AGE
 web                    1/1     Running            0            16s
-web-68d995574f-rszk7   0/1     CrashLoopBackOff   1 (5s ago)   15s
+web-594677dcbf-tppp7   0/1     CrashLoopBackOff   1 (5s ago)   15s
 ```
 
 The bare pod runs, but the pod of the Deployment crashes:
