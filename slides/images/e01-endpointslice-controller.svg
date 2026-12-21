@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 440" width="1100" height="440" font-family="Roboto, Helvetica, Arial, sans-serif" fill="#202124">
+  <style>.b { font-weight: bold; } .m { font-family: "DejaVu Sans Mono", monospace; } .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 6px; stroke-linejoin: round; }</style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3c4043"/></marker>
+  </defs>
+  <rect x="5" y="5" width="480" height="430" rx="40" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="245" y="49.1" font-size="26" text-anchor="middle" class="b">Controller Manager</text>
+  <rect x="615" y="5" width="480" height="430" rx="40" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="855" y="49.1" font-size="26" text-anchor="middle" class="b">API server</text>
+  <rect x="110" y="100" width="240" height="100" rx="4" fill="#b9c4e8" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="230" y="144.0" font-size="24" text-anchor="middle" class="b">EndpointSlice</text>
+  <text x="230" y="172.8" font-size="24" text-anchor="middle" class="b">controller</text>
+  <rect x="790" y="80" width="240" height="70" rx="4" fill="#c5e1a5" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="910" y="122.7" font-size="22" text-anchor="middle">Services</text>
+  <rect x="790" y="175" width="240" height="70" rx="4" fill="#c5e1a5" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="910" y="217.7" font-size="22" text-anchor="middle">Pods</text>
+  <path d="M350 150 H680 V115 H788" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)" stroke-dasharray="7 5"/>
+  <path d="M680 150 V210 H788" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)" stroke-dasharray="7 5"/>
+  <text x="550" y="135.7" font-size="22" text-anchor="middle" class="halo">watches</text>
+  <rect x="790" y="315" width="240" height="70" rx="4" fill="#c5e1a5" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="910" y="357.7" font-size="22" text-anchor="middle" class="b">EndpointSlices</text>
+  <path d="M230 200 V350 H788" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="500" y="333.7" font-size="22" text-anchor="middle" class="halo">creates, updates and deletes</text>
+</svg>

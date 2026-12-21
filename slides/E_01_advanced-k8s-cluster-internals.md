@@ -105,7 +105,7 @@ And also: https://github.com/kubernetes/kubernetes/tree/master/cluster/addons/
 
 ## Components of the Control Plane and the worker nodes
 
-![h:540](images/e01-components.png)
+![h:540](images/e01-components.svg)
 
 ---
 
@@ -155,7 +155,7 @@ $ etcdctl get /registry --prefix=true
 
 Only the side which has the quorum accepts state changes.
 
-![h:470](images/e01-etcd-split-brain.png)
+![h:470](images/e01-etcd-split-brain.svg)
 
 ---
 
@@ -348,7 +348,7 @@ webhooks:
 
 When an object is updated, the API server sends the updated object to all interested watchers.
 
-![w:1100](images/e01-api-server-watch.png)
+![w:1100](images/e01-api-server-watch.svg)
 
 ---
 
@@ -360,7 +360,7 @@ When an object is updated, the API server sends the updated object to all intere
 
 The Scheduler finds acceptable nodes for a pod and then selects the best node for the pod
 
-![w:1100](images/e01-scheduler-algorithm.png)
+![w:1100](images/e01-scheduler-algorithm.svg)
 
 ---
 
@@ -430,7 +430,7 @@ Recurring pattern in the system
 - StatefulSet controller
 - Node controller
 - Service controller
-- Endpoints controller
+- EndpointSlice controller
 - Namespace controller
 - PersistentVolume controller
 
@@ -438,13 +438,13 @@ Recurring pattern in the system
 
 ## The Replicaset controller watches the API objects.
 
-![w:1100](images/e01-replicaset-controller.png)
+![w:1100](images/e01-replicaset-controller.svg)
 
 ---
 
-## The Endpoints controller watches Service and Pod resources, and manages Endpoints
+## The EndpointSlice controller watches Services and Pods, and manages EndpointSlices
 
-![w:1040](images/e01-endpoints-controller.png)
+![w:1100](images/e01-endpointslice-controller.svg)
 
 ---
 
@@ -482,7 +482,7 @@ Kubelet is the component **responsible for everything running on a worker node**
 
 **The Kubelet runs pods based on pod specs from the API server and a local file directory.**
 
-![h:480](images/e01-static-pods.png)
+![h:480](images/e01-static-pods.svg)
 
 ---
 
@@ -510,13 +510,13 @@ docker exec -it <control-plane> bash
 
 ## How controllers cooperates
 
-![w:1100](images/e01-controllers-cooperate.png)
+![w:1100](images/e01-controllers-cooperate.svg)
 
 ---
 
 ## The chain of events:
 
-![h:560](images/e01-chain-of-events.png)
+![h:520](images/e01-chain-of-events.svg)
 
 ---
 
@@ -658,8 +658,8 @@ Hides complexity
 
 ## Add-ons
 
-- **Kube-dns**: use API server (Service and Endpoints), and set /etc/resolv.conf inside pods
-- **Ingress controller**: use API server (Ingress, Service, Endpoints) to set reverse proxy configuration
+- **Kube-dns**: use API server (Service and EndpointSlice), and set /etc/resolv.conf inside pods
+- **Ingress controller**: use API server (Ingress, Service, EndpointSlice) to set reverse proxy configuration
 - **Dashboard**
 - **Network: [Kubernetes: pod networking](https://youtu.be/-2McCsqQXck)**
 
@@ -673,7 +673,7 @@ See https://kubernetes.io/docs/concepts/cluster-administration/addons/
 
 ## The infrastructure container
 
-![w:1100](images/e01-infrastructure-container.png)
+![w:1100](images/e01-infrastructure-container.svg)
 
 ---
 
@@ -813,21 +813,23 @@ Cluster admins can customize their installs
 
 ## Making Kubernetes Control Plane components highly available
 
-![h:530](images/e01-ha-control-plane.png)
+![h:490](images/e01-ha-control-plane.svg)
 
 ---
 
 ## Only a single Controller Manager and a single Scheduler are active
 
-![h:300](images/e01-ha-leader-election.png)
+![h:255](images/e01-ha-leader-election.svg)
 
 ```console
-$ kubectl get endpoints kube-scheduler -n kube-system -o yaml
-apiVersion: v1
-kind: Endpoints
-metadata:
-  annotations:
-    control-plane.alpha.kubernetes.io/leader: '{"holderIdentity": "leader-name"
+$ kubectl get lease kube-scheduler -n kube-system -o yaml
+apiVersion: coordination.k8s.io/v1
+kind: Lease
+...
+spec:
+  # <node name>_<random UUID, generated when the scheduler starts>
+  holderIdentity: kind-control-plane_8ed3cc18-4893-4c68-b252-6b932c3188d4
+  leaseDurationSeconds: 15
 ```
 
 ---

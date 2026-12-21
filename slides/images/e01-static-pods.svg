@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 500" width="1100" height="500" font-family="Roboto, Helvetica, Arial, sans-serif" fill="#202124">
+  <style>.b { font-weight: bold; } .m { font-family: "DejaVu Sans Mono", monospace; } .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 6px; stroke-linejoin: round; }</style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3c4043"/></marker>
+  </defs>
+  <rect x="5" y="5" width="300" height="490" rx="4" fill="#ffffff" stroke="#3c4043" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="155" y="39.7" font-size="22" text-anchor="middle" class="b">API server</text>
+  <rect x="330" y="5" width="765" height="490" rx="4" fill="#ffffff" stroke="#3c4043" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="712" y="39.7" font-size="22" text-anchor="middle" class="b">Worker node</text>
+  <rect x="30" y="115" width="250" height="260" rx="4" fill="#ffffff" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="155" y="152.0" font-size="20" text-anchor="middle">Pod resource</text>
+  <rect x="50" y="175" width="210" height="165" rx="10" fill="#e1f4fa" stroke="#3c4043" stroke-width="1.5"/>
+  <rect x="68" y="192" width="174" height="58" rx="4" fill="#a8dff0" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="155" y="228.0" font-size="20" text-anchor="middle">Container A</text>
+  <rect x="68" y="265" width="174" height="58" rx="4" fill="#a8dff0" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="155" y="301.0" font-size="20" text-anchor="middle">Container B</text>
+  <rect x="430" y="85" width="180" height="80" rx="4" fill="#ff9a4a" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="520" y="133.4" font-size="24" text-anchor="middle">Kubelet</text>
+  <path d="M280 235 H317 V125 H428" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M355 250 v-22 h95 l10 22 h225 v230 h-330 z" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <rect x="395" y="268" width="250" height="170" rx="4" fill="#ffffff" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="520" y="302.0" font-size="20" text-anchor="middle">Pod manifest (file)</text>
+  <rect x="415" y="318" width="210" height="100" rx="10" fill="#e8f3dc" stroke="#3c4043" stroke-width="1.5"/>
+  <rect x="433" y="339" width="174" height="58" rx="4" fill="#c5e1a5" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="520" y="375.0" font-size="20" text-anchor="middle">Container C</text>
+  <text x="520" y="467.0" font-size="20" text-anchor="middle">Local manifest directory</text>
+  <path d="M520 268 V167" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="850" y="95" width="225" height="345" rx="4" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="962" y="133.0" font-size="20" text-anchor="middle">Container runtime</text>
+  <text x="962" y="157.0" font-size="20" text-anchor="middle">(containerd, CRI-O…)</text>
+  <rect x="875" y="185" width="175" height="58" rx="4" fill="#a8dff0" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="962.5" y="221.0" font-size="20" text-anchor="middle">Container A</text>
+  <path d="M610 125 H790 V214 H873" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="875" y="265" width="175" height="58" rx="4" fill="#a8dff0" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="962.5" y="301.0" font-size="20" text-anchor="middle">Container B</text>
+  <path d="M610 125 H790 V294 H873" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="875" y="345" width="175" height="58" rx="4" fill="#c5e1a5" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="962.5" y="381.0" font-size="20" text-anchor="middle">Container C</text>
+  <path d="M610 125 H790 V374 H873" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="705" y="77.0" font-size="20" text-anchor="middle">Runs, monitors and</text>
+  <text x="705" y="101.0" font-size="20" text-anchor="middle">manages containers</text>
+</svg>

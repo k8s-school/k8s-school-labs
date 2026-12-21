@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 470" width="1120" height="470" font-family="Roboto, Helvetica, Arial, sans-serif" fill="#202124">
+  <style>.b { font-weight: bold; } .m { font-family: "DejaVu Sans Mono", monospace; } .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 6px; stroke-linejoin: round; }</style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3c4043"/></marker>
+  </defs>
+  <text x="210" y="40.0" font-size="20" text-anchor="middle" class="b">The three members</text>
+  <text x="210" y="64.0" font-size="20" text-anchor="middle" class="b">know each other</text>
+  <text x="665" y="28.0" font-size="20" text-anchor="middle" class="b">These two members still have</text>
+  <text x="665" y="52.0" font-size="20" text-anchor="middle" class="b">the quorum: they accept</text>
+  <text x="665" y="76.0" font-size="20" text-anchor="middle" class="b">state changes</text>
+  <text x="985" y="28.0" font-size="20" text-anchor="middle" class="b">This member has lost</text>
+  <text x="985" y="52.0" font-size="20" text-anchor="middle" class="b">the quorum: it rejects</text>
+  <text x="985" y="76.0" font-size="20" text-anchor="middle" class="b">state changes</text>
+  <path d="M160 124.1 v51.8 a50 9.1 0 0 0 100 0 v-51.8" fill="#ffffff" stroke="#3c4043" stroke-width="1.5"/>
+  <ellipse cx="210" cy="124.1" rx="50" ry="9.1" fill="#ffffff" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="210" y="161.6" font-size="20" text-anchor="middle">etcd-0</text>
+  <path d="M30 244.1 v51.8 a50 9.1 0 0 0 100 0 v-51.8" fill="#ffffff" stroke="#3c4043" stroke-width="1.5"/>
+  <ellipse cx="80" cy="244.1" rx="50" ry="9.1" fill="#ffffff" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="80" y="281.6" font-size="20" text-anchor="middle">etcd-1</text>
+  <path d="M290 244.1 v51.8 a50 9.1 0 0 0 100 0 v-51.8" fill="#ffffff" stroke="#3c4043" stroke-width="1.5"/>
+  <ellipse cx="340" cy="244.1" rx="50" ry="9.1" fill="#ffffff" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="340" y="281.6" font-size="20" text-anchor="middle">etcd-2</text>
+  <path d="M165 180 L112 234" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)" marker-start="url(#a)"/>
+  <path d="M255 180 L308 234" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)" marker-start="url(#a)"/>
+  <path d="M134 272 H286" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)" marker-start="url(#a)"/>
+  <rect x="154" y="386" width="130" height="45" rx="4" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <rect x="147" y="393" width="130" height="45" rx="4" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <rect x="140" y="400" width="130" height="45" rx="4" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="205" y="429.5" font-size="20" text-anchor="middle">Client(s)</text>
+  <path d="M205 384 V189" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M175 384 V350 H80 V309" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M235 384 V350 H340 V309" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M425 228 h83 v-10 l22 17 l-22 17 v-10 h-83 z" fill="#9aa0a6"/>
+  <text x="475" y="185.0" font-size="20" text-anchor="middle">Network</text>
+  <text x="475" y="209.0" font-size="20" text-anchor="middle">split</text>
+  <path d="M690 124.1 v51.8 a50 9.1 0 0 0 100 0 v-51.8" fill="#ffffff" stroke="#3c4043" stroke-width="1.5"/>
+  <ellipse cx="740" cy="124.1" rx="50" ry="9.1" fill="#ffffff" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="740" y="161.6" font-size="20" text-anchor="middle">etcd-0</text>
+  <path d="M560 244.1 v51.8 a50 9.1 0 0 0 100 0 v-51.8" fill="#ffffff" stroke="#3c4043" stroke-width="1.5"/>
+  <ellipse cx="610" cy="244.1" rx="50" ry="9.1" fill="#ffffff" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="610" y="281.6" font-size="20" text-anchor="middle">etcd-1</text>
+  <path d="M695 180 L642 234" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)" marker-start="url(#a)"/>
+  <rect x="684" y="386" width="130" height="45" rx="4" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <rect x="677" y="393" width="130" height="45" rx="4" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <rect x="670" y="400" width="130" height="45" rx="4" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="735" y="429.5" font-size="20" text-anchor="middle">Client(s)</text>
+  <path d="M740 384 V189" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M710 384 V350 H610 V309" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M868 120 L838 235 L858 230 L826 385 L886 205 L865 211 L890 120 z" fill="#ea4335" opacity="0.8"/>
+  <path d="M935 124.1 v51.8 a50 9.1 0 0 0 100 0 v-51.8" fill="#ff9a4a" stroke="#3c4043" stroke-width="1.5"/>
+  <ellipse cx="985" cy="124.1" rx="50" ry="9.1" fill="#ff9a4a" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="985" y="161.6" font-size="20" text-anchor="middle">etcd-2</text>
+  <rect x="929" y="386" width="130" height="45" rx="4" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <rect x="922" y="393" width="130" height="45" rx="4" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <rect x="915" y="400" width="130" height="45" rx="4" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="980" y="429.5" font-size="20" text-anchor="middle">Client(s)</text>
+  <path d="M985 384 V189" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+</svg>

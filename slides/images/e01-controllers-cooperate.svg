@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 470" width="1100" height="470" font-family="Roboto, Helvetica, Arial, sans-serif" fill="#202124">
+  <style>.b { font-weight: bold; } .m { font-family: "DejaVu Sans Mono", monospace; } .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 6px; stroke-linejoin: round; }</style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3c4043"/></marker>
+  </defs>
+  <rect x="5" y="5" width="710" height="460" rx="4" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="360" y="43.4" font-size="24" text-anchor="middle" class="b">Control plane node</text>
+  <rect x="30" y="65" width="290" height="265" rx="4" fill="#ffffff" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="175" y="102.7" font-size="22" text-anchor="middle">Controller Manager</text>
+  <rect x="465" y="65" width="225" height="380" rx="4" fill="#ffffff" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="577" y="102.7" font-size="22" text-anchor="middle">API server</text>
+  <rect x="80" y="125" width="190" height="75" rx="4" fill="#b9c4e8" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="175" y="157.5" font-size="20" text-anchor="middle">Deployment</text>
+  <text x="175" y="181.5" font-size="20" text-anchor="middle">controller</text>
+  <rect x="80" y="230" width="190" height="75" rx="4" fill="#b9c4e8" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="175" y="262.5" font-size="20" text-anchor="middle">ReplicaSet</text>
+  <text x="175" y="286.5" font-size="20" text-anchor="middle">controller</text>
+  <rect x="80" y="350" width="190" height="75" rx="4" fill="#c5e1a5" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="175" y="394.5" font-size="20" text-anchor="middle">Scheduler</text>
+  <rect x="490" y="125" width="175" height="75" rx="4" fill="#ffffff" stroke="#3c4043" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="577.5" y="169.5" font-size="20" text-anchor="middle">Deployments</text>
+  <path d="M270 162 H488" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)" stroke-dasharray="7 5"/>
+  <text x="392" y="149.7" font-size="19" text-anchor="middle">watches</text>
+  <rect x="490" y="230" width="175" height="75" rx="4" fill="#ffffff" stroke="#3c4043" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="577.5" y="274.5" font-size="20" text-anchor="middle">ReplicaSets</text>
+  <path d="M270 267 H488" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)" stroke-dasharray="7 5"/>
+  <text x="392" y="254.7" font-size="19" text-anchor="middle">watches</text>
+  <rect x="490" y="350" width="175" height="75" rx="4" fill="#ffffff" stroke="#3c4043" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="577.5" y="394.5" font-size="20" text-anchor="middle">Pods</text>
+  <path d="M270 387 H488" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)" stroke-dasharray="7 5"/>
+  <text x="392" y="374.6" font-size="19" text-anchor="middle">watches</text>
+  <rect x="860" y="5" width="235" height="460" rx="4" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="977" y="43.4" font-size="24" text-anchor="middle" class="b">Node X</text>
+  <rect x="890" y="125" width="175" height="75" rx="4" fill="#ff9a4a" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="977.5" y="169.5" font-size="20" text-anchor="middle">Kubelet</text>
+  <rect x="890" y="230" width="175" height="75" rx="4" fill="#ffcc8a" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="977.5" y="262.5" font-size="20" text-anchor="middle">Container</text>
+  <text x="977.5" y="286.5" font-size="20" text-anchor="middle">runtime</text>
+  <path d="M890 162 H790 V387 H667" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)" stroke-dasharray="7 5"/>
+  <text x="787" y="150.7" font-size="19" text-anchor="middle">watches</text>
+  <path d="M977 200 V228" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+</svg>

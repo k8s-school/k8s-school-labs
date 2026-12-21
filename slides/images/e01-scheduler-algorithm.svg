@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 270" width="1100" height="270" font-family="Roboto, Helvetica, Arial, sans-serif" fill="#202124">
+  <style>.b { font-weight: bold; } .m { font-family: "DejaVu Sans Mono", monospace; } .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 6px; stroke-linejoin: round; }</style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3c4043"/></marker>
+  </defs>
+  <rect x="10" y="10" width="120" height="70" rx="4" fill="#b9c4e8" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="70" y="52.7" font-size="22" text-anchor="middle">Node 1</text>
+  <rect x="145" y="10" width="120" height="70" rx="4" fill="#b9c4e8" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="205" y="52.7" font-size="22" text-anchor="middle">Node 2</text>
+  <rect x="10" y="95" width="120" height="70" rx="4" fill="#b9c4e8" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="70" y="137.7" font-size="22" text-anchor="middle">Node 3</text>
+  <rect x="145" y="95" width="120" height="70" rx="4" fill="#b9c4e8" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="205" y="137.7" font-size="22" text-anchor="middle">Node 4</text>
+  <rect x="10" y="180" width="120" height="70" rx="4" fill="#b9c4e8" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="70" y="222.7" font-size="22" text-anchor="middle">Node 5</text>
+  <text x="205" y="224.8" font-size="28" text-anchor="middle">…</text>
+  <rect x="470" y="10" width="120" height="70" rx="4" fill="#b9c4e8" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="530" y="52.7" font-size="22" text-anchor="middle">Node 1</text>
+  <rect x="605" y="10" width="120" height="70" rx="4" fill="#f3f5fc" stroke="#c5cad8" stroke-width="1.5"/>
+  <text x="665" y="52.7" font-size="22" text-anchor="middle" fill="#b0b5c3">Node 2</text>
+  <rect x="470" y="95" width="120" height="70" rx="4" fill="#b9c4e8" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="530" y="137.7" font-size="22" text-anchor="middle">Node 3</text>
+  <rect x="605" y="95" width="120" height="70" rx="4" fill="#b9c4e8" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="665" y="137.7" font-size="22" text-anchor="middle">Node 4</text>
+  <rect x="470" y="180" width="120" height="70" rx="4" fill="#f3f5fc" stroke="#c5cad8" stroke-width="1.5"/>
+  <text x="530" y="222.7" font-size="22" text-anchor="middle" fill="#b0b5c3">Node 5</text>
+  <text x="665" y="224.8" font-size="28" text-anchor="middle">…</text>
+  <path d="M285 125 h143 v-10 l22 17 l-22 17 v-10 h-143 z" fill="#9aa0a6"/>
+  <text x="367" y="58.0" font-size="20" text-anchor="middle">1. Filtering</text>
+  <text x="367" y="82.0" font-size="20" text-anchor="middle">Find acceptable</text>
+  <text x="367" y="106.0" font-size="20" text-anchor="middle">nodes</text>
+  <path d="M745 125 h183 v-10 l22 17 l-22 17 v-10 h-183 z" fill="#9aa0a6"/>
+  <text x="847" y="58.0" font-size="20" text-anchor="middle">2. Scoring</text>
+  <text x="847" y="82.0" font-size="20" text-anchor="middle">Prioritize nodes and</text>
+  <text x="847" y="106.0" font-size="20" text-anchor="middle">select the top one</text>
+  <rect x="970" y="10" width="120" height="70" rx="4" fill="#b9c4e8" stroke="#3c4043" stroke-width="4"/>
+  <text x="1030" y="52.7" font-size="22" text-anchor="middle" class="b">Node 3</text>
+  <rect x="970" y="95" width="120" height="70" rx="4" fill="#b9c4e8" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="1030" y="137.7" font-size="22" text-anchor="middle">Node 1</text>
+  <rect x="970" y="180" width="120" height="70" rx="4" fill="#b9c4e8" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="1030" y="222.7" font-size="22" text-anchor="middle">Node 4</text>
+</svg>

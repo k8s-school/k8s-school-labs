@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" width="900" height="540" font-family="Roboto, Helvetica, Arial, sans-serif" fill="#202124">
+  <style>.b { font-weight: bold; } .m { font-family: "DejaVu Sans Mono", monospace; } .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 6px; stroke-linejoin: round; }</style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3c4043"/></marker>
+  </defs>
+  <rect x="10" y="40" width="520" height="490" rx="4" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="270" y="84.1" font-size="26" text-anchor="middle" class="b">Control plane</text>
+  <rect x="608" y="12" width="270" height="490" rx="4" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <rect x="594" y="26" width="270" height="490" rx="4" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <rect x="580" y="40" width="270" height="490" rx="4" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="715" y="84.1" font-size="26" text-anchor="middle" class="b">Worker node(s)</text>
+  <path d="M45 212.35 v70.3 a75 12.35 0 0 0 150 0 v-70.3" fill="#ffffff" stroke="#3c4043" stroke-width="1.5"/>
+  <ellipse cx="120" cy="212.35" rx="75" ry="12.35" fill="#ffffff" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="120" y="262.1" font-size="24" text-anchor="middle">etcd</text>
+  <rect x="290" y="205" width="200" height="85" rx="4" fill="#a8dff0" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="390" y="255.9" font-size="24" text-anchor="middle">API server</text>
+  <rect x="45" y="395" width="190" height="85" rx="4" fill="#c5e1a5" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="140" y="445.9" font-size="24" text-anchor="middle">Scheduler</text>
+  <rect x="290" y="395" width="200" height="85" rx="4" fill="#b9c4e8" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="390" y="431.5" font-size="24" text-anchor="middle">Controller</text>
+  <text x="390" y="460.3" font-size="24" text-anchor="middle">Manager</text>
+  <rect x="625" y="130" width="180" height="80" rx="4" fill="#ffcc8a" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="715" y="178.4" font-size="24" text-anchor="middle">kube-proxy</text>
+  <rect x="625" y="265" width="180" height="80" rx="4" fill="#ff9a4a" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="715" y="313.4" font-size="24" text-anchor="middle">Kubelet</text>
+  <rect x="625" y="400" width="180" height="80" rx="4" fill="#ffcc8a" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="715" y="434.0" font-size="24" text-anchor="middle">Container</text>
+  <text x="715" y="462.8" font-size="24" text-anchor="middle">runtime</text>
+  <path d="M290 247 H197" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M140 395 V345 H345 V292" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M390 395 V292" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M625 170 H555 V232 H492" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M625 305 H555 V262 H492" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M715 345 V398" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+</svg>

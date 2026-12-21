@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 370" width="1100" height="370" font-family="Roboto, Helvetica, Arial, sans-serif" fill="#202124">
+  <style>.b { font-weight: bold; } .m { font-family: "DejaVu Sans Mono", monospace; } .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 6px; stroke-linejoin: round; }</style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3c4043"/></marker>
+  </defs>
+  <rect x="480" y="10" width="170" height="65" rx="4" fill="#c5e1a5" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="565" y="50.2" font-size="22" text-anchor="middle" class="m">kubectl</text>
+  <rect x="480" y="220" width="170" height="110" rx="4" fill="#a8dff0" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="565" y="283.4" font-size="24" text-anchor="middle">API server</text>
+  <rect x="29" y="221" width="150" height="80" rx="4" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <rect x="22" y="228" width="150" height="80" rx="4" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <rect x="15" y="235" width="150" height="80" rx="4" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="90" y="269.5" font-size="22" text-anchor="middle">Various</text>
+  <text x="90" y="295.9" font-size="22" text-anchor="middle">clients</text>
+  <path d="M965 240.35 v70.3 a60 12.35 0 0 0 120 0 v-70.3" fill="#ffffff" stroke="#3c4043" stroke-width="1.5"/>
+  <ellipse cx="1025" cy="240.35" rx="60" ry="12.35" fill="#ffffff" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="1025" y="290.1" font-size="24" text-anchor="middle">etcd</text>
+  <path d="M565 75 V218" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="550" y="152.0" font-size="20" text-anchor="end" class="m">2. POST /…/pods/pod-xyz</text>
+  <path d="M181 250 H478" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="330" y="234.3" font-size="18" text-anchor="middle" class="m">1. GET /…/pods?watch=true</text>
+  <path d="M480 300 H181" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="330" y="330.0" font-size="20" text-anchor="middle">5. Send updated object</text>
+  <text x="330" y="354.0" font-size="20" text-anchor="middle">to all watchers</text>
+  <path d="M650 250 H963" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="808" y="207.0" font-size="20" text-anchor="middle">3. Update object</text>
+  <text x="808" y="231.0" font-size="20" text-anchor="middle">in etcd</text>
+  <path d="M965 300 H652" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="808" y="330.0" font-size="20" text-anchor="middle">4. Modification</text>
+  <text x="808" y="354.0" font-size="20" text-anchor="middle">notification</text>
+</svg>

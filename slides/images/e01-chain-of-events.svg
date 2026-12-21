@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 560" width="1180" height="560" font-family="Roboto, Helvetica, Arial, sans-serif" fill="#202124">
+  <style>.b { font-weight: bold; } .m { font-family: "DejaVu Sans Mono", monospace; } .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 6px; stroke-linejoin: round; }</style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3c4043"/></marker>
+  </defs>
+  <rect x="5" y="5" width="695" height="550" rx="4" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="352" y="35.0" font-size="20" text-anchor="middle" class="b">Control plane node</text>
+  <rect x="20" y="60" width="180" height="50" rx="4" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="110" y="92.0" font-size="20" text-anchor="middle" class="m">kubectl</text>
+  <rect x="20" y="135" width="180" height="250" rx="4" fill="#ffffff" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="110" y="166.3" font-size="18" text-anchor="middle">Controller Manager</text>
+  <rect x="32" y="190" width="156" height="60" rx="4" fill="#b9c4e8" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="110" y="215.5" font-size="18" text-anchor="middle">Deployment</text>
+  <text x="110" y="237.1" font-size="18" text-anchor="middle">controller</text>
+  <rect x="32" y="305" width="156" height="60" rx="4" fill="#b9c4e8" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="110" y="330.5" font-size="18" text-anchor="middle">ReplicaSet</text>
+  <text x="110" y="352.1" font-size="18" text-anchor="middle">controller</text>
+  <rect x="32" y="430" width="156" height="55" rx="4" fill="#c5e1a5" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="110" y="463.8" font-size="18" text-anchor="middle">Scheduler</text>
+  <rect x="480" y="50" width="205" height="455" rx="4" fill="#ffffff" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="582" y="78.3" font-size="18" text-anchor="middle">API server</text>
+  <rect x="492" y="92" width="181" height="120" rx="4" fill="#ffffff" stroke="#3c4043" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="582" y="118.3" font-size="18" text-anchor="middle">Deployments</text>
+  <rect x="507" y="132" width="151" height="62" rx="4" fill="#a8dff0" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="582.5" y="169.3" font-size="18" text-anchor="middle">Deployment A</text>
+  <rect x="492" y="230" width="181" height="120" rx="4" fill="#ffffff" stroke="#3c4043" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="582" y="256.3" font-size="18" text-anchor="middle">ReplicaSets</text>
+  <rect x="507" y="270" width="151" height="62" rx="4" fill="#a8dff0" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="582.5" y="307.3" font-size="18" text-anchor="middle">ReplicaSet A</text>
+  <rect x="492" y="368" width="181" height="120" rx="4" fill="#ffffff" stroke="#3c4043" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="582" y="394.3" font-size="18" text-anchor="middle">Pods</text>
+  <rect x="507" y="408" width="151" height="62" rx="14" fill="#a8dff0" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="582.5" y="445.3" font-size="18" text-anchor="middle">Pod A</text>
+  <path d="M200 85 H440 V143 H505" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="322" y="75.3" font-size="18" text-anchor="middle">1. Creates Deployment</text>
+  <path d="M507 180 H440 V205 H190" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="322" y="194.3" font-size="18" text-anchor="middle">2. Notification (watch)</text>
+  <path d="M188 236 H440 V281 H505" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="322" y="259.3" font-size="18" text-anchor="middle">3. Creates ReplicaSet</text>
+  <path d="M507 318 H190" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="322" y="307.3" font-size="18" text-anchor="middle">4. Notification (watch)</text>
+  <path d="M188 350 H440 V419 H505" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="322" y="373.3" font-size="18" text-anchor="middle">5. Creates Pod</text>
+  <path d="M507 446 H190" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="322" y="435.3" font-size="18" text-anchor="middle">6. Notification (watch)</text>
+  <path d="M110 485 V530 H582 V472" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="322" y="519.3" font-size="18" text-anchor="middle">7. Assigns Pod to node</text>
+  <rect x="765" y="5" width="410" height="42" rx="4" fill="#000000" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="970" y="33.0" font-size="20" text-anchor="middle" class="m" fill="#f5e6c8">$ kubectl get events --watch</text>
+  <rect x="905" y="60" width="270" height="495" rx="4" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="1040" y="92.0" font-size="20" text-anchor="middle" class="b">Node X</text>
+  <rect x="925" y="115" width="170" height="60" rx="4" fill="#ff9a4a" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="1010" y="152.0" font-size="20" text-anchor="middle">Kubelet</text>
+  <rect x="925" y="265" width="170" height="60" rx="4" fill="#ffcc8a" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="1010" y="290.5" font-size="18" text-anchor="middle">Container</text>
+  <text x="1010" y="312.1" font-size="18" text-anchor="middle">runtime</text>
+  <rect x="939" y="426" width="160" height="60" rx="4" fill="#a8dff0" stroke="#3c4043" stroke-width="1.5"/>
+  <rect x="932" y="433" width="160" height="60" rx="4" fill="#a8dff0" stroke="#3c4043" stroke-width="1.5"/>
+  <rect x="925" y="440" width="160" height="60" rx="4" fill="#a8dff0" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="1005" y="476.3" font-size="18" text-anchor="middle">Container(s)</text>
+  <path d="M658 439 H740 V145 H923" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="828" y="108.5" font-size="18" text-anchor="middle">8. Notification</text>
+  <text x="828" y="130.1" font-size="18" text-anchor="middle">(watch)</text>
+  <path d="M1010 175 V263" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="1022" y="214.8" font-size="17" text-anchor="start">9. Asks to run</text>
+  <text x="1022" y="235.2" font-size="17" text-anchor="start">containers (CRI)</text>
+  <path d="M1010 325 V424" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="1022" y="367.8" font-size="17" text-anchor="start">10. Runs</text>
+  <text x="1022" y="388.1" font-size="17" text-anchor="start">containers</text>
+</svg>

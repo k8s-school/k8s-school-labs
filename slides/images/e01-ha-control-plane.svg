@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 530" width="1160" height="530" font-family="Roboto, Helvetica, Arial, sans-serif" fill="#202124">
+  <style>.b { font-weight: bold; } .m { font-family: "DejaVu Sans Mono", monospace; } .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 6px; stroke-linejoin: round; }</style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3c4043"/></marker>
+  </defs>
+  <rect x="5" y="150" width="125" height="100" rx="4" fill="#a8dff0" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="67.5" y="195.0" font-size="20" text-anchor="middle">Load</text>
+  <text x="67.5" y="219.0" font-size="20" text-anchor="middle">balancer</text>
+  <path d="M67 150 V15 H912" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="165" y="40" width="320" height="325" rx="4" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="325" y="349.0" font-size="20" text-anchor="middle" class="b">Control plane node 1</text>
+  <rect x="177" y="75" width="130" height="65" rx="4" fill="#a8dff0" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="242" y="114.5" font-size="20" text-anchor="middle">API server</text>
+  <path d="M370 79.75 v55.5 a50 9.75 0 0 0 100 0 v-55.5" fill="#ffffff" stroke="#3c4043" stroke-width="1.5"/>
+  <ellipse cx="420" cy="79.75" rx="50" ry="9.75" fill="#ffffff" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="420" y="119.4" font-size="20" text-anchor="middle">etcd</text>
+  <path d="M307 107 H368" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M242 15 V73" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="177" y="205" width="140" height="65" rx="4" fill="#b9c4e8" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="247" y="232.5" font-size="20" text-anchor="middle">Controller</text>
+  <text x="247" y="256.5" font-size="20" text-anchor="middle">Manager</text>
+  <rect x="333" y="205" width="140" height="65" rx="4" fill="#c5e1a5" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="403" y="244.5" font-size="20" text-anchor="middle">Scheduler</text>
+  <text x="247" y="295.9" font-size="17" text-anchor="middle" class="m">[active]</text>
+  <text x="403" y="295.9" font-size="17" text-anchor="middle" class="m">[active]</text>
+  <path d="M242 205 V142" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M403 205 V175 H242" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M420 146 V160" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <rect x="500" y="40" width="320" height="325" rx="4" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="660" y="349.0" font-size="20" text-anchor="middle" class="b">Control plane node 2</text>
+  <rect x="512" y="75" width="130" height="65" rx="4" fill="#a8dff0" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="577" y="114.5" font-size="20" text-anchor="middle">API server</text>
+  <path d="M705 79.75 v55.5 a50 9.75 0 0 0 100 0 v-55.5" fill="#ffffff" stroke="#3c4043" stroke-width="1.5"/>
+  <ellipse cx="755" cy="79.75" rx="50" ry="9.75" fill="#ffffff" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="755" y="119.4" font-size="20" text-anchor="middle">etcd</text>
+  <path d="M642 107 H703" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M577 15 V73" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="512" y="205" width="140" height="65" rx="4" fill="#ffffff" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="582" y="232.5" font-size="20" text-anchor="middle">Controller</text>
+  <text x="582" y="256.5" font-size="20" text-anchor="middle">Manager</text>
+  <rect x="668" y="205" width="140" height="65" rx="4" fill="#ffffff" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="738" y="244.5" font-size="20" text-anchor="middle">Scheduler</text>
+  <text x="582" y="295.9" font-size="17" text-anchor="middle" class="m">[standby]</text>
+  <text x="738" y="295.9" font-size="17" text-anchor="middle" class="m">[standby]</text>
+  <path d="M577 205 V142" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M738 205 V175 H577" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M755 146 V160" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <rect x="835" y="40" width="320" height="325" rx="4" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="995" y="349.0" font-size="20" text-anchor="middle" class="b">Control plane node 3</text>
+  <rect x="847" y="75" width="130" height="65" rx="4" fill="#a8dff0" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="912" y="114.5" font-size="20" text-anchor="middle">API server</text>
+  <path d="M1040 79.75 v55.5 a50 9.75 0 0 0 100 0 v-55.5" fill="#ffffff" stroke="#3c4043" stroke-width="1.5"/>
+  <ellipse cx="1090" cy="79.75" rx="50" ry="9.75" fill="#ffffff" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="1090" y="119.4" font-size="20" text-anchor="middle">etcd</text>
+  <path d="M977 107 H1038" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M912 15 V73" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="847" y="205" width="140" height="65" rx="4" fill="#ffffff" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="917" y="232.5" font-size="20" text-anchor="middle">Controller</text>
+  <text x="917" y="256.5" font-size="20" text-anchor="middle">Manager</text>
+  <rect x="1003" y="205" width="140" height="65" rx="4" fill="#ffffff" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="1073" y="244.5" font-size="20" text-anchor="middle">Scheduler</text>
+  <text x="917" y="295.9" font-size="17" text-anchor="middle" class="m">[standby]</text>
+  <text x="1073" y="295.9" font-size="17" text-anchor="middle" class="m">[standby]</text>
+  <path d="M912 205 V142" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M1073 205 V175 H912" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M1090 146 V160" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <path d="M420 160 H1090" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <rect x="5" y="425" width="155" height="100" rx="4" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <rect x="23" y="437" width="119" height="48" rx="4" fill="#ff9a4a" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="82.5" y="468.0" font-size="20" text-anchor="middle">Kubelet</text>
+  <text x="82" y="511.3" font-size="18" text-anchor="middle">Node 1</text>
+  <rect x="185" y="425" width="155" height="100" rx="4" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <rect x="203" y="437" width="119" height="48" rx="4" fill="#ff9a4a" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="262.5" y="468.0" font-size="20" text-anchor="middle">Kubelet</text>
+  <text x="262" y="511.3" font-size="18" text-anchor="middle">Node 2</text>
+  <path d="M262 437 V395" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="365" y="425" width="155" height="100" rx="4" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <rect x="383" y="437" width="119" height="48" rx="4" fill="#ff9a4a" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="442.5" y="468.0" font-size="20" text-anchor="middle">Kubelet</text>
+  <text x="442" y="511.3" font-size="18" text-anchor="middle">Node 3</text>
+  <path d="M442 437 V395" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="545" y="425" width="155" height="100" rx="4" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <rect x="563" y="437" width="119" height="48" rx="4" fill="#ff9a4a" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="622.5" y="468.0" font-size="20" text-anchor="middle">Kubelet</text>
+  <text x="622" y="511.3" font-size="18" text-anchor="middle">Node 4</text>
+  <path d="M622 437 V395" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="725" y="425" width="155" height="100" rx="4" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <rect x="743" y="437" width="119" height="48" rx="4" fill="#ff9a4a" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="802.5" y="468.0" font-size="20" text-anchor="middle">Kubelet</text>
+  <text x="802" y="511.3" font-size="18" text-anchor="middle">Node 5</text>
+  <path d="M802 437 V395" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="1000" y="425" width="155" height="100" rx="4" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <rect x="1018" y="437" width="119" height="48" rx="4" fill="#ff9a4a" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="1077.5" y="468.0" font-size="20" text-anchor="middle">Kubelet</text>
+  <text x="1077" y="511.3" font-size="18" text-anchor="middle">Node N</text>
+  <path d="M1077 437 V395" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M82 437 V395" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M1077 395 H67 V252" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="940" y="485.5" font-size="30" text-anchor="middle">…</text>
+</svg>

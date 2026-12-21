@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 310" width="1160" height="310" font-family="Roboto, Helvetica, Arial, sans-serif" fill="#202124">
+  <style>.b { font-weight: bold; } .m { font-family: "DejaVu Sans Mono", monospace; } .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 6px; stroke-linejoin: round; }</style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3c4043"/></marker>
+  </defs>
+  <text x="135" y="24.7" font-size="18" text-anchor="middle" class="b">Only the controllers in this</text>
+  <text x="135" y="46.3" font-size="18" text-anchor="middle" class="b">Controller Manager react</text>
+  <text x="135" y="67.9" font-size="18" text-anchor="middle" class="b">to API changes</text>
+  <text x="375" y="35.5" font-size="18" text-anchor="middle" class="b">Only this Scheduler</text>
+  <text x="375" y="57.1" font-size="18" text-anchor="middle" class="b">assigns pods to nodes</text>
+  <text x="777" y="30.5" font-size="18" text-anchor="middle" class="b">These Controller Managers and Schedulers</text>
+  <text x="777" y="52.1" font-size="18" text-anchor="middle" class="b">only wait to become leader</text>
+  <path d="M95 78 V128" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M335 66 L315 128" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M405 112 q0 -20 20 -20 H757 q20 0 20 -20 q0 20 20 20 H1135 q20 0 20 20" fill="none" stroke="#3c4043" stroke-width="2"/>
+  <rect x="5" y="130" width="370" height="175" rx="4" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="190" y="290.0" font-size="20" text-anchor="middle" class="b">Control plane node 1</text>
+  <rect x="20" y="160" width="160" height="65" rx="4" fill="#b9c4e8" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="100" y="187.5" font-size="20" text-anchor="middle">Controller</text>
+  <text x="100" y="211.5" font-size="20" text-anchor="middle">Manager</text>
+  <rect x="200" y="160" width="160" height="65" rx="4" fill="#c5e1a5" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="280" y="199.5" font-size="20" text-anchor="middle">Scheduler</text>
+  <text x="100" y="250.9" font-size="17" text-anchor="middle" class="m">[active]</text>
+  <text x="280" y="250.9" font-size="17" text-anchor="middle" class="m">[active]</text>
+  <rect x="400" y="130" width="370" height="175" rx="4" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="585" y="290.0" font-size="20" text-anchor="middle" class="b">Control plane node 2</text>
+  <rect x="415" y="160" width="160" height="65" rx="4" fill="#ffffff" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="495" y="187.5" font-size="20" text-anchor="middle">Controller</text>
+  <text x="495" y="211.5" font-size="20" text-anchor="middle">Manager</text>
+  <rect x="595" y="160" width="160" height="65" rx="4" fill="#ffffff" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="675" y="199.5" font-size="20" text-anchor="middle">Scheduler</text>
+  <text x="495" y="250.9" font-size="17" text-anchor="middle" class="m">[standby]</text>
+  <text x="675" y="250.9" font-size="17" text-anchor="middle" class="m">[standby]</text>
+  <rect x="785" y="130" width="370" height="175" rx="4" fill="#f1f3f4" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="970" y="290.0" font-size="20" text-anchor="middle" class="b">Control plane node 3</text>
+  <rect x="800" y="160" width="160" height="65" rx="4" fill="#ffffff" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="880" y="187.5" font-size="20" text-anchor="middle">Controller</text>
+  <text x="880" y="211.5" font-size="20" text-anchor="middle">Manager</text>
+  <rect x="980" y="160" width="160" height="65" rx="4" fill="#ffffff" stroke="#3c4043" stroke-width="1.5"/>
+  <text x="1060" y="199.5" font-size="20" text-anchor="middle">Scheduler</text>
+  <text x="880" y="250.9" font-size="17" text-anchor="middle" class="m">[standby]</text>
+  <text x="1060" y="250.9" font-size="17" text-anchor="middle" class="m">[standby]</text>
+</svg>
