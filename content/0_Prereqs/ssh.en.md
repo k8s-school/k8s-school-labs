@@ -88,6 +88,42 @@ kubectx
 # kubectx default/api-crc-testing:6443/kubeadmin
 ```
 
+### A first surprise
+
+In your own project, start the same image twice: once as a bare pod, once through a Deployment.
+
+```bash
+oc run web --image=nginx
+oc create deployment web --image=nginx
+
+# Wait a few seconds
+oc get pods
+```
+
+```
+NAME                   READY   STATUS             RESTARTS     AGE
+web                    1/1     Running            0            16s
+web-68d995574f-rszk7   0/1     CrashLoopBackOff   1 (5s ago)   15s
+```
+
+The bare pod runs, but the pod of the Deployment crashes:
+
+```bash
+oc logs deploy/web
+# mkdir() "/var/cache/nginx/client_temp" failed (13: Permission denied)
+```
+
+Same image, same project, same user: why does one work and not the other? On a vanilla Kubernetes cluster, such as the kind cluster above, both would run.
+
+{{% notice note %}}
+Keep the question in mind: the answer comes later in the training, in the [OpenShift SCC lab]({{% ref "/1_Labs/openshift-scc" %}}).
+{{% /notice %}}
+
+```bash
+# Clean up
+oc delete deployment/web pod/web
+```
+
 
 ## Download the Labs
 
