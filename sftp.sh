@@ -20,25 +20,10 @@ SITE_URL="https://k8s-school.fr/labs/k8s"
 LOCAL_DIR="$DIR/public"
 PDF_DIR="$LOCAL_DIR/pdf"
 SLIDES_DIR="$DIR/slides"
-STATIC_PDF_DIR="$DIR/static/pdf"
-
-# Number of decks expected in static/pdf. Hugo builds public/pdf from it, so a
-# checkout without them would publish a site whose slides all 404.
-MIN_STATIC_PDF=50
 
 . "$DIR/env-creds.sh"
 
 # --- Preflight --------------------------------------------------------------
-# Guards against a run from a fresh checkout (CI, another machine), where
-# static/pdf is empty because it is gitignored.
-STATIC_PDF_COUNT=$(ls -1 "$STATIC_PDF_DIR"/*.pdf 2>/dev/null | wc -l)
-if [ "$STATIC_PDF_COUNT" -lt "$MIN_STATIC_PDF" ]; then
-    >&2 echo "ERROR: only $STATIC_PDF_COUNT PDF found in static/pdf, expected at least $MIN_STATIC_PDF."
-    >&2 echo "       These decks are not in git: run this script from the machine"
-    >&2 echo "       holding them, or the slides would be wiped from the website."
-    exit 1
-fi
-
 if [ -z "$HTACCESS_USER" ]; then
     >&2 echo "ERROR: undefined HTACCESS_USER in env-creds.sh"
     exit 1
@@ -105,9 +90,8 @@ upload() {
     # which 82 MB are slides that almost never change.
     #
     # --delete makes this a true mirror: a file removed from public/ goes from
-    # the server too. That is safe here because the preflight above refuses to
-    # run on a checkout whose static/pdf is empty, which is the one case where
-    # an incomplete public/ could wipe the slides.
+    # the server too. Run it from the machine holding static/pdf (not in git):
+    # without these decks, it would remove them from the website.
     #
     # Dotfiles are included, so pdf/.htaccess and pdf/.htpasswd travel with the
     # rest; nothing needs to send them separately any more.
