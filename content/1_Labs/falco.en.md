@@ -61,11 +61,11 @@ kubectl wait --for=condition=Ready node --all --timeout=180s
 
 ## Install Falco
 
-Install the Helm chart `falco` (version `9.2.0`) of the repository `https://falcosecurity.github.io/charts`, in the namespace `falco`, with `tty=true`: the alerts are written at once in the logs.
+Install the Helm chart `falco` (version `9.2.2`) of the repository `https://falcosecurity.github.io/charts`, in the namespace `falco`, with `tty=true`: the alerts are written at once in the logs.
 
 {{%expand "Solution" %}}
 ```bash
-helm upgrade --install falco falco --repo https://falcosecurity.github.io/charts --version 9.2.0 \
+helm upgrade --install falco falco --repo https://falcosecurity.github.io/charts --version 9.2.2 \
   --namespace falco --create-namespace --set tty=true
 kubectl rollout status daemonset/falco -n falco --timeout=300s
 kubectl wait --for=condition=Ready pod -l app.kubernetes.io/name=falco -n falco --timeout=300s
@@ -139,7 +139,7 @@ How to build them:
 3. **Where to put the rules.** Falco reads its rules from files, in its pods. The chart has a value for that, `customRules`: it writes its content in a ConfigMap, mounted in the Falco pods as `/etc/falco/rules.d/`, and Falco loads every file of this directory. The values of a chart, with their documentation, are listed by `helm show values`:
 
     ```bash
-    helm show values falco --repo https://falcosecurity.github.io/charts --version 9.2.0 \
+    helm show values falco --repo https://falcosecurity.github.io/charts --version 9.2.2 \
       | grep -B 1 -A 10 "^customRules:"
     # customRules: {}
     #   ...
@@ -186,7 +186,7 @@ customRules:
       priority: CRITICAL
       tags: [privilege_escalation]
 EOF
-helm upgrade falco falco --repo https://falcosecurity.github.io/charts --version 9.2.0 \
+helm upgrade falco falco --repo https://falcosecurity.github.io/charts --version 9.2.2 \
   --namespace falco --set tty=true -f falco-cks-values.yaml
 kubectl rollout status daemonset/falco -n falco --timeout=300s
 kubectl wait --for=condition=Ready pod -l app.kubernetes.io/name=falco -n falco --timeout=300s
@@ -258,7 +258,7 @@ cat << EOF >> falco-cks-values.yaml
       output: "[CKS_UPDATE] Shell detected! pod=%k8s.pod.name image=%container.image.repository tty=%proc.tty"
       priority: WARNING
 EOF
-helm upgrade falco falco --repo https://falcosecurity.github.io/charts --version 9.2.0 \
+helm upgrade falco falco --repo https://falcosecurity.github.io/charts --version 9.2.2 \
   --namespace falco --set tty=true -f falco-cks-values.yaml
 kubectl rollout status daemonset/falco -n falco --timeout=300s
 kubectl wait --for=condition=Ready pod -l app.kubernetes.io/name=falco -n falco --timeout=300s
