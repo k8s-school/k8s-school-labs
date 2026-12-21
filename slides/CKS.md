@@ -109,7 +109,7 @@ The defined audit levels are:
 - **Request**: log events with request metadata and body but not response body. This does not apply for non-resource requests.
 - **RequestResponse**: log events with request metadata, request body and response body. This does not apply for non-resource requests.
 
-**⚠️ Exam Tip**: the "RequestResponse" level is very resource-intensive for CPU and Storage. In production, we usually prefer "Metadata" for sensitive resources like Secrets to maintain performance.*
+**⚠️ Exam Tip**: the "RequestResponse" level is very resource-intensive for CPU and Storage. For Secrets, always use "Metadata": the higher levels write the **content of the Secrets** in the audit logs.
 
 ---
 
@@ -134,7 +134,7 @@ Syscalls from a "kind" node impact the physical host kernel directly.
 - **Detection Engine**: Real-time alerting based on kernel system calls.
 - **Rule Syntax**: Simple YAML format (Conditions, Outputs, Priorities).
 - **Use Cases**: Detecting shell execution in pods, unauthorized file access, or outbound network changes.
-- **Output**: Logs to stdout, file, gRPC, or Slack/Webhooks.
+- **Output**: Logs to stdout, file, syslog or HTTP; Slack and others with Falcosidekick.
 
 *Falco is the "security monitor" of your cluster. It detects threats in real-time but does not block anything (unlike an Admission Controller)*
 
@@ -159,7 +159,7 @@ Below is a standard rule designed to detect when a shell is spawned inside a con
 ```yaml
 - rule: Shell spawned in container
   desc: A shell was used inside a container
-  condition: container.id != host and proc.name = bash
+  condition: spawned_process and container and proc.name = bash
   output: "bash in container (user=%user.name container_id=%container.id)"
   priority: WARNING
 ```
@@ -175,7 +175,7 @@ Below is a standard rule designed to detect when a shell is spawned inside a con
 ### Official Resources
 
 - **Documentation**: [Falco Rules Reference](https://falco.org/docs/rules/)
-- **Default Rule Examples**: [Falco GitHub Ruleset](https://github.com/falcosecurity/rules/blob/main/res/falco_rules.yaml)
+- **Default Rule Examples**: [Falco GitHub Ruleset](https://github.com/falcosecurity/rules/blob/main/rules/falco_rules.yaml)
 
 > **CKS Tip**: If the exam asks you to "silence" an alert for a specific tool, look for the corresponding **Macro** in the configuration and add your exception there rather than deleting the whole rule.
 
@@ -196,7 +196,7 @@ Below is a standard rule designed to detect when a shell is spawned inside a con
 
 - **Syscall Filtering**: Limits what operations a process can request from the kernel, preventing potentially dangerous or unauthorized kernel operations.
 - **Default Profiles**: `RuntimeDefault` (provided by Docker/Containerd). It blocks dangerous syscalls while allowing common operations.
-- **Custom Profiles**: JSON-based filters for fine-grained syscall control, must stored on **all** Nodes in `/var/lib/kubelet/seccomp/`.
+- **Custom Profiles**: JSON-based filters for fine-grained syscall control, must be stored on **all** Nodes in `/var/lib/kubelet/seccomp/`.
 
 *Seccomp reduces the kernel's "attack surface." If a zero-day vulnerability exists in a rarely-used syscall, Seccomp can protect the cluster by simply blocking that syscall.*
 
@@ -321,7 +321,7 @@ spec:
 
 - **Exercise**: [Custom Seccomp Profiles](https://k8s-school.fr/labs/k8s/en/1_labs/seccomp/index.html)
 
-*Apparmor lab will be skipped because it is very similar to the secomp one*
+*The AppArmor lab will be skipped because it is very similar to the Seccomp one*
 
 - **Exercise**: [AppArmor Security Profiles](https://k8s-school.fr/labs/k8s/en/1_labs/apparmor/index.html)
 - **Official Tutorial**: [Kubernetes AppArmor Documentation](https://kubernetes.io/docs/tutorials/security/apparmor/)
@@ -415,7 +415,7 @@ Trivy is an open-source security scanner that helps identify vulnerabilities and
 ### Trivy: Core Capabilities
 
 - **Multi-target Scanning**: Container images, filesystems, Git repositories, Kubernetes clusters, and IaC files
-- **Vulnerability Detection**: CVEs from multiple databases (MIST/NVD, Red Hat, Debian, Ubuntu, Amazon Linux, etc.)
+- **Vulnerability Detection**: CVEs from multiple databases (NIST/NVD, Red Hat, Debian, Ubuntu, Amazon Linux, etc.)
 - **Misconfiguration Detection**: Dockerfile, Kubernetes manifests, Terraform
 - **Secret Detection**: API keys, passwords, tokens embedded in code
 - **SBOM Generation**: Software Bill of Materials in multiple formats (SPDX, CycloneDX)
@@ -489,9 +489,9 @@ cosign verify --key cosign.pub myregistry.io/myimage:v1.0.0
 # Keyless signing with OIDC
 cosign sign myregistry.io/myimage:v1.0.0
 
-# Attach and verify SBOM
-cosign attach sbom --sbom sbom.json myregistry.io/myimage:v1.0.0
-cosign verify-attestation --type slsaprovenance --key cosign.pub myregistry.io/myimage:v1.0.0
+# Attach the SBOM as a signed attestation, and verify it
+cosign attest --key cosign.key --type spdxjson --predicate sbom.json myregistry.io/myimage:v1.0.0
+cosign verify-attestation --key cosign.pub --type spdxjson myregistry.io/myimage:v1.0.0
 ```
 
 ---

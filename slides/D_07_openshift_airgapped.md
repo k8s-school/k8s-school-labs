@@ -78,27 +78,30 @@ mirror:
   - name: docker.io/library/nginx:1.25.3
   - name: docker.io/library/alpine:3.19
   operators:
-  - catalog: registry.redhat.io/redhat/redhat-operator-index:v4.16
+  - catalog: registry.redhat.io/redhat/redhat-operator-index:v4.22
 ```
 
 ```bash
-oc mirror -c imageset-config.yaml \
+oc mirror --v2 -c imageset-config.yaml \
     --workspace file:///tmp/mirror-workspace \
     docker://registry.local:5000
 ```
 
 ---
 
+<!-- _class: small -->
+
 ## skopeo vs oc mirror — Comparison
 
 | | skopeo | oc mirror |
 |---|---|---|
 | **Config** | 1 command/image | declarative YAML |
-| **Delta between runs** | no | state tracking → pushes only new layers |
+| **Delta between runs** | skips the layers already in the registry | local cache + skips the layers already in the registry |
 | **Operator Catalogs** | no | yes |
 | **OCP release images** | manual | yes (built-in) |
 | **10+ images** | 10 commands | 10 YAML lines |
-| **Idempotent** | no | yes |
+| **Idempotent** | yes | yes |
+| **Generates the mirror sets** (ITMS/IDMS) | no | yes |
 | **Dependencies** | lightweight | `oc-mirror` plugin required |
 | **Recommended for** | PoC, 1–3 images | production, full application |
 

@@ -564,7 +564,7 @@ See [OPA Gatekeeper: Policy and Governance for Kubernetes](https://kubernetes.io
 
 The Open Policy Agent is a graduated CNCF project.
 
-1. Use the [Kubernetes primer](https://www.openpolicyagent.org/docs/latest/kubernetes-primer/) for examples and the [playground](https://play.openpolicyagent.org/) to experiment with some basic rules
+1. Use the [Kubernetes primer](https://www.openpolicyagent.org/docs/kubernetes/primer) for examples and the [playground](https://play.openpolicyagent.org/) to experiment with some basic rules
 2. Use the Kubernetes examples and create a rule which denies any image with the `latest` tag
 3. Use the playground to check that the rule works as designed
 

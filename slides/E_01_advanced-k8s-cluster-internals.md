@@ -84,10 +84,9 @@ Do not run the application containers.
 - The Kubelet
 - The Kubernetes Service Proxy (kube-proxy)
 - The Container Runtime:
-  - Docker
   - containerd
-  - cri-o
-  - or others
+  - CRI-O (OpenShift)
+  - or others (Docker Engine needs the `cri-dockerd` adapter since Kubernetes 1.24)
 
 ---
 
@@ -159,7 +158,7 @@ Only the side which has the quorum accepts state changes.
 
 ---
 
-## Exercice
+## Exercise
 
 - **Launch** `etcdctl` inside the `etcd` pod to list `etcd` data
 
@@ -242,7 +241,7 @@ def validation():
         'Validating AdmissionReview request: %s',
         json.dumps(review, indent=4))
     labels = review['request']['object']['metadata']['labels']
-    response = {}
+    response = {'uid': review['request']['uid']}
     msg = None
     if 'environment' not in list(labels):
         msg = "Every Pod requires an 'environment' label."
@@ -320,12 +319,14 @@ spec:
 ## Example: related ValidatingWebhookConfiguration
 
 ```yaml
-apiVersion: admissionregistration.k8s.io/v1beta1
+apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingWebhookConfiguration
 metadata:
   name: label-validation
 webhooks:
-- name: admission-example
+- name: admission-example.k8s-school.fr
+  admissionReviewVersions: ["v1"]
+  sideEffects: None
   rules:
   - apiGroups:
     - ""
@@ -389,7 +390,7 @@ The Scheduler finds acceptable nodes for a pod and then selects the best node fo
 
 ---
 
-## Exercice
+## Exercise
 
 What is the field in pod specification which is set by the scheduler?
 
@@ -448,7 +449,7 @@ Recurring pattern in the system
 
 ---
 
-## Exercice
+## Exercise
 
 **Understand the controller:**
 
@@ -486,7 +487,7 @@ Kubelet is the component **responsible for everything running on a worker node**
 
 ---
 
-## Exercice
+## Exercise
 
 **Find yaml file for a static pod on k8s control plane Node**
 
@@ -508,7 +509,7 @@ docker exec -it <control-plane> bash
 
 ---
 
-## How controllers cooperates
+## How controllers cooperate
 
 ![w:1100](images/e01-controllers-cooperate.svg)
 
@@ -520,7 +521,7 @@ docker exec -it <control-plane> bash
 
 ---
 
-## Exercice
+## Exercise
 
 Create a deployment with 10 pods using '**kubectl create -h**'
 
@@ -677,7 +678,7 @@ See https://kubernetes.io/docs/concepts/cluster-administration/addons/
 
 ---
 
-## Exercice
+## Exercise
 
 1. Connect to a kind node (*docker exec -it …*)
 2. use 'crictl' to list pods and containers
@@ -691,7 +692,7 @@ See [Debugging Kubernetes nodes with crictl](https://kubernetes.io/docs/tasks/de
 
 <!-- _class: small -->
 
-## Exercice: Automated kubeadm
+## Exercise: Automated kubeadm
 
 **Official procedure**
 https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/
@@ -718,7 +719,7 @@ sudo su
 
 ---
 
-## Exercice: Upgrade with kubeadm
+## Exercise: Upgrade with kubeadm
 
 **Official procedure:**
 [Upgrading kubeadm clusters](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/)

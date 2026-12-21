@@ -31,7 +31,6 @@ Multiple authentication plugins:
 
 - Client certificate
 - Authentication token passed in an HTTP header
-- Basic HTTP authentication
 - [int128/kubelogin](https://github.com/int128/kubelogin): kubectl plugin for Kubernetes OpenID Connect authentication (`kubectl oidc-login`)
 - Others, see Dex: https://github.com/dexidp/dex
 
@@ -198,7 +197,7 @@ spec:
     image: curlimages/curl
     command: ["sleep", "9999999"]
   - name: ambassador
-    image: k8sschool/kubectl-proxy:1.2x.x
+    image: k8sschool/kubectl-proxy:1.27.3
 </code></pre>
 
 ---
@@ -433,7 +432,7 @@ Still working, but without active maintenance:
 
 ## Exercise 2 (continued)
 
-- Create a pod `shell` with the image `k8sschool/kubectl-proxy:1.15.3`, in the namespace `baz-<ID>`
+- Create a pod `shell` with the image `k8sschool/kubectl-proxy:1.27.3`, in the namespace `baz-<ID>`
 - List the persistentvolumes at the cluster scope, with the user `system:serviceaccount:baz-<ID>:default`: `curl http://localhost:8001/api/v1/persistentvolumes`
 - Create a rolebinding `pv-reader` which can get/list the resource `persistentvolumes`
 - List the persistentvolumes again, with the user `system:serviceaccount:baz-<ID>:default`. Does it work? If not, fix it

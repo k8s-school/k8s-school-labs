@@ -17,13 +17,15 @@ Three generations of solutions for exposing services to the outside world:
 
 | Technology | Origin | Status |
 |---|---|---|
-| **OpenShift Route** | Red Hat (2014) | Legacy, being replaced |
-| **Kubernetes Ingress** | Kubernetes core (2015) | Stable, widely used |
-| **Gateway API** | Kubernetes SIG-Network (2022) | Future standard |
+| **OpenShift Route** | Red Hat (2014) | Stable, OpenShift only |
+| **Kubernetes Ingress** | Kubernetes core (2015) | Stable, frozen (no new features) |
+| **Gateway API** | Kubernetes SIG-Network (2022) | GA, recommended |
 
-> **Key Trend**: OpenShift is migrating from Routes to the Gateway API. Red Hat contributed the Gateway API implementation via the Ingress Node Firewall and OpenShift Service Mesh projects.
+> **Key Trend**: OpenShift supports the Gateway API since 4.19 (GA), next to Routes. The implementation is based on OpenShift Service Mesh 3 (Istio), managed by the Ingress Operator.
 
 ---
+
+<!-- _class: small -->
 
 ## OpenShift Route — Concepts
 
@@ -41,7 +43,7 @@ Internet ──▶ HAProxy Router (OpenShift) ──▶ Service ──▶ Pods
                weight-based split)
 ```
 
-- **Router**: An HAProxy-based component deployed as a DaemonSet on infra nodes
+- **Router**: An HAProxy-based component deployed by the Ingress Operator as a Deployment (`router-default`), often on infra nodes
 - **Namespace-scoped**: Routes live within a project (namespace)
 - **TLS modes**: `edge`, `passthrough`, `re-encrypt`
 - **Traffic Splitting**: Native `alternateBackends` for A/B or canary deployments
@@ -118,8 +120,7 @@ spec:
   tls:
   - hosts:
     - myapp.example.com
-    secretRef:
-      name: myapp-tls-secret
+    secretName: myapp-tls-secret
   rules:
   - host: myapp.example.com
     http:
@@ -139,6 +140,8 @@ spec:
 
 - Support only HTTP/HTTPS
 - Traffic splitting, retries, circuit breaking, and header-based routing require controller-specific annotations — there is no standard.
+- The API is **frozen**: the new features go to the Gateway API
+- The most used controller, **ingress-nginx**, was [retired in March 2026](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/): no more releases, nor security fixes
 
 ---
 
@@ -146,7 +149,7 @@ spec:
 
 ### What is the Gateway API?
 
-The **Gateway API** is the next-generation Kubernetes networking API designed to replace both Ingress and OpenShift Routes. It is **role-oriented**, **expressive**, and **extensible**.
+The **Gateway API** is the next-generation Kubernetes networking API designed to succeed Ingress. On OpenShift, it is also the standard alternative to Routes. It is **role-oriented**, **expressive**, and **extensible**.
 
 ---
 
@@ -192,7 +195,7 @@ Service ──▶ Pods
 - **No more annotation sprawl**: Advanced features are in the spec, not annotations
 - **Traffic splitting**: Native `weight` field on `backendRefs`
 - **Header manipulation**: Add/remove/modify request/response headers
-- **Cross-namespace routing**: `HTTPRoute` in namespace A can target a `Gateway` in namespace B (with `ReferenceGrant`)
+- **Cross-namespace routing**: `HTTPRoute` in namespace A can attach to a `Gateway` in namespace B, if its `allowedRoutes` accept it. A `ReferenceGrant` is needed to target a Service or a Secret of another namespace
 
 ---
 
@@ -271,23 +274,22 @@ spec:
 
 ---
 
-## OpenShift Migration: Routes → Gateway API
+## Gateway API on OpenShift
 
-### Why OpenShift is Moving to Gateway API
+### Next to Routes, not instead of them
 
-Red Hat is actively migrating OpenShift's ingress stack from the proprietary `Route` resource to the standard Gateway API:
+Red Hat now supports the standard Gateway API next to the proprietary `Route` resource:
 
 - **Standardization**: Avoid vendor lock-in; align with the upstream Kubernetes ecosystem
-- **OpenShift Service Mesh v3**: Built on **Istio** + Gateway API (replaces Routes for mesh traffic)
-- **OpenShift Router deprecation path**: Routes will remain for backward compatibility but new features target Gateway API
+- **OpenShift Service Mesh v3**: Built on **Istio** + Gateway API (ingress and mesh traffic)
+- **Routes are not deprecated**: they remain supported, no forced migration
+- **To enable it**: create a `GatewayClass` with the controller `openshift.io/gateway-controller/v1`, the Ingress Operator installs the rest
 
-### Migration Timeline
+### Timeline
 
 ```
-OpenShift 4.x (current) ──▶ Routes + Ingress (both supported)
-                         ──▶ Gateway API via OLM operator (tech preview)
-OpenShift 4.16+         ──▶ Gateway API promoted to GA
-OpenShift future        ──▶ Routes deprecated, Gateway API default
+Before OpenShift 4.19  ──▶ Routes + Ingress
+OpenShift 4.19+        ──▶ Gateway API GA, next to Routes + Ingress
 ```
 
 ---
@@ -306,8 +308,8 @@ OpenShift future        ──▶ Routes deprecated, Gateway API default
 | **Header routing** | Limited | Annotation-based | Yes (native) |
 | **gRPC support** | No | No | Yes (GRPCRoute) |
 | **Portability** | None | Medium | High |
-| **Maturity** | Stable (legacy) | Stable | GA (v1.0, 2023) |
-| **Future** | Deprecated | Maintained | **Recommended** |
+| **Maturity** | Stable | Stable | GA (v1.0, 2023) |
+| **Future** | Maintained | Frozen | **Recommended** |
 
 ---
 
@@ -315,12 +317,12 @@ OpenShift future        ──▶ Routes deprecated, Gateway API default
 
 ### Key Takeaways
 
-- **OpenShift Route**: Powerful but proprietary. TLS modes (`edge`, `passthrough`, `re-encrypt`) and native traffic splitting. Being superseded by Gateway API in OpenShift 4.16+.
+- **OpenShift Route**: Powerful but proprietary. TLS modes (`edge`, `passthrough`, `re-encrypt`) and native traffic splitting. Still supported, next to the Gateway API (GA since OpenShift 4.19).
 
-- **Kubernetes Ingress**: The current standard, widely supported but limited. Relies on controller-specific annotations for advanced features, leading to portability issues between implementations.
+- **Kubernetes Ingress**: Widely supported, but limited and frozen. Relies on controller-specific annotations for advanced features, leading to portability issues between implementations.
 
 - **Gateway API**: The future of Kubernetes ingress. Role-oriented design separates concerns between cluster admins, platform teams, and developers. Expressive, portable, and multi-protocol.
 
 ### Recommended Path
 
-> For new deployments, use the **Gateway API**. For OpenShift, follow the migration from `Route` to `HTTPRoute`. For existing Ingress users, plan a migration.
+> For new deployments, use the **Gateway API**. On OpenShift, existing Routes can stay: no forced migration. If you run ingress-nginx, plan a migration now.
