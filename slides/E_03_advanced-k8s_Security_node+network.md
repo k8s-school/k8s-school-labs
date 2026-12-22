@@ -138,12 +138,17 @@ PID   USER     TIME  COMMAND
 
 ## Understanding what's configurable in the security context
 
+⭐ **The two main practices, for every container:**
+
+- **Prevent the container from running as root**: `runAsNonRoot: true`
+- **Prevent writing to the container's filesystem**: `readOnlyRootFilesystem: true`
+
+Also configurable:
+
 - Specify the user ID under which the process in the container will run
-- Prevent the container from running as root
-- Run the container in privileged mode, giving it full access to the node's kernel
-- Configure fine-grained privileges, by adding or dropping capabilities, in contrast to giving the container all possible permissions with privileged mode
+- Drop all the capabilities, add back only those needed: `drop: ["ALL"]`
 - Set SELinux, AppArmor or seccomp options to strongly lock down a container
-- Prevent the process from writing to the container's filesystem
+- Run the container in privileged mode: full access to the node's kernel, **to avoid**
 
 ---
 
