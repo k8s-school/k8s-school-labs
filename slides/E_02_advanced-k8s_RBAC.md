@@ -82,38 +82,31 @@ system:serviceaccount:<namespace>:<service account name>
 /var/run/secrets/kubernetes.io/serviceaccount/token
 ```
 
-May be stored inside a k8s Secret.
+Short-lived, renewed by the kubelet, not stored in a Secret.
 
 ---
 
-## ServiceAccounts
+## ServiceAccount tokens: the TokenRequest API
 
-Changes in k8s 1.24: [upgrade notes](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.24.md#urgent-upgrade-notes), [service account token Secrets](https://kubernetes.io/docs/concepts/configuration/secret/#service-account-token-secrets)
+The API server issues **short-lived** tokens on demand ([TokenRequest API](https://kubernetes.io/docs/reference/kubernetes-api/authentication-resources/token-request-v1/)), nothing is stored in etcd:
+
+- **In a pod**: the kubelet requests the token, mounts it in a `projected` volume and renews it. The token is bound to the pod: once the pod is deleted, it is no longer valid.
+- **Outside the cluster** (CI, script): `kubectl create token`
 
 ```console
 $ kubectl create sa foo
 serviceaccount/foo created
-$ kubectl describe sa foo
-Name:                foo
-Namespace:           default
-Labels:              <none>
-Annotations:         <none>
-Image pull secrets:  <none>
-Mountable secrets:   <none>
-Tokens:              <none>
-Events:              <none>
+$ kubectl create token foo --duration=1h
+eyJhbGciOiJSUzI1NiIsImtpZCI6IkdsV...     # JWT token
 ```
 
 ---
 
-## Secrets
+## Long-lived tokens: legacy, avoid them
 
-Since Kubernetes 1.24, ServiceAccount token Secrets are no longer generated automatically: the tokens are obtained through the [TokenRequest API](https://kubernetes.io/docs/reference/kubernetes-api/authentication-resources/token-request-v1/).
-
-A long-lived token, if really needed:
+Before Kubernetes 1.24, each ServiceAccount got a Secret with a token that never expires. It must now be created explicitly:
 
 ```yaml
-cat <<EOF | kubectl apply -f -
 apiVersion: v1
 kind: Secret
 metadata:
@@ -121,49 +114,21 @@ metadata:
   annotations:
     kubernetes.io/service-account.name: foo
 type: kubernetes.io/service-account-token
-EOF
 ```
 
----
+**Risk**: anyone who can read this Secret can act as `foo`, until the Secret is deleted.
 
-## Secrets
-
-```console
-$ kubectl describe secret foo-token
-Name:         foo-token
-Namespace:    default
-Labels:       <none>
-Annotations:  kubernetes.io/service-account.name: foo
-              kubernetes.io/service-account.uid: 2d3e24e0-0cc3-408d-a3cd-ef8e8b4efa38
-
-Type:  kubernetes.io/service-account-token
-
-Data
-====
-namespace:  7 bytes
-token:      eyJhbGciOiJSUzI1NiIsImtpZCI6IkdsV...     # JWT token
-ca.crt:     1099 bytes
-```
+Only for a client that cannot request a new token.
 
 ---
 
 ## Each pod is associated with exactly one ServiceAccount
 
-![width:1100px](images/e02-pod-serviceaccount.png)
+![width:930px](images/e02-pod-serviceaccount.png)
 
----
+No `serviceAccountName` in the pod spec: Kubernetes sets `default`.
 
-## ServiceAccounts: mountable Secrets (deprecated)
-
-ServiceAccount annotation:
-
-```
-kubernetes.io/enforce-mountable-secrets="true"
-```
-
-=> the pods using this ServiceAccount can mount only the Secrets listed in its `secrets` field.
-
-**Deprecated since Kubernetes 1.32**: a user who can create pods picks another ServiceAccount, or reads the Secret through the API. Isolate the sensitive Secrets in **separate namespaces**, and control the access with **RBAC**.
+**Exception**: static pods (etcd, API server...), started by the kubelet, have no ServiceAccount.
 
 ---
 

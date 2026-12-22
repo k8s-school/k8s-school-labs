@@ -6,7 +6,7 @@ weight: 20
 tags: ["Kubernetes", "OpenShift", "Scheduling", "Affinity", "Taints"]
 ---
 
-This lab runs on the kind cluster shared by all trainees, which has 3 worker nodes: switch to it first with `kubectx kind-kind`.
+This lab needs 3 worker nodes, so it does not run on OpenShift Local (CRC), which has a single node. Use the kind cluster shared by all trainees: `kubectx kind-kind`. It also applies to a multi-node OpenShift cluster.
 
 ## Objective
 
