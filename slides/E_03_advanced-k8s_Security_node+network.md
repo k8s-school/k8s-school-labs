@@ -537,6 +537,53 @@ See [Enforce Pod Security Standards by configuring the built-in admission contro
 
 ---
 
+## ValidatingAdmissionPolicy: built into Kubernetes
+
+- Custom rules written in [CEL](https://kubernetes.io/docs/reference/using-api/cel/), run by the API server itself (GA in v1.30)
+- No webhook and nothing to install, unlike Gatekeeper or Kyverno
+- Not only for pods: allowed registries, required labels, maximum number of replicas...
+
+| Object | Role |
+|---|---|
+| `ValidatingAdmissionPolicy` | **What** is checked: resources and CEL expressions |
+| `ValidatingAdmissionPolicyBinding` | **Where** and **how**: namespaces, and `Deny`, `Warn` or `Audit` |
+
+**Without a binding, the policy does nothing.** See the [documentation](https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/)
+
+---
+
+## ValidatingAdmissionPolicy: allowed registries
+
+<pre><code>apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: allowed-registries
+spec:
+  matchConstraints:
+    resourceRules:
+    - apiGroups: [""]
+      apiVersions: ["v1"]
+      operations: ["CREATE", "UPDATE"]
+      resources: ["pods"]
+  validations:
+<b>  - expression: object.spec.containers.all(c, c.image.startsWith("registry.k8s.io/"))</b>
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: allowed-registries
+spec:
+<b>  policyName: allowed-registries</b>
+<b>  validationActions: ["Deny"]</b>
+  matchResources:
+    namespaceSelector:
+      matchLabels: {kubernetes.io/metadata.name: my-ns}
+</code></pre>
+
+Optional lab: [Allowed registries with a ValidatingAdmissionPolicy](https://k8s-school.fr/labs/k8s/en/1_labs/allowed-registries/index.html)
+
+---
+
 ## OPA + Gatekeeper
 
 ![width:800px](images/e03-gatekeeper.png)
