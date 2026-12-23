@@ -171,7 +171,7 @@ See [Understanding deployments](https://docs.okd.io/latest/applications/deployme
 
 ## Machine API
 
-![w:1000](images/openshift/autoscaler.jpg)
+![h:520](images/openshift/autoscaler.svg)
 
 ---
 
@@ -270,6 +270,8 @@ See more: [Using RBAC to define and apply permissions](https://docs.okd.io/lates
 ## Workflow
 
 ![w:1100](images/openshift/scc-workflow.png)
+
+Official documentation: [Managing SCCs](https://docs.redhat.com/fr/documentation/openshift_container_platform/4.22/html/authentication_and_authorization/managing-pod-security-policies) - [SCC prioritization](https://docs.redhat.com/fr/documentation/openshift_container_platform/4.22/html/authentication_and_authorization/managing-pod-security-policies#scc-prioritization_configuring-internal-oauth)
 
 ---
 
