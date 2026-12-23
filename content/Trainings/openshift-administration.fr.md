@@ -149,6 +149,7 @@ Ressources techniques, utiles dans tous les labs :
 **Slides :**
 
 - [E_04_advanced-k8s_computational_resources.pdf](https://k8s-school.fr/labs/k8s/pdf/E_04_advanced-k8s_computational_resources.pdf)
+- [E_04.1_finops.pdf](https://k8s-school.fr/labs/k8s/pdf/E_04.1_finops.pdf) : HPA, VPA, gestion des coûts
 
 **Labs :**
 
