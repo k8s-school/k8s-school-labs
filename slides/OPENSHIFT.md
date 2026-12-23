@@ -271,6 +271,18 @@ See more: [Using RBAC to define and apply permissions](https://docs.okd.io/lates
 
 ![w:1100](images/openshift/scc-workflow.png)
 
+---
+
+## Which SCC is chosen: order of priority
+
+Among the SCCs the pod's creator or its service account can use, the first one that accepts the pod wins. They are tried in this order:
+
+1. **Highest priority** first (`priority` not set = 0, the lowest)
+2. Same priority: **most restrictive** first
+3. Still equal: sorted **by name**
+
+By default, only `anyuid` has a priority (10): a cluster administrator's pods often get `anyuid` instead of `restricted-v2`.
+
 Official documentation: [Managing SCCs](https://docs.redhat.com/fr/documentation/openshift_container_platform/4.22/html/authentication_and_authorization/managing-pod-security-policies) - [SCC prioritization](https://docs.redhat.com/fr/documentation/openshift_container_platform/4.22/html/authentication_and_authorization/managing-pod-security-policies#scc-prioritization_configuring-internal-oauth)
 
 ---

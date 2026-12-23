@@ -45,8 +45,8 @@
   <text x="650" y="330" font-size="18" text-anchor="middle">4. creates</text>
   <path d="M880 342 H978" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
   <text x="935" y="330" font-size="18" text-anchor="middle">5. joins</text>
-  <path d="M1075 286 V127" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
-  <text x="1063" y="214" font-size="20" text-anchor="end">6. Pods get scheduled</text>
+  <path d="M1075 125 V284" fill="none" stroke="#3c4043" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="1063" y="214" font-size="20" text-anchor="end">6. scheduled on</text>
   <rect x="5" y="450" width="1170" height="105" rx="4" fill="#ffffff" stroke="#3c4043" stroke-width="1.5" stroke-dasharray="6 4"/>
   <text x="25" y="482" font-size="20" text-anchor="start" class="b">On bare metal: BareMetalHost instead of a cloud VM</text>
   <text x="25" y="511" font-size="20" text-anchor="start">No cloud API to create a VM: each physical server is declared beforehand as a BareMetalHost.</text>
