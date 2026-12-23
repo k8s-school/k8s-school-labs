@@ -626,7 +626,11 @@ The Open Policy Agent is a graduated CNCF project.
 
 ---
 
+<!-- _class: small -->
+
 ## Namespaces
+
+![bg right:35% 88%](images/e03-namespaces.png)
 
 **Problem**: I have too much stuff!
 
