@@ -602,7 +602,7 @@ See [OPA Gatekeeper: Policy and Governance for Kubernetes](https://kubernetes.io
 
 ---
 
-## Exercise: consider policy based control organization
+## Consider policy based control organization
 
 1. Determine what tools, if any, will be used to manage access policies
 2. Who will be responsible for maintaining the policy: devops, system admins, the security team, or some combination?
